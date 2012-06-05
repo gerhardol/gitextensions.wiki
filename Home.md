@@ -1,5 +1,7 @@
-* [Build Instructions][Build-Instructions]
-* [TODO][TODO]
+* [Build Instructions]
+* [TODO]
 
 
-* [Spelling][Spelling]
+***
+
+* [Spelling]
