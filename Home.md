@@ -4,9 +4,9 @@
 * Minimal supported Git version is 1.6, you should have this in mind when adding new features
 
 ## Other pages
-* [Build Instructions]
-* [TODO]
+* [Build Instructions](wiki/Build Instructions)
+* [TODO](wiki/TODO)
 
 ***
 
-* [Spelling]
+* [Spelling](wiki/Spelling)
