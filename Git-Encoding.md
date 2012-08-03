@@ -18,3 +18,5 @@ To handle all that mess GE provides two encoding settings:
 2. **Files encoding** - default encoding for files content. Better solution would be to determine encoding for every single file. This encoding could be set in .gitattributes file.
 
 Git encoding is determined automatically by GE and doesn't have to be set by user. Since msysgit-1.7.10 it is UTF8, before that version, it was equal to system default encoding.
+
+[Migrating old Git for Windows repositories](https://github.com/msysgit/msysgit/wiki/Git-for-Windows-Unicode-Support#wiki-Migrating_old_Git_for_Windows_repositories)
