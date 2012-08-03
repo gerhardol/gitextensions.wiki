@@ -5,7 +5,10 @@ Follow by git i18n CommitEncoding and LogOutputEncoding is a hell. Command outpu
 2. Author name encoded dependently on config file encoding, not recoded to LogOutputEncoding
 3. File content encoded in its original encoding, not recoded to LogOutputEncoding
 4. File path (file name is encoded in git default encoding), not recoded to LogOutputEncoding,
-   every not ASCII character is escaped with \ followed by its code as a three digit octal number
+   every not ASCII character is escaped with \ followed by its code as a three digit octal number.
+   You can disable path quoting for MSysGit-Unicode with
+
+        git config [--global] core.quotepath off
 5. Branch or tag name encoded in git default encoding, not recoded to LogOutputEncoding
 
 Saying that "At the core level, git is character encoding agnostic." is not enough
