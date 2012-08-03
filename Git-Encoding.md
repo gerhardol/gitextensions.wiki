@@ -9,7 +9,6 @@ Follow by git i18n CommitEncoding and LogOutputEncoding is a hell. Command outpu
 5. Branch or tag name encoded in git default encoding, not recoded to LogOutputEncoding
 
 Saying that "At the core level, git is character encoding agnostic." is not enough
-
 In @jbialobr opinion every data not encoded in utf8 should contain information
 about its encoding, also git should emit structured data.
 
