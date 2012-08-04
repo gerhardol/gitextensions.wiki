@@ -9,6 +9,10 @@ Follow by git i18n CommitEncoding and LogOutputEncoding is a hell. Command outpu
    You can disable path quoting for MSysGit-Unicode with
 
         git config [--global] core.quotepath off
+
+   There is no need to disable path quoting since GE unescapes file paths. Path quoting should be
+   enabled when files content encoding differ from git encoding. Otherwise you get mojibakes 
+   in file paths displayed in diff.
 5. Branch or tag name encoded in git default encoding, not recoded to LogOutputEncoding
 
 Saying that "At the core level, git is character encoding agnostic." is not enough
