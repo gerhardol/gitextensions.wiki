@@ -6,6 +6,7 @@
 ## Other pages
 * [Build Instructions](wiki/Build Instructions)
 * [TODO](wiki/TODO)
+* [Git Encoding](wiki/Git Encoding)
 
 ***
 
