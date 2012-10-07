@@ -6,8 +6,6 @@
 
 - Another big one, have you seen Perforce’s “time lapse view”?  It’s a view of the file with “blame” markers on the left, a draggable timeline at the top and change details at the bottom.  Dragging the timeline left and forth allows you to “watch” the file change over time.
 
-- The Stash changes dialog doesn’t resize properly.  The OK button tracks the size properly, but not the Abort, Keep dialog open, or Green Check controls.
-
 ## PUTTY
 
 It turned out that plink.exe (v 0.53b), contrary to what its usage output
