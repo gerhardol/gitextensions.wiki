@@ -1,12 +1,12 @@
 ### Version 2.44
 
 <table >
-	<th>
-		<td >Language</td>
-		<td >Percent</td>
-		<td >Translated Items</td>
-		<td >Total Items</td>
-	</th>
+	<tr>
+		<th >Language</th>
+		<th >Percent</th>
+		<th >Translated Items</th>
+		<th >Total Items</th>
+	</tr>
 	<tr>
 		<td >German</td>
 		<td >86,36%</td>
