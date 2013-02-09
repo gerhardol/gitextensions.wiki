@@ -21,8 +21,8 @@
 	</tr>
 	<tr>
 		<td >Russian</td>
-		<td >80,12%</td>
-		<td >1318</td>
+		<td >81,16%</td>
+		<td >1335</td>
 		<td >1645</td>
 	</tr>
 	<tr>
@@ -39,14 +39,14 @@
 	</tr>
 	<tr>
 		<td >Traditional Chinese</td>
-		<td >67,36%</td>
-		<td >1108</td>
+		<td >67,42%</td>
+		<td >1109</td>
 		<td >1645</td>
 	</tr>
 	<tr>
 		<td >Italiano</td>
-		<td >67,23%</td>
-		<td >1106</td>
+		<td >67,29%</td>
+		<td >1107</td>
 		<td >1645</td>
 	</tr>
 	<tr>
