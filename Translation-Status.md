@@ -9,56 +9,56 @@
 	</tr>
 	<tr>
 		<td >German</td>
-		<td >88,93%</td>
-		<td >1454</td>
-		<td >1635</td>
+		<td >88,15%</td>
+		<td >1450</td>
+		<td >1645</td>
 	</tr>
 	<tr>
 		<td >Dutch</td>
-		<td >82,51%</td>
-		<td >1349</td>
-		<td >1635</td>
-	</tr>
-	<tr>
-		<td >Spanish</td>
-		<td >80,86%</td>
-		<td >1322</td>
-		<td >1635</td>
+		<td >81,76%</td>
+		<td >1345</td>
+		<td >1645</td>
 	</tr>
 	<tr>
 		<td >Russian</td>
-		<td >79,39%</td>
-		<td >1298</td>
-		<td >1635</td>
+		<td >80,12%</td>
+		<td >1318</td>
+		<td >1645</td>
+	</tr>
+	<tr>
+		<td >Spanish</td>
+		<td >80,12%</td>
+		<td >1318</td>
+		<td >1645</td>
 	</tr>
 	<tr>
 		<td >Japanese</td>
-		<td >72,84%</td>
-		<td >1191</td>
-		<td >1635</td>
+		<td >72,16%</td>
+		<td >1187</td>
+		<td >1645</td>
 	</tr>
 	<tr>
 		<td >Traditional Chinese</td>
-		<td >68,01%</td>
-		<td >1112</td>
-		<td >1635</td>
+		<td >67,36%</td>
+		<td >1108</td>
+		<td >1645</td>
 	</tr>
 	<tr>
 		<td >Italiano</td>
-		<td >67,89%</td>
-		<td >1110</td>
-		<td >1635</td>
+		<td >67,23%</td>
+		<td >1106</td>
+		<td >1645</td>
 	</tr>
 	<tr>
 		<td >Simplified Chinese</td>
-		<td >54,13%</td>
-		<td >885</td>
-		<td >1635</td>
+		<td >53,56%</td>
+		<td >881</td>
+		<td >1645</td>
 	</tr>
 	<tr>
 		<td >Francais</td>
-		<td >39,63%</td>
-		<td >648</td>
-		<td >1635</td>
+		<td >39,15%</td>
+		<td >644</td>
+		<td >1645</td>
 	</tr>
 </table>
