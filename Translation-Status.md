@@ -8,6 +8,12 @@
 		<th >Total Items</th>
 	</tr>
 	<tr>
+		<td >Francais</td>
+		<td >99,33%</td>
+		<td >1634</td>
+		<td >1645</td>
+	</tr>
+	<tr>
 		<td >German</td>
 		<td >88,15%</td>
 		<td >1450</td>
@@ -33,8 +39,8 @@
 	</tr>
 	<tr>
 		<td >Japanese</td>
-		<td >72,16%</td>
-		<td >1187</td>
+		<td >74,35%</td>
+		<td >1223</td>
 		<td >1645</td>
 	</tr>
 	<tr>
@@ -53,12 +59,6 @@
 		<td >Simplified Chinese</td>
 		<td >53,56%</td>
 		<td >881</td>
-		<td >1645</td>
-	</tr>
-	<tr>
-		<td >Francais</td>
-		<td >39,15%</td>
-		<td >644</td>
 		<td >1645</td>
 	</tr>
 </table>
