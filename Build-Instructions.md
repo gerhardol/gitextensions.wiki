@@ -5,7 +5,7 @@ Open GitExtensions.VS2010.sln or GitExtensions.VS2012.sln and run GitExtensions 
 You should use VS Professional or better for running tests. Ctrl+R, A to run all tests in solution.
 
 ## How to build and test in Mono
-Use xbuild. By default, MonoDevelop (and most mono devs) will use mcs but this is being overtaken by xbuild which is the Mono version of msbuild. It is the future of mono compilation. The mcs compiler may not build or link the assemblies properly and xbuild does a good job of this. If you are having linking or build errors that aren't related to the code itself, try building the solution with xbuild.
+Mono 2.8 or better required, because it use by default C# 4.0 compiler.
 
 ## Images and linux compatibility
 Not all image formats are supported on mono. Png images with a color depth of 48bpp will cause compiler errors. If you run into this problem you should convert all png images to 8bpp.
