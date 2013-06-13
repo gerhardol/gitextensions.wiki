@@ -1,11 +1,17 @@
 ## How to build and test in VS2010 and VS2012
+Download and install WiX Toolset from <http://wixtoolset.org/>
+
 Open GitExtensions.VS2010.sln or GitExtensions.VS2012.sln and run GitExtensions project.
+
+Note that this may not work with Express versions of Visual Studio. See [issue #1785](https://github.com/gitextensions/gitextensions/issues/1785#issuecomment-15876302) for more info.
 
 ### Running tests
 You should use VS Professional or better for running tests. Ctrl+R, A to run all tests in solution.
 
 ## How to build and test in Mono
 Mono 2.10 or better required, because it use by default C# 4.0 compiler.
+
+Note that it will not build out of the box with Mono on Linux. There is a laundry list of other things that you also need to install/do. Someone really needs to document the **complete and detailed** set of steps for this, because the information currently provided here is not nearly sufficient.
 
 If you use old Mono:
 > Use xbuild. By default, MonoDevelop (and most mono devs) will use mcs but this is being overtaken by xbuild which is the Mono version of msbuild. It is the future of mono compilation. The mcs compiler may not build or link the assemblies properly and xbuild does a good job of this. If you are having linking or build errors that aren't related to the code itself, try building the solution with xbuild.
