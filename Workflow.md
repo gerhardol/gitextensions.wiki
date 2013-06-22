@@ -8,6 +8,7 @@ Pull Requests will relate to documentation for the currently released version or
 ## Performing a Major Release
 When the Git Extensions code is ready for the next major release, then
 - create a major release branch e.g. release/X.yy from the 'master' branch
+- update the ``version`` and ``release`` variables in the ``conf.py`` configuration file to reflect the major release number
 - the documentation packaged with the release can be built from this branch via the scripts in the documentation repository e.g. create a single HTML file for inclusion in the release
 - when the software is released on SourceForge, merge the release/X.yy branch into the 'latest' branch. Documentation at Read the Docs will be automatically rebuilt and this branch now reflects the currently released version.
 
