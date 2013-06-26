@@ -20,6 +20,28 @@ This means the online documentation for the currently released version of Git Ex
 
 Read the Docs also generates the documentation in various other formats automatically. These can be downloaded from [here](https://readthedocs.org/projects/git-extensions-documentation/downloads/). Note that some of these document formats may or may not generate correctly - the content will be there but the formatting of the document may not be correct.
 
+## Directory Structure and Files
+The GitExtensionsDoc repository has the following directory structure.
+
+### GitExtensionsDoc
+This is the root directory. Files in this directory include the Windows ``.cmd`` files that, when run, will generate various versions of the Git Extensions manual e.g. HTML, Windows Help, PDF, etc.  
+
+### GitExtensionsDoc/source
+This directory contains the ``.rst`` files. These are the ReStructuredText files that are processed by Sphinx and formatted into the Git Extensions manual.
+
+### GitExtensionsDoc/source/images
+This directory contains images that are used in the Git Extensions manual e.g. screen prints.
+
+### GitExtensionsDoc/source/images/code_repo
+This directory contains images copied directly from the GitExtensions code repository that are used in the manual. If any of these images are updated in the code repository, then they should also be updated in this directory. The files here have the same name as in the code repository and may be found in the following directory:
+* ``gitextensions/GitUI/Resources/Icons`` 
+
+### GitExtensionsDoc/source/images/*
+All other sub-directories under images contain images used in various chapters of the manual.
+
+### GitExtensionsDoc/source/nature2
+This directory contains the 'theme' that is used when the manual is generated as HTML (either via the ``.cmd`` files are on the Read the Docs site).
+
 ## Useful Links
 - to generate documentation locally, [Python 2.x](http://www.python.org/) i.e. latest 2.x version, is needed, as well as Sphinx. Once Python is installed, the Python Package Manager can be used to install Sphinx and any required dependencies by opening a Command Prompt window and entering at the command prompt:
  
