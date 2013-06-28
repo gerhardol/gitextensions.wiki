@@ -40,7 +40,7 @@ This directory contains images copied directly from the GitExtensions code repos
 All other sub-directories under images contain images used in various chapters of the manual.
 
 ### GitExtensionsDoc/source/nature2
-This directory contains the 'theme' that is used when the manual is generated as HTML (either via the ``.cmd`` files are on the Read the Docs site).
+This directory contains the 'theme' that is used when the manual is generated as HTML (either via the ``.cmd`` files or on the Read the Docs site).
 
 ## Useful Links
 - to generate documentation locally, [Python 2.x](http://www.python.org/) i.e. latest 2.x version, is needed, as well as Sphinx. Once Python is installed, the Python Package Manager can be used to install Sphinx and any required dependencies by opening a Command Prompt window and entering at the command prompt:
