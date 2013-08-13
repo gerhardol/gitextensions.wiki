@@ -1,4 +1,4 @@
-### Version 2.44
+### Version 2.47
 
 <table >
 	<tr>
@@ -8,57 +8,57 @@
 		<th >Total Items</th>
 	</tr>
 	<tr>
-		<td >Francais</td>
-		<td >99,94%</td>
-		<td >1642</td>
-		<td >1643</td>
+		<td >Spanish</td>
+		<td >98,17%</td>
+		<td >1665</td>
+		<td >1696</td>
 	</tr>
 	<tr>
 		<td >German</td>
-		<td >88,25%</td>
-		<td >1450</td>
-		<td >1643</td>
+		<td >96,23%</td>
+		<td >1632</td>
+		<td >1696</td>
 	</tr>
 	<tr>
-		<td >Dutch</td>
-		<td >87,89%</td>
-		<td >1444</td>
-		<td >1643</td>
-	</tr>
-	<tr>
-		<td >Russian</td>
-		<td >81,25%</td>
-		<td >1335</td>
-		<td >1643</td>
-	</tr>
-	<tr>
-		<td >Spanish</td>
-		<td >80,22%</td>
-		<td >1318</td>
-		<td >1643</td>
+		<td >Francais</td>
+		<td >96,11%</td>
+		<td >1630</td>
+		<td >1696</td>
 	</tr>
 	<tr>
 		<td >Japanese</td>
-		<td >74,44%</td>
-		<td >1223</td>
-		<td >1643</td>
+		<td >89,21%</td>
+		<td >1513</td>
+		<td >1696</td>
+	</tr>
+	<tr>
+		<td >Dutch</td>
+		<td >85,44%</td>
+		<td >1449</td>
+		<td >1696</td>
+	</tr>
+	<tr>
+		<td >Russian</td>
+		<td >77,06%</td>
+		<td >1307</td>
+		<td >1696</td>
 	</tr>
 	<tr>
 		<td >Traditional Chinese</td>
-		<td >67,50%</td>
-		<td >1109</td>
-		<td >1643</td>
+		<td >64,03%</td>
+		<td >1086</td>
+		<td >1696</td>
 	</tr>
 	<tr>
 		<td >Italiano</td>
-		<td >67,38%</td>
-		<td >1107</td>
-		<td >1643</td>
+		<td >63,97%</td>
+		<td >1085</td>
+		<td >1696</td>
 	</tr>
 	<tr>
 		<td >Simplified Chinese</td>
-		<td >53,62%</td>
-		<td >881</td>
-		<td >1643</td>
+		<td >50,77%</td>
+		<td >861</td>
+		<td >1696</td>
 	</tr>
 </table>
