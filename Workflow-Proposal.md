@@ -1,0 +1,24 @@
+# DRAFT
+
+GitExtensions uses [semantic versioning](http://semver.org) for its releases. The basic workflow proceeds as follows.
+
+1. General development work is performed on the **master** branch. During this time, new features may be added to the product.
+2. In preparation for a release, a new branch is created with the name **release/<em>major</em>.<em>minor</em>**. For example, the branch **release/2.46** was created in preparation for the 2.46 release. These release branches are *feature frozen*; only bug fixes are allowed to be added to one of these branches.
+
+## Contributing to the Project
+
+Contributions to the project are handled separately for new features and bug fixes.
+
+### New Features
+
+1. If an issue does not already exist for the feature, add one to the [issue tracker](https://github.com/gitextensions/gitextensions/issues). This allows the feature to be discussed, and eventually assigned to a particular release milestone.
+2. Create a new lightweight branch in your fork of the project, which is based on the **master** development branch.
+3. When you are ready to submit a pull request, submit the pull request using **master** as the base for the pull request.
+
+### Bug Fixes
+
+1. If an issue does not already exist for the bug, add one to the [issue tracker](https://github.com/gitextensions/gitextensions/issues).
+2. Choose a base branch for developing a fix for the bug. 
+   1. Check the [GitExtensions.releases](https://raw.github.com/gitextensions/gitextensions/configdata/GitExtensions.releases) document for the oldest supported version of the software.
+   2. Locate the oldest release branch (lowest version number) which exhibits the bug, but no older than the version listed in the GitExtensions.releases file. This is the base branch for your work. If no supported release branch exhibits the bug, the correction should be made to the **master** branch.
+3. Like new features, you'll want to create a new lightweight branch in your fork of the project for bug fixes. We recommend naming the branch `fix-number`, where `number` is the issue number where the bug is reported. For example, a branch `fix-1960` could be used for fixing issue [#1960](https://github.com/gitextensions/gitextensions/issues/1960).
