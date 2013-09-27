@@ -1,5 +1,3 @@
-# DRAFT
-
 GitExtensions uses [semantic versioning](http://semver.org) for its releases. The basic workflow proceeds as follows.
 
 1. General development work is performed on the **master** branch. During this time, new features may be added to the product.
