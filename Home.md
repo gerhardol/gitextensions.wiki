@@ -3,6 +3,7 @@
 * Minimal supported Git version is 1.6, you should have this in mind when adding new features
 * Reuse [UserControls](wiki/Coding-Guide-UserControls) before implementing things twice
 * Make sure your change doesn't introduce compiler warnings
+* Creating new Forms/Controls take care of scalability and resizability (use layout managers).
 
 ## Updating the Documentation
 If you wish to help maintain the documentation, then please see the following links for further information.
