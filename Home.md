@@ -16,6 +16,7 @@ If you wish to help maintain the documentation, then please see the following li
 * [Build Instructions](wiki/Build Instructions)
 * [TODO](wiki/TODO)
 * [Git Encoding](wiki/Git Encoding)
+* [Translation Status](https://www.transifex.com/projects/p/git-extensions/)
 
 ***
 
