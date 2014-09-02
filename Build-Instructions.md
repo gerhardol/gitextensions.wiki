@@ -12,9 +12,11 @@ Push F5 to build and run GitExtensions project.
 Note that this may not work with Express versions of Visual Studio. See [issue #1785](https://github.com/gitextensions/gitextensions/issues/1785#issuecomment-15876302) for more info.
 
 ### Building the installer
-VS2012: Run <GitExtensions>\Setup\BuildInstallers.VS2012.cmd
-VS2013: Run <GitExtensions>\Setup\BuildInstallers.VS2013.cmd
-Mono: Run <GitExtensions>\Setup\BuildInstallers.Mono.cmd
+ * VS2012: Run <GitExtensions>\Setup\BuildInstallers.VS2012.cmd
+
+ * VS2013: Run <GitExtensions>\Setup\BuildInstallers.VS2013.cmd
+
+ * Mono: Run <GitExtensions>\Setup\BuildInstallers.Mono.cmd
 
 ### Running tests
 You should use VS Professional or better for running tests. Ctrl+R, A to run all tests in solution.
