@@ -5,11 +5,16 @@ Synchronize and update all submodules using GitExtensions.
 
 If you have never set up NuGet, open Visual Studio, and go to Tools > Options. Select "NuGet Package Manager". Be sure "Allow NuGet to download missing packages" and "Automatically check for missing packages during build" are checked.
 
-Open GitExtensions.VS2010.sln or GitExtensions.VS2012.sln and run GitExtensions project.
+Open GitExtensions.VS2010.sln, GitExtensions.VS2012.sln, or GitExtensions.VS2013.sln.
 
-Push F5 to build and run.
+Push F5 to build and run GitExtensions project.
 
 Note that this may not work with Express versions of Visual Studio. See [issue #1785](https://github.com/gitextensions/gitextensions/issues/1785#issuecomment-15876302) for more info.
+
+### Building the installer
+VS2012: Run <GitExtensions>\Setup\BuildInstallers.VS2012.cmd
+VS2013: Run <GitExtensions>\Setup\BuildInstallers.VS2013.cmd
+Mono: Run <GitExtensions>\Setup\BuildInstallers.Mono.cmd
 
 ### Running tests
 You should use VS Professional or better for running tests. Ctrl+R, A to run all tests in solution.
