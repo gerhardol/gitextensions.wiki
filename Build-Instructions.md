@@ -1,7 +1,13 @@
 ## How to build and test in VS2010 and VS2012
 Download and install WiX Toolset from <http://wixtoolset.org/>
 
+Synchronize and update all submodules using GitExtensions.
+
+If you have never set up NuGet, open Visual Studio, and go to Tools > Options. Select "NuGet Package Manager". Be sure "Allow NuGet to download missing packages" and "Automatically check for missing packages during build" are checked.
+
 Open GitExtensions.VS2010.sln or GitExtensions.VS2012.sln and run GitExtensions project.
+
+Push F5 to build and run.
 
 Note that this may not work with Express versions of Visual Studio. See [issue #1785](https://github.com/gitextensions/gitextensions/issues/1785#issuecomment-15876302) for more info.
 
