@@ -17,6 +17,7 @@ If you wish to help maintain the documentation, then please see the following li
 * [TODO](wiki/TODO)
 * [Git Encoding](wiki/Git Encoding)
 * [Translation Status](https://www.transifex.com/projects/p/git-extensions/)
+* [Git Extensions on Linux](wiki/GitExt on Linux)
 
 ***
 
