@@ -1,6 +1,6 @@
 ## Building
 
-see [Build Instructions](wiki/Build Instructions) with Mono
+see [Build Instructions](Build Instructions) with Mono
 
 ## Download prebuilt package
 
