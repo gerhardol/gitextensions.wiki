@@ -11,7 +11,7 @@ Contributions to the project are handled separately for new features and bug fix
 
 1. If an issue does not already exist for the feature, add one to the [issue tracker](https://github.com/gitextensions/gitextensions/issues). This allows the feature to be discussed, and eventually assigned to a particular release milestone.
 2. Create a new lightweight branch in your fork of the project, which is based on the **master** development branch.
-3. When you are ready to submit a pull request, submit the pull request using **master** as the base for the pull request.
+3. When you are ready to submit a pull request, submit the pull request using **master** as the base for the pull request. Provide screenshot for UI changes.
 
 ### Bug Fixes
 
