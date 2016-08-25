@@ -1,4 +1,3 @@
-# Release cycle
 ##1. Working on version
 1. Work on the new version takes place in the `master` branch
 2. Merge all PR that ready for new version
