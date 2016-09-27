@@ -16,7 +16,7 @@
 1. After no more than two weeks run `GitUI/Translation/UpdateTranslations.cmd` and commit pulled translations.
 2. Remove/add tranlations in `Product.wxs` and `MakeMonoArchive.cmd`
 3. Update `GitUI/Resources/ChangeLog.md` and contributors on `GitUI/Properties/Resources.resx` (Coders and Translators)
-4. Update version using script `set_version_to.py -t 2.xxRC1 -v 2.yy.99` in Setup directory, where is yy (xx - 1)
+4. Update version using script `set_version_to.py -t 2.xxRC1 -v 2.yy.90` in Setup directory, where is yy (xx - 1)
 5. Create and push branch `release/2.xx` in GitExtensionsDoc
 6. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site
 7. Change docs link in `UserManualToolStripMenuItemClick` (FormBrowse.cs) to new version
