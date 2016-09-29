@@ -1,4 +1,4 @@
-## How to build and test in VS2010 and VS2012
+## How to build and test in Visual Studio
 Synchronize and update all submodules using GitExtensions.
 
 If you have never set up NuGet, open Visual Studio, and go to Tools > Options. Select "NuGet Package Manager". Be sure "Allow NuGet to download missing packages" and "Automatically check for missing packages during build" are checked.
