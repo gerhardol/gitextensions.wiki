@@ -15,13 +15,14 @@
 ##3. Release RC
 1. After no more than two weeks run `GitUI/Translation/UpdateTranslations.cmd` and commit pulled translations.
 2. Remove/add tranlations in `Product.wxs` and `MakeMonoArchive.cmd`
-3. Update `GitUI/Resources/ChangeLog.md` and contributors on `GitUI/Properties/Resources.resx` (Coders and Translators)
-4. Update version using script `set_version_to.py -t 2.xxRC1 -v 2.yy.90` in Setup directory, where is yy (xx - 1)
-5. Create and push branch `release/2.xx` in GitExtensionsDoc
-6. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site
-7. Change docs link in `UserManualToolStripMenuItemClick` (FormBrowse.cs) to new version
-8. Commit and tag it as annotated tag `v2.xxRC1`
-9. Give users RC1 version to test it (maybe publish link to Gitter)
+3. Update `GitUI/Resources/ChangeLog.md`). You can use `git log --format="[%h][%ad][%<(20)%aN]%s" vTAG..master --no-merges --date=short > log.txt` for that
+4. Contributors on `GitUI/Properties/Resources.resx` (Coders and Translators). You can use `git shortlog vTAG...master -s --no-merges` for that
+5. Update version using script `set_version_to.py -t 2.xxRC1 -v 2.yy.90` in Setup directory, where is yy (xx - 1)
+6. Create and push branch `release/2.xx` in GitExtensionsDoc
+7. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site
+8. Change docs link in `UserManualToolStripMenuItemClick` (FormBrowse.cs) to new version
+9. Commit and tag it as annotated tag `v2.xxRC1`
+10. Give users RC1 version to test it (maybe publish link to Gitter)
 
 ##4. Release final version
 1. If after week no critical error reported update version to `set_version_to.py -t 2.xx -v 2.xx.00`
