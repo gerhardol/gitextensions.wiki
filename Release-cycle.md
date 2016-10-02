@@ -15,7 +15,7 @@
 ##3. Release RC
 1. After no more than two weeks run `GitUI/Translation/UpdateTranslations.cmd` and commit pulled translations.
 2. Remove/add tranlations in `Product.wxs` and `MakeMonoArchive.cmd`
-3. Update `GitUI/Resources/ChangeLog.md`). You can use `git log --format="[%h][%ad][%<(20)%aN]%s" vTAG..master --no-merges --date=short > log.txt` for that
+3. Update `GitUI/Resources/ChangeLog.md`). You can use `git log --format="[%h][%ad][%<(20)%aN]%s" v2.48.05..master --first-parent --date=short --author-date-order > log.txt` for that
 4. Contributors on `GitUI/Properties/Resources.resx` (Coders and Translators). You can use `git shortlog vTAG..master -s --no-merges` for that
 5. Update version using script `set_version_to.py -t 2.xxRC1 -v 2.yy.90` in Setup directory, where is yy (xx - 1)
 6. Create and push branch `release/2.xx` in GitExtensionsDoc
