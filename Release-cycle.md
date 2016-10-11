@@ -5,7 +5,7 @@
 4. Assign bugs (especially all regressions), features to that milestone
 5. Update 3rd party tools (Git, KDiff and so on)
 6. Update copyright year if needed
-7. Fix all issues in milestone or move it to milestone 'Next version' if necessary
+7. Fix all issues in milestone or move them to milestone 'Next version' if necessary
 
 ##2. Preparing to release
 1. Freeze `master` branch for all PR's that add/change localized strings
