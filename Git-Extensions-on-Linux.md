@@ -1,3 +1,7 @@
+## Installation
+
+Use **mono** version 4.6 or higher
+
 ## Building
 
 see [Build Instructions](Build Instructions) with Mono
