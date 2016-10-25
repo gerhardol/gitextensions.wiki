@@ -18,8 +18,8 @@ check Kdiff3: `git --version`<br/>
 [Add repository](http://www.mono-project.com/docs/getting-started/install/linux/ ) for install last version mono<br/>
 `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF`<br/>
 `echo "deb http://download.mono-project.com/repo/debian wheezy main" | sudo tee /etc/apt/sources.list.d/mono-xamarin.list`<br/>
-`sudo apt-get update`<br/>
-install: `sudo apt-get insatll mono-complete`<br/>
+`sudo apt update`<br/>
+install: `sudo apt install mono-complete`<br/>
 check: `mono --version`<br/>
 ![Mono JIT compiler version 4.6.1](http://joxi.ru/eAOwRpf4MJVyAo.jpg)
 
