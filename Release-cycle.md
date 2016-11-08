@@ -28,7 +28,7 @@
 1. If after week no critical error reported update version to `set_version_to.py -t 2.xx -v 2.xx.00`
 2. Update version date in `GitUI/Resources/ChangeLog.md`
 3. Commit and tag it as annotated tag `v2.xx`
-4. Build final installer using `BuildInstallers.VS2015.cmd` and `BuildInstallers.Mono.cmd`
+4. Build final installer using `BuildInstallers.VS2015.cmd`
 5. Upload it with changelog to GitHub releases
 6. Create branch `release/2.xx` for bugfixes
 7. If after week no critical error reported update version and link in `configdata` branch for autoupdater
