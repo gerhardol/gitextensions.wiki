@@ -1,10 +1,10 @@
 ## Installation
 **Tested on:**<br/>
-Ubunutu 16.04<br/>
+Ubuntu 16.04<br/>
 Mono 4.6.1<br/>
 Git 2.7.4<br/>
 KDiff3 0.9.98<br/>
-GitExctensions 2.49RC2
+GitExtensions 2.49RC2
 
 1. Install [git](https://git-scm.com/): `sudo apt install git`<br/>
 check git: `git --version`<br/>
