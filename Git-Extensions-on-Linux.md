@@ -11,7 +11,7 @@ check git: `git --version`<br/>
 ![git version 2.7.4](http://joxi.ru/V2VwdQf0bwZkAv.jpg)
 
 2. Install mergetool [kdiff3](http://kdiff3.sourceforge.net/): `sudo apt install kdiff3`<br/>
-check Kdiff3: `git --version`<br/>
+check Kdiff3: `kdiff3 --version`<br/>
 ![Kdiff3: 0.9.98 (64 bit)](http://joxi.ru/Vm6N9qhxGyaJmZ.jpg)
 
 3. Install [mono](http://www.mono-project.com/) for run GitExtension. _**Version should be greater than 4.6!!!**_<br/>
