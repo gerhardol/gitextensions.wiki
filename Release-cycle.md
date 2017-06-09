@@ -1,4 +1,4 @@
-##1. Working on version
+## 1. Working on version
 1. Work on the new version takes place in the `master` branch
 2. Merge all PR that ready for new version
 3. Create milestone for new version
@@ -7,12 +7,12 @@
 6. Update copyright year if needed
 7. Fix all issues in milestone or move them to milestone 'Next version' if necessary
 
-##2. Preparing to release
+## 2. Preparing to release
 1. Freeze `master` branch for all PR's that add/change localized strings
 2. Update English.xlf and English.Plugins.xlf in GitUI/Translation (run `TranslationApp.exe update` and commit generated English*.xlf)
 3. Announce on [Transifex](https://www.transifex.com/git-extensions/git-extensions/announcements/) that new version is ready to ship in two(?) weeks and only the language in which the "User Interface (master)" translated 95% or more will be added in the installer.
 
-##3. Release RC
+## 3. Release RC
 1. After no more than two weeks run `GitUI/Translation/UpdateTranslations.cmd` and commit pulled translations.
 2. Remove/add tranlations in `Product.wxs` and `MakeMonoArchive.cmd`
 3. Update `GitUI/Resources/ChangeLog.md`). You can use `git log --format="[%h][%ad][%<(20)%aN]%s" v2.48.05..master --first-parent --date=short --author-date-order > log.txt` for that
@@ -24,7 +24,7 @@
 9. Commit and tag it as annotated tag `v2.xxRC1`
 10. Give users RC1 version to test it (maybe publish link to Gitter)
 
-##4. Release final version
+## 4. Release final version
 1. If after week no critical error reported update version to `set_version_to.py -t 2.xx -v 2.xx.00`
 2. Update version date in `GitUI/Resources/ChangeLog.md`
 3. Commit and tag it as annotated tag `v2.xx`
