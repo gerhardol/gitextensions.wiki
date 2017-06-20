@@ -13,9 +13,9 @@ If you wish to help maintain the documentation, then please see the following li
 * [Workflow](wiki/Workflow): the workflow the maintainers follow to apply commits to the repository.
 
 ## Other pages
-* [Build Instructions](wiki/Build Instructions)
+* [Build Instructions](wiki/Build-Instructions)
 * [TODO](wiki/TODO)
-* [Git Encoding](wiki/Git Encoding)
+* [Git Encoding](wiki/Git-Encoding)
 * [Translation Status](https://www.transifex.com/projects/p/git-extensions/)
 * [Git Extensions on Linux](wiki/Git-Extensions-on-Linux)
 
