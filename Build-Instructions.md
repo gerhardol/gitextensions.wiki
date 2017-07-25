@@ -22,15 +22,15 @@ Note that this may not work with Express versions of Visual Studio. See [issue #
 You should use VS Professional or better for running tests. Ctrl+R, A to run all tests in solution.
 
 ## How to build and test in Mono
-Mono 2.10 or better required, because it use by default C# 4.0 compiler.
+Mono 2.10 or better required, because it uses C# 4.0 compiler by default.
 
 Note that it will not build out of the box with Mono on Linux. There is a laundry list of other things that you also need to install/do. Someone really needs to document the **complete and detailed** set of steps for this, because the information currently provided here is not nearly sufficient.
 
 If you use old Mono:
-> Use xbuild. By default, MonoDevelop (and most mono devs) will use mcs but this is being overtaken by xbuild which is the Mono version of msbuild. It is the future of mono compilation. The mcs compiler may not build or link the assemblies properly and xbuild does a good job of this. If you are having linking or build errors that aren't related to the code itself, try building the solution with xbuild.
+> Use xbuild. By default, MonoDevelop (and most Mono devs) will use mcs but this is being overtaken by xbuild which is the Mono version of msbuild. It is the future of Mono compilation. The mcs compiler may not build or link the assemblies properly and xbuild does a good job of this. If you are having linking or build errors that aren't related to the code itself, try building the solution with xbuild.
 
-## Images and linux compatibility
-Not all image formats are supported on mono. Png images with a color depth of 48bpp will cause compiler errors. If you run into this problem you should convert all png images to 8bpp.
+## Images and Linux compatibility
+Not all image formats are supported on Mono. PNG images with a color depth of 48 bpp will cause compiler errors. If you run into this problem you should convert all PNG images to 8 bpp.
 
 This can be done using the following Linux commands:
 <pre>
