@@ -37,11 +37,11 @@ when you first start you will see a language selection<br/>
 ![check list](http://joxi.ru/KAgwPvfgQo8bAl.jpg)<br/>
 `1. and 2.` Your name and email<br/>
 `3.` Editor default GitExtensions<br/>
-`4.` Mergetool kdiff3<br/>
+`4.` kdiff3<br/>
 `5.` /usr/bin/kdiff3<br/>
 `7. and 8.` as 4. and 5. <br/>
-`9.` Whatever your preference<br/>
-`10.` Select UTF-8<br/>
+`9.` Whatever you prefer<br/>
+`10.` Unicode (UTF-8)<br/>
 ![Setting GitExtension](http://joxi.ru/KAgwPvfgQolbAl.jpg)
 
 DONE
