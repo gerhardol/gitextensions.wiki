@@ -14,8 +14,8 @@ check git: `git --version`<br/>
 check Kdiff3: `kdiff3 --version`<br/>
 ![Kdiff3: 0.9.98 (64 bit)](http://joxi.ru/Vm6N9qhxGyaJmZ.jpg)
 
-3. Install [mono](http://www.mono-project.com/) for run GitExtension. _**Version should be greater than 4.6!!!**_<br/>
-[Add repository](http://www.mono-project.com/docs/getting-started/install/linux/ ) for install last version mono<br/>
+3. Install [Mono](http://www.mono-project.com/) to run GitExtensions. _**Version should be greater than 4.6!!!**_<br/>
+[Add repository](http://www.mono-project.com/docs/getting-started/install/linux/ ) to install the latest version of Mono<br/>
 `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF`<br/>
 `echo "deb http://download.mono-project.com/repo/debian wheezy main" | sudo tee /etc/apt/sources.list.d/mono-xamarin.list`<br/>
 `sudo apt update`<br/>
@@ -23,24 +23,24 @@ install: `sudo apt install mono-complete`<br/>
 check: `mono --version`<br/>
 ![Mono JIT compiler version 4.6.1](http://joxi.ru/eAOwRpf4MJVyAo.jpg)
 
-4. Install GitExtension<br/>
-Downloae last stable [GitExtension](https://github.com/gitextensions/gitextensions/releases/latest) for Linux.<br/>
+4. Install GitExtensions<br/>
+Download latest stable [GitExtensions](https://github.com/gitextensions/gitextensions/releases/latest) for Linux.<br/>
 Example: GitExtensions-2.48.05-Mono.zip<br/>
 Unzip to any folder
 
-5. Start GitExtension<br/>
-Open GitExtensions folder and double click by GitExtensions.exe<br/>
+5. Start GitExtensions<br/>
+Open GitExtensions folder and double click GitExtensions.exe<br/>
 when you first start you will see a language selection<br/>
 ![select language](http://joxi.ru/ZrJwd8f1Xaxemj.jpg)
 
-6. Setting GitExtension<br/>
+6. Configuring GitExtensions<br/>
 ![check list](http://joxi.ru/KAgwPvfgQo8bAl.jpg)<br/>
-`1.` and 2. Your name and email<br/>
-`3.` Editor defualt GitExtension<br/>
+`1. and 2.` Your name and email<br/>
+`3.` Editor default GitExtensions<br/>
 `4.` Mergetool kdiff3<br/>
 `5.` /usr/bin/kdiff3<br/>
-`7.` and 8. as 4. and 5. <br/>
-`9.` How do you like<br/>
+`7. and 8.` as 4. and 5. <br/>
+`9.` Whatever your preference<br/>
 `10.` Select UTF-8<br/>
 ![Setting GitExtension](http://joxi.ru/KAgwPvfgQolbAl.jpg)
 
@@ -48,7 +48,7 @@ DONE
 
 ## Building
 
-see [Build Instructions](Build Instructions) with Mono
+see [Build Instructions](Build-Instructions) with Mono
 
 ## Download prebuilt package
 
