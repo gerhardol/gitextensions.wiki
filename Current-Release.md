@@ -3,7 +3,7 @@ The following explains how to update the documentation for the **current** relea
 ## Verify Update Required
 Firstly, verify that the documentation update is still required i.e. that it has not already been fixed. The version of the documentation distributed with the Git Extensions download may be out of date. Please check the latest version of the documentation at the [Read the Docs](https://git-extensions-documentation.readthedocs.org/en/latest/) website. 
 
-Also check any [open Issues] (https://github.com/gitextensions/GitExtensionsDoc/issues) in the GitExtensionsDoc repository to see if it has already been raised.
+Also, check any [open Issues](https://github.com/gitextensions/GitExtensionsDoc/issues) in the GitExtensionsDoc repository to see if it has already been raised.
 
 ## Raise an Issue
 Raise an Issue that explains the problem with the documentation. Please ensure you state that the Issue raised relates to the currently released version of the documentation.
@@ -11,7 +11,7 @@ Raise an Issue that explains the problem with the documentation. Please ensure y
 If you don't want to modify the documentation yourself, then this is all that is required.
 
 ## Modifying Documentation
-Once you have raised an Issue (or selected an Issue if you want to work on a currently open one) then update the issue to say you are working on it. 
+Once you have raised an Issue (or selected an Issue if you want to work on a currently open one) then update the Issue to say you are working on it. 
 
 To update the the documentation, you will need to have a GitHub account. You can then:
 - fork the [GitExtensionsDoc](https://github.com/gitextensions/GitExtensionsDoc) repository
