@@ -17,9 +17,7 @@ You should use VS Professional or better for running tests. Ctrl+R, A to run all
 
 ## How to build and test in Mono
 Mono 4.4.0 or later is required, because it uses C# 4.6.1 compiler by default.
-Refer to https://github.com/gitextensions/gitextensions/wiki/Git-Extensions-on-Linux for details on how to build and debug on Linux.
-
-## Images and Linux compatibility
+Refer to [Git Extensions on Linux](https://github.com/gitextensions/gitextensions/wiki/Git-Extensions-on-Linux)tibility
 Not all image formats are supported on Mono. PNG images with a color depth of 48 bpp will cause compiler errors. If you run into this problem you should convert all PNG images to 8 bpp.
 
 This can be done using the following Linux commands:
