@@ -10,4 +10,4 @@
 - If a merged PR does not have a describing issue, then add the PR to a version milestone the same way as fixed issue.
 - Each Issue/PR assigned to a milestone should be labeled either as a `bug` or a `feature-request`.
 
-## [Release cycle](wiki/Release-cycle)
+## [Release cycle](https://github.com/gitextensions/gitextensions/wiki/Release-cycle)
