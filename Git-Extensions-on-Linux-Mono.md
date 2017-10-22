@@ -54,3 +54,9 @@ see [Build Instructions](Build-Instructions) with Mono
 
 * openSUSE: http://software.opensuse.org/package/GitExtensions
   * which is currently fed by https://build.opensuse.org/package/show/home:codeminister/GitExtensions.
+
+## macOS/Mono
+macOS Mono support for Git Extensions is unknown.
+
+Note specifically though that you at least in 5.4 must run tMono in 32bit version as the 64bit WinForm support is incomplete. Start with --arch=32.
+http://www.mono-project.com/docs/about-mono/supported-platforms/osx/
