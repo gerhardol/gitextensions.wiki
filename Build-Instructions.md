@@ -24,7 +24,7 @@ Not all image formats are supported on Mono. PNG images with a color depth of 48
 
 This can be done using the following Linux commands:
 <pre>
-sudo apt-get intall imagemagic
+sudo apt-get install imagemagick
 mogrify -depth 8 $(find -iname '*.png')
 mogrify -depth 8 $(find -iname '*.PNG')
 </pre>
