@@ -5,6 +5,19 @@
 * Make sure your change doesn't introduce compiler warnings
 * When creating new Forms/Controls, take care of scalability and resizability (use layout managers).
 
+## Committing
+You pull-request should consist of a single commit which contains a single self-contained atomic change. That can be easily reasoned about or that can be reverted, if necessary.
+On occasions a pull-request may contain additional non-functional commits which are necessary for or complimentary to the change. E.g.
+
+    commit1: update packages (non functional)
+    commit2: make the real change (functional)
+    commit3: code maintenance/refactor (non functional)
+
+It is perfectly acceptable to make a lot of small commits until the work is done and approved, but be ready to squash and rebase, if necessary.
+
+Put yourself in shoes of reviewers and your fellow developers, do you really care that it took another developer 57 commits to deliver his/her change, that they fixed typos or responded to reviews 29 times, reworked the implementation 22 times and fixed unit tests 6 times. All you care the change is done and delivered.
+
+
 ## Updating the Documentation
 If you wish to help maintain the documentation, then please see the following links for further information.
 * [Overview](wiki/Overview): an overview of how the repository is organised and documentation is created.
