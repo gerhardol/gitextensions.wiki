@@ -1,4 +1,6 @@
 ## How to build and test in Visual Studio
+Visual Studio 2015 is required to buils, Community edition is sufficient. Later versions (i.e. 2017) may work too.
+
 Synchronize and update all submodules using GitExtensions.
 
 If you have never set up NuGet, open Visual Studio, and go to Tools > Options. Select "NuGet Package Manager". Be sure "Allow NuGet to download missing packages" and "Automatically check for missing packages during build" are checked.
@@ -13,7 +15,7 @@ Push F5 to build and run GitExtensions project.
  * Mono: Run <GitExtensions>\Setup\BuildInstallers.Mono.cmd
 
 ### Running tests
-You should use VS Professional or better for running tests. Ctrl+R, A to run all tests in solution.
+Install VS Extension "NUnit3 Test Adapter" to run the NUnit tests. Ctrl+R, A to run all tests in solution.
 
 ## How to build and test in Mono
 Mono 4.4.0 or later is required, because it uses C# 4.6.1 compiler by default.
