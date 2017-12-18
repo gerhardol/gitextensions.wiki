@@ -9,11 +9,13 @@
 
 ## 2. Preparing to release
 1. Freeze `master` branch for all PR's that add/change localized strings
-2. Update English.xlf and English.Plugins.xlf in GitUI/Translation (run `TranslationApp.exe update` and commit generated English*.xlf)
-3. Announce on [Transifex](https://www.transifex.com/git-extensions/git-extensions/announcements/) that new version is ready to ship in two(?) weeks and only the language in which the "User Interface (master)" translated 95% or more will be added in the installer.
+2. Run `GitUI/Translation/UpdateLocalEnglishTranslations.ps1` to update English.xlf and English.Plugins.xlf in GitUI/Translation (it runs `TranslationApp.exe update` under the hood).
+3. Review the changes to English*.xlf files to ensure the change is expected
+4. Commit the updated English*.xlf files.
+5. Announce on [Transifex](https://www.transifex.com/git-extensions/git-extensions/announcements/) that new version is ready to ship in two(?) weeks. Remind that only the language in which the "User Interface (master)" translated 95% or more will be added in the installer.
 
 ## 3. Release RC
-1. After no more than two weeks run `GitUI/Translation/UpdateTranslations.cmd` and commit pulled translations.
+1. After no more than two weeks run `GitUI/Translation/DownloadTransifexTranslations.cmd` and commit pulled translations.
 2. Remove/add tranlations in `Product.wxs` and `MakeMonoArchive.cmd`
 3. Update `GitUI/Resources/ChangeLog.md`). You can use `git log --format="[%h][%ad][%<(20)%aN]%s" v2.48.05..master --first-parent --date=short --author-date-order > log.txt` for that
 4. Contributors on `GitUI/Properties/Resources.resx` (Coders and Translators). You can use `git shortlog vTAG..master -s --no-merges` for that
