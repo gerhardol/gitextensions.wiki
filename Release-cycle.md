@@ -14,10 +14,10 @@
 4. Commit the updated English*.xlf files.
 5. Announce on [Transifex](https://www.transifex.com/git-extensions/git-extensions/announcements/) that new version is ready to ship in two(?) weeks. Remind that only the language in which the "User Interface (master)" translated 95% or more will be added in the installer.
 
-## 3. Release RC
-6. Create and push branch `release/2.xx` in GitExtensionsDoc
-1. Update the current version to something like `<current major>.<current minor>.90`. Refer to the [example](https://github.com/gitextensions/gitextensions/commit/5f45718ed0fba5f0efffbafbf840371bc3e9909c).
-1. After no more than two weeks run `GitUI/Translation/DownloadTransifexTranslations.cmd` and commit pulled translations.
+## 3. Release RC (after couple of weeks from step 2) 
+1. Create and push branch `release/2.xx` in GitExtensionsDoc
+1. Update the current version to something like `<current major>.<current minor>.90`. For the list of files refer to [this commit](https://github.com/gitextensions/gitextensions/commit/5f45718ed0fba5f0efffbafbf840371bc3e9909c).
+1. Run `GitUI/Translation/DownloadTransifexTranslations.cmd` and commit pulled translations.
 2. Clean \GitExtensions\bin\Release folder and make a release build
 3. Update translations in `Setup\Product.wxs` and `Setup\MakeMonoArchive.cmd` (remove those not meeting the translation threshold and add new ones) 
 3. Update `GitUI/Resources/ChangeLog.md`). You can use `git log --format="[%h][%ad][%<(20)%aN]%s" v2.50.02..master --first-parent --date=short --author-date-order > log.txt` for that
