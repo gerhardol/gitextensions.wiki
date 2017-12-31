@@ -15,12 +15,14 @@
 5. Announce on [Transifex](https://www.transifex.com/git-extensions/git-extensions/announcements/) that new version is ready to ship in two(?) weeks. Remind that only the language in which the "User Interface (master)" translated 95% or more will be added in the installer.
 
 ## 3. Release RC
+6. Create and push branch `release/2.xx` in GitExtensionsDoc
+1. Update the current version to something like `<current major>.<current minor>.90`. Refer to the [example](https://github.com/gitextensions/gitextensions/commit/5f45718ed0fba5f0efffbafbf840371bc3e9909c).
 1. After no more than two weeks run `GitUI/Translation/DownloadTransifexTranslations.cmd` and commit pulled translations.
-2. Remove/add tranlations in `Product.wxs` and `MakeMonoArchive.cmd`
-3. Update `GitUI/Resources/ChangeLog.md`). You can use `git log --format="[%h][%ad][%<(20)%aN]%s" v2.48.05..master --first-parent --date=short --author-date-order > log.txt` for that
+2. Clean \GitExtensions\bin\Release folder and make a release build
+3. Update translations in `Setup\Product.wxs` and `Setup\MakeMonoArchive.cmd` (remove those not meeting the translation threshold and add new ones) 
+3. Update `GitUI/Resources/ChangeLog.md`). You can use `git log --format="[%h][%ad][%<(20)%aN]%s" v2.50.02..master --first-parent --date=short --author-date-order > log.txt` for that
 4. Contributors on `GitUI/Properties/Resources.resx` (Coders and Translators). You can use `git shortlog vTAG..master -s --no-merges` for that
 5. Update version using script `set_version_to.py -t 2.xxRC1 -v 2.yy.90` in Setup directory, where is yy (xx - 1)
-6. Create and push branch `release/2.xx` in GitExtensionsDoc
 7. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site
 8. Change docs link in `UserManualToolStripMenuItemClick` (FormBrowse.cs) to new version
 9. Commit and tag it as annotated tag `v2.xxRC1`
