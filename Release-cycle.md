@@ -27,7 +27,9 @@ You can use `git shortlog v2.50.02..master -s --no-merges` for that
 7. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site
 8. Change docs link in `UserManualToolStripMenuItemClick` (FormBrowse.cs) to new version
 9. Commit and tag it as annotated tag `v2.xxRC1`
-10. Give users RC1 version to test it (maybe publish link to Gitter)
+9. Generate binaries by running `Setup\BuildInstallers.VS2017.cmd`
+10. Create a pre-release and publish binaries
+10. Give users RC1 version to test it
 
 ## 4. Release final version
 1. If after week no critical error reported update version to `set_version_to.py -t 2.xx -v 2.xx.00`
