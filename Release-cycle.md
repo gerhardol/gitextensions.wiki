@@ -16,20 +16,19 @@
 
 ## 3. Release RC (after couple of weeks from step 2) 
 1. Create branch `release/2.xx` in GitExtensionsDoc
-1. Update the current version to something like `<current major>.<current minor>.90`.<br />
+2. Update the current version to something like `<current major>.<current minor>.90`.<br />
 Either run `Setup\set_version_to.py -t 2.xx.RC1 -v 2.yy.90` script, where is `yy=xx-1`; or update manually (the result is something like [this commit](https://github.com/gitextensions/gitextensions/commit/5f45718ed0fba5f0efffbafbf840371bc3e9909c)).
-1. Run `GitUI/Translation/DownloadTransifexTranslations.cmd` and commit pulled translations.
-3. Update translations in `Setup\Product.wxs` and `Setup\MakeMonoArchive.cmd` (remove those not meeting the translation threshold and add new ones) 
-3. Update `GitUI/Resources/ChangeLog.md`). <br />
-You can use `git log --format="[%h][%ad][%<(20)%aN]%s" v2.50.02..master --first-parent --date=short --author-date-order > log.txt` for that
-4. Contributors on `GitUI/Properties/Resources.resx` (Coders and Translators). <br />
+3. Run `GitUI/Translation/DownloadTransifexTranslations.cmd` and commit pulled translations.
+4. Update translations in `Setup\Product.wxs` and `Setup\MakeMonoArchive.cmd` (remove those not meeting the translation threshold and add new ones) 
+5. Run `Setup/Generate-Changelog.ps1 -milestone XX`, where XX is milestone number (as shown by Github). Use the generated changelog.v{milestone title}.md file to update `GitUI/Resources/ChangeLog.md`).
+6. Contributors on `GitUI/Properties/Resources.resx` (Coders and Translators). <br />
 You can use `git shortlog v2.50.02..master -s --no-merges` for that
 7. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site
 8. Change docs link in `UserManualToolStripMenuItemClick` (FormBrowse.cs) to new version
 9. Commit and tag it as annotated tag `v2.xxRC1`
-9. Generate binaries by running `Setup\BuildInstallers.VS2017.cmd`
-10. Create a pre-release and publish binaries
-10. Give users RC1 version to test it
+10. Generate binaries by running `Setup\BuildInstallers.VS2017.cmd`
+11. Create a pre-release and publish binaries
+12. Give users RC1 version to test it
 
 ## 4. Release final version
 1. If after week no critical error reported update version to `set_version_to.py -t 2.xx -v 2.xx.00`
