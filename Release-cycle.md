@@ -26,7 +26,7 @@ You can use `git shortlog v2.50.02..master -s --no-merges` for that
 7. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site
 8. Change docs link in `UserManualToolStripMenuItemClick` (FormBrowse.cs) to new version
 9. Commit and tag it as annotated tag `v2.xxRC1`
-10. Generate binaries by running `Setup\BuildInstallers.VS2017.cmd`
+10. Generate binaries by running `Setup\BuildInstallers.cmd`
 11. Create a pre-release and publish binaries
 12. Give users RC1 version to test it
 
@@ -34,7 +34,7 @@ You can use `git shortlog v2.50.02..master -s --no-merges` for that
 1. If after week no critical error reported update version to `set_version_to.py -t 2.xx -v 2.xx.00`
 2. Update version date in `GitUI/Resources/ChangeLog.md`
 3. Commit and tag it as annotated tag `v2.xx`
-4. Build final installer using `BuildInstallers.VS2015.cmd`
+4. Build final installer using `BuildInstallers.cmd`
 5. Upload it with changelog to GitHub releases
 6. Create branch `release/2.xx` for bugfixes
 7. If after week no critical error reported update version and link in `configdata` branch for autoupdater
