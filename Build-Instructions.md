@@ -23,4 +23,4 @@ C#7 features are used so VS2015 could be used with Build Tools 2017 and NuGet pa
 ## Mono
 Mono is removed in master, available for 2.51 and older branches.
 
-See [Build Instructions](Build-Instructions) with Mono.
+See [Git Extensions on Linux Mono](Git-Extensions-on-Linux-Mono) with Mono.
