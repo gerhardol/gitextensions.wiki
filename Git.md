@@ -2,7 +2,7 @@ GitExtensions uses an external installation of Git, so Git can be updated separa
 In Windows, the standard Git distribution from Git-for-Windows is used, other distributions (like Cygwin Git) could work but are not supported.
 GiExtensions up until 2.51 included a Git installer.
 
-The minimal and recommended Git version may depend on the GitExtensions version. The Git distribution could be incompatible in certain aspects with GE for instance due to changed paths and depreciated commands.
+The minimal and recommended Git version may depend on the GitExtensions version. The Git distribution could be incompatible in certain aspects with GE for instance due to changed paths and deprecated commands.
 
 For GE 2.51 the minimal version is Git 2.0. 
 The recommended and tested version is 2.16.2 to be able to connect to GitHub.
