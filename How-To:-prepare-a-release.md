@@ -1,3 +1,9 @@
+GitExtensions uses [semantic versioning](http://semver.org) for its releases. The basic workflow proceeds as follows.
+
+1. General development work is performed on the **master** branch. During this time, new features may be added to the product.
+2. In preparation for a release, a new branch is created with the name **release/<em>major</em>.<em>minor</em>**. For example, the branch **release/\<latest version\>** was created in preparation for the \<latest version\> release. These release branches are *feature frozen*; only small bug fixes are allowed to be added to one of these branches.
+
+
 ## 1. Working on version
 1. Work on the new version takes place in the `master` branch
 2. Merge all PR that ready for new version
