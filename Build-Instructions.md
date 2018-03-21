@@ -1,13 +1,16 @@
-## How to build and test in Visual Studio
-Visual Studio 2017 is required to build master, Community edition is sufficient.
+## How to build and test in MS Visual Studio
 
-Synchronize and update all submodules using GitExtensions.
+| Version 3.0x (master branch) | Version 2.5x (release/2.5x branch) |
+|-------------------------------|-------------------------------------|
+| Visual Studio 2017 (v15.5+), C# 7.2 featureset.  | Visual Studio 2015/2017 |
 
+In both cases Community Edition is sufficient.
+
+1. Synchronize and update all submodules using GitExtensions.
+2. Restore Nuget packages
 If you have never set up NuGet, open Visual Studio, and go to Tools > Options. Select "NuGet Package Manager". Be sure "Allow NuGet to download missing packages" and "Automatically check for missing packages during build" are checked.
-
-Open GitExtensions.sln.
-
-Push F5 to build and run GitExtensions project.
+3. Open GitExtensions.sln.
+4. Push F5 to build and run GitExtensions project.
 
 ### Building the installer
  * Run <GitExtensions>\Setup\BuildInstallers.cmd
@@ -15,12 +18,5 @@ Push F5 to build and run GitExtensions project.
 ### Running tests
 Install VS Extension "NUnit3 Test Adapter" to run the NUnit tests. Ctrl+R, A to run all tests in solution.
 
-### VS2015
-VS2015 can be used for 2.51 and older.
-
-C#7 features are used so VS2015 could be used with Build Tools 2017 and NuGet package Microsoft.Net.Compilers, but this is not supported by default. There is some discussions in #4475. 
-
-## Mono
-Mono is removed in master, available for 2.51 and older branches.
 
 See [Git Extensions on Linux Mono](Git-Extensions-on-Linux-Mono) with Mono.
