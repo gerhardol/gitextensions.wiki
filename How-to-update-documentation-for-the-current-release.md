@@ -1,4 +1,4 @@
-The following explains how to update the documentation for the **current** release of Git Extensions. The **current** release of Git Extensions is the release that is available for download on the SourceForge site.
+The following explains how to update the documentation for the **current** release of Git Extensions. The **current** release of Git Extensions is the release that is available for download.
 
 ## Verify Update Required
 Firstly, verify that the documentation update is still required i.e. that it has not already been fixed. The version of the documentation distributed with the Git Extensions download may be out of date. Please check the latest version of the documentation at the [Read the Docs](https://git-extensions-documentation.readthedocs.org/en/latest/) website. 
