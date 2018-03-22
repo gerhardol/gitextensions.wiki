@@ -37,6 +37,6 @@ Install VS Extension "NUnit3 Test Adapter" to run the NUnit tests. Ctrl+R, A to 
 ### Running tests
 Use the mechanics built-in to IDE of your choice.
 
-See [Git Extensions on Linux Mono](Git-Extensions-on-Linux-Mono) for more information.
+See [Git Extensions on Linux](How-To:-run-Git-Extensions-on-Linux) for more information.
 
 
