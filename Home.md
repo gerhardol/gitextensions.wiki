@@ -1,3 +1,6 @@
+If you wish to contribute to the project, please familiarise yourself with the following guidelines.
+* [Contributor guidelines](Guidelines%3A-contributor)
+
 ## Coding guide
 * Follow the [Coding Style](Guidelines%3A-Coding-Style)
 * Minimal supported Git version is 2.0, you should have this in mind when adding new features
@@ -20,17 +23,17 @@ Put yourself in shoes of reviewers and your fellow developers, do you really car
 
 ## Updating the Documentation
 If you wish to help maintain the documentation, then please see the following links for further information.
-* [Overview](wiki/Overview): an overview of how the repository is organised and documentation is created.
-* [Current Release](wiki/Current-Release): how to update the documentation for the currently released version of Git Extensions. 
-* [Future Release](wiki/Future-Release): how to update the documentation for future versions of Git Extensions. This is for the developers of Git Extensions who are adding new features or bug fixes that will be released at some future date
-* [Workflow](wiki/Workflow): the workflow the maintainers follow to apply commits to the repository.
+* [Overview](GitExtensionsDoc-overview): an overview of how the repository is organised and documentation is created.
+* [Current Release](How-To%3A-update-documentation-for-the-current-release): how to update the documentation for the currently released version of Git Extensions. 
+* [Future Release](How-To%3A-update-documentation-for-the-next-release): how to update the documentation for future versions of Git Extensions. This is for the developers of Git Extensions who are adding new features or bug fixes that will be released at some future date
+
 
 ## Other pages
-* [Build Instructions](./How-To%3A-build-instructions)
-* [TODO](./TODO)
-* [Git Encoding](./Git-Encoding)
+* [Build Instructions](How-To%3A-build-instructions)
+* [TODO](TODO)
+* [Git Encoding](Git-Encoding)
 * [Translation Status](https://www.transifex.com/projects/p/git-extensions/)
-* [Git Extensions on Linux](./How-To%3A-run-Git-Extensions-on-Linux)
+* [Git Extensions on Linux](How-To%3A-run-Git-Extensions-on-Linux)
 
 ***
 
