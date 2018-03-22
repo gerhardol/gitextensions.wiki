@@ -1,7 +1,7 @@
 ## Coding guide
-* Follow the [Coding Style](../Guidelines%3A-Coding-Style)
+* Follow the [Coding Style](Guidelines%3A-Coding-Style)
 * Minimal supported Git version is 2.0, you should have this in mind when adding new features
-* Reuse [UserControls](../Guidelines%3A-reuse-UserControls) before implementing things twice
+* Reuse [UserControls](Guidelines%3A-reuse-UserControls) before implementing things twice
 * Make sure your change doesn't introduce compiler warnings
 * When creating new Forms/Controls, take care of scalability and resizability (use layout managers).
 
