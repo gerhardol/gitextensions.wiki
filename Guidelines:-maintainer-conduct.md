@@ -2,6 +2,17 @@
 
 ## Pull Requests
 
+- Mark PRs which you believe are ready with the `Ready` tag
+- If no one else has comments or feedback for those, merge them
+- Remove the `Ready` tag once merged
+
+If a PR fixes an issue:
+
+- Add the issue to a milestone
+- If the PR isn't attached to an issue, add the PR to a milestone instead
+
+For example, the next milestone is `3.0`. If a bug needs to be back-patched, add it to the `3.0+2.5x` milestone.
+
 ## Milestones
 
 - Create a version milestone for each planned release.
@@ -11,3 +22,4 @@
 - Each Issue/PR assigned to a milestone should be labeled either as a `bug` or a `feature-request`.
 
 ## [Release cycle](https://github.com/gitextensions/gitextensions/wiki/Release-cycle)
+
