@@ -2,10 +2,12 @@
 
 ## Pull Requests
 
+Tagging:
 - Mark PRs which you believe are ready with the `Ready` tag
 - If no one else has comments or feedback for those, merge them
 - Remove the `Ready` tag once merged
 
+Milestones:
 - If a PR fixes an issue - add the issue to a milestone
 - If the PR isn't attached to an issue, add the PR to a milestone instead
 
