@@ -6,12 +6,10 @@
 - If no one else has comments or feedback for those, merge them
 - Remove the `Ready` tag once merged
 
-If a PR fixes an issue:
-
-- Add the issue to a milestone
+- If a PR fixes an issue - add the issue to a milestone
 - If the PR isn't attached to an issue, add the PR to a milestone instead
 
-For example, the next milestone is `3.0`. If a bug needs to be back-patched, add it to the `3.0+2.5x` milestone.
+For example, the next milestone is `3.0`. If a bug needs to be back-patched, add it to the `3.0+2.5x` milestone and submit a fix to the release/2.5x branch.
 
 ## Milestones
 
@@ -21,5 +19,4 @@ For example, the next milestone is `3.0`. If a bug needs to be back-patched, add
 - Only when a merged PR does not have a describing issue, then add the PR to a version milestone the same way as fixed issues. Otherwise add the describing issue to a version milestone.
 - Each Issue/PR assigned to a milestone should be labeled either as a `bug` or a `feature-request`.
 
-## [Release cycle](https://github.com/gitextensions/gitextensions/wiki/Release-cycle)
 
