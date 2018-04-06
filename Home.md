@@ -27,6 +27,10 @@ If you wish to help maintain the documentation, then please see the following li
 * [Current Release](How-To%3A-update-documentation-for-the-current-release): how to update the documentation for the currently released version of Git Extensions. 
 * [Future Release](How-To%3A-update-documentation-for-the-next-release): how to update the documentation for future versions of Git Extensions. This is for the developers of Git Extensions who are adding new features or bug fixes that will be released at some future date
 
+## How to create the installer
+
+* Download and install WiX [http://wixtoolset.org/](http://wixtoolset.org/)
+* Run `Setup\BuildInstallers.cmd` to build the installers
 
 ## Other pages
 * [Build Instructions](How-To%3A-build-instructions)
