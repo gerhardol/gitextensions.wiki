@@ -1,5 +1,3 @@
-# CI Builds
-
 In addition to the official Git Extensions [releases](https://github.com/gitextensions/gitextensions/releases), there are more regular builds available to use.
 
 These builds:
