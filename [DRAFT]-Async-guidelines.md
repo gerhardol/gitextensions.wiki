@@ -1,3 +1,9 @@
+* Repository: [Microsoft/vs-threading](https://github.com/Microsoft/vs-threading)
+* Developers should be aware of the [Three Threading Rules](https://github.com/Microsoft/vs-threading/blob/master/doc/threading_rules.md)
+* Several analyzers are included to help identify problems early in the development process: https://github.com/Microsoft/vs-threading/blob/master/doc/analyzers/index.md
+
+- - -
+
 **Q:** When to use `SwitchTo(alwaysYield: true)`? Is there a general rule saying when it should be used?
 
 **A:** When you call an asynchronous method, the part of the method up to the first `await` always runs synchronously. To avoid this behavior, `Task.Run` can be used to force the operation to start on a different thread (or be queued). Since you can't synchronously block on it later (per the 3rd rule) - you instead switch to using `Run` or `RunAsync` to start asynchronous operations (or in one of its callers), and then you can `await`/`Join` on that later.
