@@ -1,3 +1,13 @@
+**Q:** When to use `SwitchTo(alwaysYield: true)`? Is there a general rule saying when it should be used?
+
+**A:** When you call an asynchronous method, the part of the method up to the first `await` always runs synchronously. To avoid this behavior, `Task.Run` can be used to force the operation to start on a different thread (or be queued). Since this would break threading rule 3, we instead switch to using `Run` or `RunAsync` to start asynchronous operations. However, `JoinableTaskFactory.RunAsync` behaves like other asynchronous methods, and doesn't yield prior to an explicit `await`. By calling `SwitchTo`, you do two things here:
+  * you guarantee that the code afterwards is executing on the thread pool
+  * If the code was already on the thread pool, you force the operation to yield and not continue synchronously
+
+When switching from `Task.Run` to `JoinableTaskFactory.Run` (or `RunAsync`), the `SwitchTo` call is required to preserve semantics. If you don't need to force the code to execute as a separate operation, `SwitchTo` without the extra argument is more efficient.
+
+- - -
+
 If/when a synchronous invocation is changed to asynchronous, keep the following sequence in mind:
 
 1. Refresh triggered by action on main thread
