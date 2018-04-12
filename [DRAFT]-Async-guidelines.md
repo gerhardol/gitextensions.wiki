@@ -26,9 +26,30 @@ The vs-threading library, approach and analyzers make it substantially more diff
 
 When switching from `Task.Run` to `JoinableTaskFactory.Run` (or `RunAsync`), the `SwitchTo` call is required to preserve semantics. If you don't need to force the code to execute as a separate operation, `SwitchTo` without the extra argument is more efficient.
 
+. . .
+
 **Q:** Is it ok for a public API to return `JoinableTask`?
 
 **A:** If this is actually public API in an assembly that can be referenced from the outside, it is recommended to avoid exposing `JoinableTask` anywhere. Instead, make this a method that returns a `Task`. You can store the `JoinableTask` as a private field, and in this method call `JoinableTask.JoinAsync()` and return the result (or just `await` the `JoinableTask`).
+
+. . .
+
+**Q:** Is it ok to use `ConfigureAwait` with `JoinableTaskFactory`?
+E.g.:
+```
+ThreadHelper.JoinableTaskFactory.RunAsync(async () =>
+{
+    var result = await DoWorkAsync().ConfigureAwait(false);
+    // ...
+});
+```
+
+**A:** We don't tend to need or use `ConfigureAwait(false)` when using JTF. 
+If you do want to be on a background thread, this doesn't guarantee it since if the `Task` you're awaiting is already done, no yield will occur. 
+If you really want to be on a background thread, `await TaskScheduler.Default;` does the trick, as you know.
+In a nutshell:
+* Use `ConfigureAwait(false)` before switching to a background thread and when staying on a background thread
+* Do not use `ConfigureAwait` before switching to the main thread or when staying on the main thread
 
 - - -
 
