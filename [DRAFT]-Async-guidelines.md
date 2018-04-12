@@ -1,3 +1,16 @@
+Starting with v3.0 the project is using the [Microsoft/vs-threading library](https://github.com/Microsoft/vs-threading).
+The .NET Tasks implementation is very good at many things, but it has some serious limitations when it comes to two specific areas:
+
+* Applications that have a dedicated UI thread
+* Applications that mix synchronous and asynchronous code
+
+In the presence of the above, applications are prone to failures with one of the following root causes:
+
+* Deadlock involving the UI thread
+* Logic errors due to reentrancy during a blocking wait
+
+The vs-threading library, approach and analyzers make it substantially more difficult for errors in these categories to manifest at runtime. If this isn't already the new normal for applications that have a GUI thread, it will be soon. The logic behind the library is already hardened, and performance is proven at the scale of Visual Studio.
+
 * Repository: [Microsoft/vs-threading](https://github.com/Microsoft/vs-threading)
 * Developers should be aware of the [Three Threading Rules](https://github.com/Microsoft/vs-threading/blob/master/doc/threading_rules.md)
 * Several analyzers are included to help identify problems early in the development process: https://github.com/Microsoft/vs-threading/blob/master/doc/analyzers/index.md
