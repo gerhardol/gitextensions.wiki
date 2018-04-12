@@ -26,6 +26,10 @@ The vs-threading library, approach and analyzers make it substantially more diff
 
 When switching from `Task.Run` to `JoinableTaskFactory.Run` (or `RunAsync`), the `SwitchTo` call is required to preserve semantics. If you don't need to force the code to execute as a separate operation, `SwitchTo` without the extra argument is more efficient.
 
+**Q:** Is it ok for a public API to return `JoinableTask`?
+
+**A:** If this is actually public API in an assembly that can be referenced from the outside, it is recommended to avoid exposing `JoinableTask` anywhere. Instead, make this a method that returns a `Task`. You can store the `JoinableTask` as a private field, and in this method call `JoinableTask.JoinAsync()` and return the result (or just `await` the `JoinableTask`).
+
 - - -
 
 If/when a synchronous invocation is changed to asynchronous, keep the following sequence in mind:
