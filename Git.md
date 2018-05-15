@@ -1,6 +1,6 @@
 GitExtensions uses an external installation of Git, so Git can be updated separately from GitExtensions.
 In Windows, the standard Git distribution from Git-for-Windows is used, other distributions (like Cygwin Git) could work but are not officially supported.
-GiExtensions up until 2.51.01 included a Git installer.
+GitExtensions up until 2.51.01 included a Git installer.
 
 The minimal and recommended Git version may depend on the GitExtensions version. The Git distribution could be incompatible in certain aspects with GE for instance due to changed paths and deprecated commands.
 
