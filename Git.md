@@ -9,6 +9,7 @@ Minimal Git version:
  * >= 2.51.02: 2.9.0
 
 Recommended Git version: 2.17.0
+
 For versions up to 2.51.01 a Git installer was included and was the Git version tested with that release. In 2.51.02 a check for recommended version was included instead. However, quite often Git had to be updated for other reasons, like GitHub requires Git 2.16 credential manager. Later version should be usable too, this wiki should be updated when confirmed.
 
 Git-for-Windows is available at: https://git-scm.com/downloads
