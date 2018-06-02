@@ -3,7 +3,7 @@ If you wish to contribute to the project, please familiarise yourself with the f
 
 ## Coding guide
 * Follow the [Coding Style](Guidelines%3A-Coding-Style)
-* Minimal supported Git version is 2.0, you should have this in mind when adding new features
+* Minimal supported Git version is 2.9, you should have this in mind when adding new features
 * Reuse [UserControls](Guidelines%3A-reuse-UserControls) before implementing things twice
 * Make sure your change doesn't introduce compiler warnings
 * When creating new Forms/Controls, take care of scalability and resizability (use layout managers).
@@ -23,13 +23,12 @@ Put yourself in shoes of reviewers and your fellow developers, do you really car
 
 ## Updating the Documentation
 If you wish to help maintain the documentation, then please see the following links for further information.
-* [Overview](GitExtensionsDoc-overview): an overview of how the repository is organised and documentation is created.
+* [Overview](GitExtensionsDoc-overview): an overview of how the repository is organized and documentation is created.
 * [Current Release](How-To%3A-update-documentation-for-the-current-release): how to update the documentation for the currently released version of Git Extensions. 
 * [Future Release](How-To%3A-update-documentation-for-the-next-release): how to update the documentation for future versions of Git Extensions. This is for the developers of Git Extensions who are adding new features or bug fixes that will be released at some future date
 
 ## How to create the installer
 
-* Download and install WiX [http://wixtoolset.org/](http://wixtoolset.org/)
 * Run `Setup\BuildInstallers.cmd` to build the installers
 
 ## Other pages
