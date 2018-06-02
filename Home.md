@@ -1,4 +1,7 @@
-If you wish to contribute to the project, please familiarise yourself with the following guidelines.
+User documentation is available at [](https://git-extensions-documentation.readthedocs.io/en/latest/).
+This wiki is primarily about maintaining the application.
+
+If you wish to contribute to the project, please familiarize yourself with the following guidelines.
 * [Contributor guidelines](Guidelines%3A-contributor)
 
 ## Coding guide
