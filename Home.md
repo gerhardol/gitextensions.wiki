@@ -1,4 +1,4 @@
-User documentation is available at [](https://git-extensions-documentation.readthedocs.io/en/latest/).
+User documentation is available in the [online manual](https://git-extensions-documentation.readthedocs.io/en/latest/).
 This wiki is primarily about maintaining the application.
 
 If you wish to contribute to the project, please familiarize yourself with the following guidelines.
