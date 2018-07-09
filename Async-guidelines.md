@@ -15,6 +15,9 @@ The vs-threading library, approach and analyzers make it substantially more diff
 * Developers should be aware of the [Three Threading Rules](https://github.com/Microsoft/vs-threading/blob/master/doc/threading_rules.md)
 * Several analyzers are included to help identify problems early in the development process: https://github.com/Microsoft/vs-threading/blob/master/doc/analyzers/index.md
 
+
+Please start with reading the following: **https://github.com/Microsoft/vs-threading/blob/master/doc/cookbook_vs.md**
+
 - - -
 
 **Q:** When to use `SwitchTo(alwaysYield: true)`? Is there a general rule saying when it should be used?
