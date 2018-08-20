@@ -1,8 +1,8 @@
 ## How to build and test on MS Windows in MS Visual Studio
 
-| Version 3.0x (master branch) | Version 2.5x (release/2.5x branch) |
+| Version 3.0x (master branch)  | Version 2.5x (release/2.5x branch)  |
 |-------------------------------|-------------------------------------|
-| Visual Studio 2017 (v15.5+), C# 7.2 featureset.  | Visual Studio 2015/2017 |
+| Visual Studio 2017 (v15.7+), C# 7.3 featureset. | Visual Studio 2015/2017 |
 
 In both cases Community Edition is sufficient.
 
@@ -13,6 +13,7 @@ If you have never set up NuGet, open Visual Studio, and go to Tools > Options. S
 4. Push F5 to build and run GitExtensions project.
 
 ### Building the installer
+ * install Visual Studio C++ featureset including "Visual C++ ATL for x86 and x64"
  * Run <GitExtensions>\Setup\BuildInstallers.cmd
 
 ### Running tests
