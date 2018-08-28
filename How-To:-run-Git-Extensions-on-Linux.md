@@ -30,6 +30,8 @@ Unzip to any folder
 
 5. Start GitExtensions<br/>
 Open GitExtensions folder and double click GitExtensions.exe<br/>
+If error occurred, then open terminal and execute the following command. 
+sh gitext.sh 
 when you first start you will see a language selection<br/>
 ![select language](http://joxi.ru/ZrJwd8f1Xaxemj.jpg)
 
