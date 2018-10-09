@@ -1,0 +1,1784 @@
+package framework.driver.common;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.lang.reflect.Field;
+import java.net.Authenticator;
+import java.net.PasswordAuthentication;
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.nio.charset.Charset;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Properties;
+import java.util.Set;
+
+import org.apache.commons.io.FilenameUtils;
+import org.apache.logging.log4j.LogManager;
+
+import com.applitools.eyes.MatchLevel;
+import com.applitools.eyes.RectangleSize;
+import com.applitools.eyes.StitchMode;
+import framework.driver.implementation.tandem.TandemExecutor;
+import framework.reporting.ReportManager.ResultLevel;
+import framework.user_interface.BrowserUtility;
+import framework.user_interface.UIObjectUtility;
+import framework.user_interface.WebDriverFactory;
+
+/**
+ * A class representing the run-time settings used by the framework for
+ * execution of test cases
+ * 
+ * @author 
+ *
+ */
+public class RunEnvironment {
+
+	private HashMap<String, String> configurationMap = new HashMap<String, String>();
+	// Since the result folder location received from the config file can be
+	// update by the framework in case of a conflict, this variable is used to
+	// hold the result folder name update by the framework
+	private String resultFolder = null;
+	private static final String DEFAULT_SCREENSHOT_LEVEL = ResultLevel.FAIL.name();
+	private static final String DEFAULT_EXECUTION_MARKER_FILE_NAME = "ExecutionCompleted.txt";
+	private static final String DEFAULT_RESULT_LEVEL = ResultLevel.INFO.name();
+	public static final String LIST_SEPERATOR = ";";
+	private String appName;
+	private static final String DEFAULT_REPORT_TYPES = "HtmlReport;ExcelReport";
+	private static final String DEFAULT_DEEP_FRAME_OBJECT_SEARCH = "false";
+	private static final String DEFAULT_SHOW_HTML_REPORT_AFTER_EXECUTION = "true";
+	private static final String DEFAULT_HIGHLIGHT_OBJECT_BEFORE_ACTION = "false";
+	private static final String DEFAULT_EXTERNAL_DATA_FOR_CUCUMBER_FEATURE_FILES = "false";
+	private static final String DEFAULT_PARALLEL_TEST_SCRIPT_COUNT = "1";
+	private static final String DEFAULT_PERFECT_MOBILE_CLOUD_HOST = "bofa.perfectomobile.com";
+	private static final String DEFAULT_SHARE_MOBILE_DEVICES_WITH_ECLIPSE_PLUGIN = "false";
+	private static final String DEFAULT_EMBED_SCREENSHOTS_IN_HTML_REPORT = "false";
+	private static final String DEFAULT_CHOOSE_ENVIRONMENT_SPECIFIC_DATA_SHEET = "true";
+	private static final String DEFAULT_TANDEM_CUCUMBER_FIND_TARGET_PAGE = "false";
+	private static final String DEFAULT_SEND_EMAIL_POST_EXECUTION = "false";
+	private static final String DEFAULT_TANDEM_CUCUMBER_CATALOG_PATH = "catalogs/TandemCucumberCatalog.xls";
+	private static final String DEFAULT_TANDEM_LOOK_FOR_DELAY = "0";
+
+	private static final String DEFAULT_APPLITOOLS_VALIDATION = "false";
+	private static final String DEFAULT_AUTO_APPLITOOLS_PAGE_VALIDATION = "false";
+	private static final String DEFAULT_APPLITOOLS_FORCE_FULL_PAGE_SCREENSHOTS = "true";
+	private static final String DEFAULT_APPLITOOLS_STITCH_MODE = "css";
+	private static final String DEFAULT_APPLITOOLS_MATCH_LEVEL = "layout2";
+	private static final String DEFAULT_APPLITOOLS_HIDE_SCROLLBARS = "true";
+	private static final String DEFAULT_ADD_TO_JAVA_LIBRARY_PATH = "C:/AutomationJava/Software/";
+
+	public static final String DEFAULT_SCREENSHOT_CAPTURE_MODE = "selenium";
+
+	private static final String DEFAULT_SELENIUM_GRID_URL = "http://localhost:4444/wd/hub";
+
+	private static final String DEFAULT_SCREENSHOT_QUALITY = "0.4";
+
+	private boolean isBuilt = false;
+	// Make sure not to use logger until asked for in this class, this class is
+	// the base for the reporter and until the reporter is ready making log
+	// statements can throw errors
+	private org.apache.logging.log4j.Logger logger = LogManager.getLogger();
+
+	/**
+	 * Constants representing the types of Keyword Drivers available
+	 * 
+	 * @author nbsvt2c
+	 *
+	 */
+	public enum REPORT_TYPE_CONSTANT {
+		// CEW-925 Added new enum to support various jenkins reporting in Email Body | Ashwarya Singh
+		//HTML_REPORT("HtmlReport"), EXCEL_REPORT("ExcelReport"), HTML_SUITE_REPORT("HtmlSuiteReport");
+		HTML_REPORT("HtmlReport"), EXCEL_REPORT("ExcelReport"),JUNIT_REPORT ("JUnitReport"),CUCUMBER_JSON_REPORT("CucumberJsonReport"), HTML_SUITE_REPORT("HtmlSuiteReport"),XML_REPORT(""),TESTNG_REPORT("TestNGReport");		
+		private String value;
+
+		REPORT_TYPE_CONSTANT(String value) {
+			this.value = value;
+		}
+
+		public static REPORT_TYPE_CONSTANT fromString(String value) {
+			value = value.toUpperCase().trim();
+			REPORT_TYPE_CONSTANT toReturn = null;
+			for (REPORT_TYPE_CONSTANT each : REPORT_TYPE_CONSTANT.values()) {
+				if (each.value().toUpperCase().trim().equals(value)) {
+					toReturn = each;
+					break;
+				}
+			}
+			return toReturn;
+		}
+
+		public String value() {
+			return value;
+		}
+	}
+
+	/**
+	 * Constants representing the types of Keyword Drivers available
+	 * 
+	 * @author nbsvt2c
+	 *
+	 */
+	public enum KEYWORD_DRIVER_TYPE_CONSTANT {
+		TANDEM_DRIVER("TandemDriver"), CUCUMBER_DRIVER("CucumberDriver");
+		private String value;
+
+		KEYWORD_DRIVER_TYPE_CONSTANT(String value) {
+			this.value = value;
+		}
+
+		public static KEYWORD_DRIVER_TYPE_CONSTANT fromString(String value) {
+			value = value.toUpperCase().trim();
+			KEYWORD_DRIVER_TYPE_CONSTANT toReturn = null;
+			for (KEYWORD_DRIVER_TYPE_CONSTANT each : KEYWORD_DRIVER_TYPE_CONSTANT.values()) {
+				if (each.value().toUpperCase().trim().equals(value)) {
+					toReturn = each;
+					break;
+				}
+			}
+			return toReturn;
+		}
+
+		public String value() {
+			return value;
+		}
+	}
+
+	/**
+	 * Constants representing the execution mode, local, remote or auto
+	 * 
+	 * @author nbsvt2c
+	 *
+	 */
+	public enum EXECUTION_MODE {
+		LOCAL_DESKTOP_WEB("local_desktop_web"), REMOTE_DESKTOP_WEB("remote_desktop_web"), LOCAL("local"), REMOTE(
+				"remote"), REMOTE_MOBILE_WEB(
+						"remote_mobile_web"), REMOTE_MOBILE_APP("remote_mobile_app"), SELENIUM_GRID("selenium_grid");
+		String value;
+
+		EXECUTION_MODE(String value) {
+			this.value = value;
+		}
+
+		public String value() {
+			return value;
+		}
+
+		public static EXECUTION_MODE fromString(String value) {
+			value = value.toUpperCase().trim();
+			EXECUTION_MODE toReturn = null;
+			for (EXECUTION_MODE each : EXECUTION_MODE.values()) {
+				if (each.value().toUpperCase().trim().equals(value)) {
+					toReturn = each;
+					break;
+				}
+			}
+			return toReturn;
+		}
+	}
+
+	/**
+	 * Configuration constants whose values are to be set before execution
+	 * 
+	 * @author Lavneesh Chandna
+	 *
+	 */
+	public enum CONFIGURATION_CONSTANT {
+		APP_RUN_ENVIRONMENT("env"), IE_DRIVER_LOCATION("ie_driver_server_location"), PHANTOM_DRIVER_LOCATION(
+				"phantom_driver_server_location"), CHROME_DRIVER_LOCATION(
+						"chrome_driver_server_location"), APPLICATION_URL(
+								"application_url"), PARALLEL_TEST_SCRIPT_COUNT(
+										"parallel_test_script_count"), TEST_SCRIPT_PATH(
+												"test_script_path"), TEST_SUITE_PATH(
+														"test_suite_path"), INSTRUCTION_SHEET_PATH(
+																"instruction_sheet_path"), EMBED_SCREENSHOTS_IN_HTML_REPORT(
+																		"embed_screenshots_in_html_report"), RESULT_FOLDER(
+																				"result_folder"), RESULT_LEVEL(
+																						"result_level"), SCREENSHOT_LEVEL(
+																								"screenshot_level"), SCREENSHOT_QUALITY(
+																										"screenshot_quality"), EXECUTION_MARKER(
+																												"execution_marker_file_name"), WIN_DIALOG_HANDLER_EXECUTABLE_PATH(
+																														"win_dialog_handler_executable_path"), REPORT_TYPES(
+																																"report_types"), SCRIPT_RESOURCES_CATALOG_PATH(
+																																		"script_resources_catalog_path"), ENABLE_DEEP_FRAME_OBJECT_SEARCH(
+																																				"enable_deep_frame_object_search"), USE_EXTERNAL_DATA_FOR_CUCUMBER_FEATURE_FILES(
+																																						"use_external_data_for_cucumber_feature_files"), CODED_UI_DLL_PATH(
+																																								"coded_ui_dll_path"), EXTRA_CONFIG_PATH_PREFIX(
+																																										"extra_config_"), WEB_DRIVER_CAPS_CONFIG(
+																																												"web_driver_caps_config"), PERFECTO_MOBILE_CLOUD_HOST(
+																																														"perfecto_mobile_cloud_host"), PERFECTO_MOBILE_CLOUD_USER_NAME(
+																																																"perfecto_mobile_cloud_user_name"), PERFECTO_MOBILE_CLOUD_PASSWORD(
+																																																		"perfecto_mobile_cloud_password"), SAUCE_CONNECT_SETUP_TUNNEL(
+																																																				"sauce_connect_setup_tunnel"), SAUCE_CONNECT_USER_NAME(
+																																																						"sauce_connect_user_name"), SAUCE_CONNECT_PASSWORD(
+																																																								"sauce_connect_password"), SAUCE_CONNECT_PORT(
+																																																										"sauce_connect_port"), PROXY_SERVER_URL(
+																																																												"proxy_server_url"), PROXY_SERVER_USER_NAME(
+																																																														"proxy_server_user_name"), PROXY_SERVER_PASSWORD(
+																																																																"proxy_server_password"), PROXY_SERVER_PORT(
+																																																																		"proxy_server_port"), BROWSER_TYPE(
+																																																																				"browser_type"), SAUCE_CONNECT_EXECUTABLE_PATH(
+																																																																						"sauce_connect_executable_path"), EXECUTION_MODE(
+																																																																								"execution_mode"), OVERWRITE_RESULTS_FOLDER(
+																																																																										"overwrite_results_folder"), SHARE_MOBILE_DEVICES_WITH_ECLIPSE_PLUGIN(
+																																																																												"share_mobile_devices_with_eclipse_plugin"), BROWSER_SYNC_TIME(
+																																																																														"browser_sync_time"), OBJECT_SYNC_TIME(
+																																																																																"object_sync_time"), TANDEM_FAST_MODE(
+																																																																																		"tandem_fast_mode"), SHOW_HTML_REPORT_AFTER_EXECUTION(
+																																																																																				"show_html_report_after_execution"), HIGHLIGHT_OBJECT_BEFORE_ACTION(
+																																																																																						"highlight_object_before_action"), CHOOSE_ENVIRONMENT_SPECIFIC_DATA_SHEET(
+																																																																																								"choose_environment_specific_data_sheet"), TANDEM_CUCUMBER_FIND_LOST_TARGET_PAGE(
+																																																																																										"tandem_cucumber_find_lost_target_page"), TANDEM_CUCUMBER_CATALOG_PATH(
+																																																																																												"tandem_cucumber_catalog_path"), BROWSER_WINDOW_SIZE(
+																																																																																														"browser_window_size"), EMAIL_SEND_POST_EXECUTION(
+																																																																																																"email_send_post_execution"), EMAIL_SEND_NOTIFICATION_TO(
+																																																																																																		"email_send_notification_to"), EMAIL_SEND_NOTIFICATION_CC(
+																																																																																																				"email_send_notification_cc"),EMAIL_REPORT_TITLE(
+																																																																																																				"email_report_title"), CHARSET_ENCODING(
+																																																																																																						"charset_encoding"), APPLITOOLS_BASELINE_NAME(
+																																																																																																								"applitools_baseline_name"), APPLITOOLS_VALIDATION(
+																																																																																																										"applitools_validation"), APPLITOOLS_AUTO_NEW_PAGE_VALIDATION(
+																																																																																																												"applitools_auto_new_page_validation"), APPLITOOLS_FORCE_FULL_PAGE_SCREENSHOTS(
+																																																																																																														"applitools_force_full_page_screenshots"), APPLITOOLS_MATCH_LEVEL(
+																																																																																																																"applitools_match_level"), APPLITOOLS_HIDE_SCROOLBARS(
+																																																																																																																		"appliools_hide_scrollbar"), APPLITOOLS_STITCH_MODE(
+																																																																																																																				"applitools_stitch_mode"), APPLITOOLS_RECTANGLE_SIZE(
+																																																																																																																						"applitools_rectangle_size"), APPLITOOLS_TEST_NAME(
+																																																																																																																								"applitools_test_name"), APPLITOOLS_BATCH_NAME(
+																																																																																																																										"applitools_batch_name"), APPLITOOLS_BATCH_ID(
+																																																																																																																												"applitools_batch_id"), SAUCE_LABS_SCREEN_RESOLUTION(
+																																																																																																																														"sauce_labs_screen_resolution"), TANDEM_LOOK_FOR_DELAY(
+																																																																																																																																"tandem_look_for_delay"), CUCUMBER_TAGS(
+																																																																																																																																		"cucumber_tags"), ADD_TO_JAVA_LIBRARY_PATH(
+																																																																																																																																				"add_to_java_library_path"), SCREENSHOT_CAPTURE_MODE(
+																																																																																																																																						"screenshot_capture_mode"), SELENIUM_GRID_URL(
+																																																																																																																																								"selenium_grid_url"), HTML_REPORT_TABS("html_report_tabs") ;
+		private String value;
+
+		CONFIGURATION_CONSTANT(String value) {
+			this.value = value;
+		}
+
+		public static CONFIGURATION_CONSTANT fromString(String value) {
+			value = value.toUpperCase().trim();
+			CONFIGURATION_CONSTANT toReturn = null;
+			for (CONFIGURATION_CONSTANT each : CONFIGURATION_CONSTANT.values()) {
+				if (each.value().toUpperCase().trim().equals(value)) {
+					toReturn = each;
+					break;
+				}
+			}
+			return toReturn;
+		}
+
+		public String value() {
+			return value;
+		}
+
+	}
+
+	/**
+	 * This is responsible for creating and distributing Thread local instances
+	 * of the RunEnvironment class
+	 */
+	private static final ThreadLocal<RunEnvironment> runEnvs = new ThreadLocal<RunEnvironment>() {
+		@Override
+		protected RunEnvironment initialValue() {
+			return new RunEnvironment();
+		}
+	};
+
+	/**
+	 * Initialize a ThreadLocal {@link RunEnvironment} instance using an
+	 * {@link InputStream} and command line arguments
+	 * 
+	 * @param is
+	 * @throws IOException
+	 */
+	public static RunEnvironment getInstance(InputStream is, String[] cmdArgs) throws Exception {
+		RunEnvironment env = runEnvs.get();
+		env.build(is, cmdArgs);
+		env.isBuilt = true;
+		return env;
+	}
+
+	/**
+	 * Initialize a ThreadLocal {@link RunEnvironment} instance using an
+	 * {@link InputStream}
+	 * 
+	 * @param is
+	 * @throws IOException
+	 */
+	public static RunEnvironment getInstance(InputStream is) throws Exception {
+		return getInstance(is, null);
+	}
+
+	/**
+	 * Get an already initialized ThreadLocal instance of the
+	 * {@link RunEnvironment} class
+	 * 
+	 * @return
+	 * @throws Exception
+	 */
+	public static RunEnvironment getInstance() {
+		RunEnvironment env = runEnvs.get();
+		if (!env.isBuilt) {
+			// System.err.println("Run environment instance asked for before
+			// initialization");
+		}
+		return env;
+	}
+
+	/**
+	 * Initializes a blank {@link RunEnvironment}, if used, then build method
+	 * must be called with appropriate arguments to build the
+	 * {@link RunEnvironment} object properly
+	 */
+	private RunEnvironment() {
+	}
+
+	/**
+	 * Get the complete configuration map contained with the RunEnvironment
+	 * instance
+	 * 
+	 * @return
+	 */
+	public HashMap<String, String> getConfigurationMap() {
+		return configurationMap;
+	}
+
+	/**
+	 * Set the value of any of the {@link RunEnvironment}'s properties
+	 * 
+	 * @param envConstant
+	 *            {@link CONFIGURATION_CONSTANT} whose value is to be set
+	 * @param value
+	 *            String value to set
+	 */
+	public void setConfigurationValue(String env, String value) {
+		configurationMap.put(env, value);
+
+	}
+
+	/**
+	 * Get the String value of {@link RunEnvironment}'s
+	 * {@link CONFIGURATION_CONSTANT}
+	 * 
+	 * @param envConstant
+	 * @return
+	 */
+	public String getConfigurationValue(CONFIGURATION_CONSTANT envConstant) {
+		String toReturn = null;
+		if (configurationMap.containsKey(envConstant.value())) {
+			toReturn = configurationMap.get(envConstant.value());
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Get the string env value
+	 * 
+	 * @param envConstant
+	 * @return
+	 */
+	public String getConfigurationValue(String envConstant) {
+		String toReturn = null;
+		envConstant = envConstant.toLowerCase();
+		if (configurationMap.containsKey(envConstant)) {
+			toReturn = configurationMap.get(envConstant);
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Get the string env value
+	 * 
+	 * @param envConstant
+	 * @param defaultValue
+	 * @return
+	 */
+	public String getConfigurationValue(String envConstant, String defaultValue) {
+		String toReturn = null;
+		if (configurationMap.containsKey(envConstant)) {
+			toReturn = configurationMap.get(envConstant);
+		} else {
+			toReturn = defaultValue;
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Overloaded for default value
+	 * 
+	 * @param envConstant
+	 * @param defaultValue
+	 * @return
+	 */
+	public String getConfigurationValue(CONFIGURATION_CONSTANT envConstant, String defaultValue) {
+		String toReturn = getConfigurationValue(envConstant);
+		if (toReturn == null) {
+			toReturn = defaultValue;
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Get the list of extra config file paths provided in the main run config
+	 * file
+	 * 
+	 * @return
+	 */
+	public ArrayList<String> getExtraConfigFilePaths() {
+		String prefix = CONFIGURATION_CONSTANT.EXTRA_CONFIG_PATH_PREFIX.value().trim().toUpperCase();
+		ArrayList<String> extraConfigFilePaths = new ArrayList<>();
+		for (String key : configurationMap.keySet()) {
+			if (key.toUpperCase().trim().startsWith(prefix)) {
+				extraConfigFilePaths.add(configurationMap.get(key));
+			}
+		}
+		return extraConfigFilePaths;
+	}
+
+	/**
+	 * Get the list of paths to add to the java.library.path from the
+	 * {@link CONFIGURATION_CONSTANT#ADD_TO_JAVA_LIBRARY_PATH} config property
+	 * 
+	 * @return
+	 */
+	public String[] getJavaLibraryPathsToAdd() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.ADD_TO_JAVA_LIBRARY_PATH,
+				DEFAULT_ADD_TO_JAVA_LIBRARY_PATH);
+		return value.split(LIST_SEPERATOR);
+	}
+
+	/**
+	 * Get the list of cucumber tags specified in the run config file. Tags are
+	 * specified with "@" prefix or "~@". "@" tags are the one which are
+	 * executed, "~@" tags are the ones which are not executed. Multiple tags
+	 * can be provided by separating with ";"
+	 * 
+	 * @return
+	 */
+	public String getCucumberTags() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.CUCUMBER_TAGS);
+		return value;
+	}
+
+	/**
+	 * Get the number of scripts that can be run in parallel if it is a suite
+	 * execution
+	 * 
+	 * @return
+	 */
+	public int parallelTestScriptCount() {
+		int toReturn;
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.PARALLEL_TEST_SCRIPT_COUNT,
+				DEFAULT_PARALLEL_TEST_SCRIPT_COUNT);
+		toReturn = Integer.parseInt(value);
+		return toReturn;
+	}
+
+	/**
+	 * Check whether to overwrite the results folder if already found
+	 * 
+	 * @return
+	 */
+	public boolean overwriteResultsFolder() {
+		boolean toReturn = false;
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.OVERWRITE_RESULTS_FOLDER);
+		if (value != null) {
+			toReturn = Boolean.valueOf(value);
+		}
+		return toReturn;
+	}
+
+	public boolean shareMobileDevicesWithEclipsePlugin() {
+		boolean toReturn = false;
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.SHARE_MOBILE_DEVICES_WITH_ECLIPSE_PLUGIN);
+		if (value == null) {
+			toReturn = Boolean.valueOf(DEFAULT_SHARE_MOBILE_DEVICES_WITH_ECLIPSE_PLUGIN);
+		} else {
+			toReturn = Boolean.valueOf(value);
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Whether to embed screenshots inside the html report or keep them as links
+	 * 
+	 * @return
+	 */
+	public boolean embedScreenshotsInHtmlReport() {
+		boolean toReturn = false;
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.EMBED_SCREENSHOTS_IN_HTML_REPORT);
+		if (value == null) {
+			toReturn = Boolean.valueOf(DEFAULT_EMBED_SCREENSHOTS_IN_HTML_REPORT);
+		} else {
+			toReturn = Boolean.valueOf(value);
+		}
+		return toReturn;
+	}
+
+	public String getScreenshotCaptureMode() {
+		String toReturn = getConfigurationValue(CONFIGURATION_CONSTANT.SCREENSHOT_CAPTURE_MODE,
+				DEFAULT_SCREENSHOT_CAPTURE_MODE);
+		return toReturn;
+	}
+
+	public void setScreenshotCaptureMode(String value) {
+		setConfigurationValue(CONFIGURATION_CONSTANT.SCREENSHOT_CAPTURE_MODE.value(), value);
+	}
+
+	public String getSeleniumGridURL() {
+		return getConfigurationValue(RunEnvironment.CONFIGURATION_CONSTANT.SELENIUM_GRID_URL,
+				DEFAULT_SELENIUM_GRID_URL);
+	}
+
+	/**
+	 * Whether to look for environment specific data sheet when asked for a data
+	 * sheet or not
+	 * 
+	 * @return
+	 */
+	public boolean chooseEnvironmentSpecificDataSheet() {
+		boolean toReturn = false;
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.CHOOSE_ENVIRONMENT_SPECIFIC_DATA_SHEET,
+				DEFAULT_CHOOSE_ENVIRONMENT_SPECIFIC_DATA_SHEET);
+		toReturn = Boolean.valueOf(value);
+		return toReturn;
+	}
+
+	/**
+	 * Whether to look for target page when no page information is provided in
+	 * the navigation catalog for the current group operation
+	 * 
+	 * @return
+	 */
+	public boolean findLostTargetPageInTandemCucumber() {
+		boolean toReturn = false;
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.TANDEM_CUCUMBER_FIND_LOST_TARGET_PAGE,
+				DEFAULT_TANDEM_CUCUMBER_FIND_TARGET_PAGE);
+		toReturn = Boolean.valueOf(value);
+		return toReturn;
+	}
+
+	/**
+	 * Whether to send email after the execution is complete, relevant email
+	 * config should be provided.
+	 * 
+	 * @return
+	 */
+	public boolean sendEmailPostExecution() {
+		boolean toReturn = false;
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.EMAIL_SEND_POST_EXECUTION,
+				DEFAULT_SEND_EMAIL_POST_EXECUTION);
+		toReturn = Boolean.valueOf(value);
+		return toReturn;
+	}
+
+	/**
+	 * Get the list of recipients who should receive the email after execution
+	 * 
+	 * @return String value
+	 */
+	public String sendEmailNotificationTo() {
+		String defEmailTo = null;
+		defEmailTo = getConfigurationValue(CONFIGURATION_CONSTANT.EMAIL_SEND_NOTIFICATION_TO);
+		String envEmailTo = getConfigurationValue(getApplicationRunEnvironment().toLowerCase() + "_"
+				+ CONFIGURATION_CONSTANT.EMAIL_SEND_NOTIFICATION_TO.toString().toLowerCase());
+		if (defEmailTo == null && envEmailTo == null) {
+			return null;
+		}
+		String toReturn;
+		if (defEmailTo == null) {
+			toReturn = envEmailTo;
+		} else if (envEmailTo == null) {
+			toReturn = defEmailTo;
+		} else {
+			toReturn = defEmailTo + LIST_SEPERATOR + envEmailTo;
+		}
+		toReturn = toReturn.replaceAll(LIST_SEPERATOR + LIST_SEPERATOR, LIST_SEPERATOR);
+		return toReturn;
+	}
+	
+	/**
+	 * Get the list of cc recipients who should receive the email after execution
+	 * 
+	 * @return String value
+	 */
+	public String sendEmailNotificationCC() {
+		String strEmailCC = null;
+		strEmailCC = getConfigurationValue(CONFIGURATION_CONSTANT.EMAIL_SEND_NOTIFICATION_CC);
+		return strEmailCC;
+	}
+
+	/**
+	 * Get the title of the report to display in the email report
+	 * 
+	 * @return
+	 */
+	public String getEmailReportTitle() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.EMAIL_REPORT_TITLE);
+		return value;
+	}
+
+	/**
+	 * Get the rectangle size at which applitools screenshots should be
+	 * validated
+	 * 
+	 * @return
+	 */
+	public RectangleSize getApplitoolsRectangleSize() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.APPLITOOLS_RECTANGLE_SIZE);
+		RectangleSize toReturn = null;
+		if (value != null) {
+			try {
+				String[] nums = value.toUpperCase().trim().split("X");
+				int num1, num2;
+				num1 = Integer.parseInt(nums[0]);
+				num2 = Integer.parseInt(nums[1]);
+				toReturn = new RectangleSize(num1, num2);
+			} catch (Exception e) {
+			}
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Get the name to pass to the applitools driver
+	 * 
+	 * @return
+	 */
+	public String getApplitoolsTestName() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.APPLITOOLS_TEST_NAME);
+		String toReturn = null;
+		if (value != null && (!value.trim().equals(""))) {
+			toReturn = value.trim();
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Get the screen resolution at which sauce labs machine should be set
+	 * 
+	 * @return
+	 */
+	public String getSauceLabsScreenResolution() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.SAUCE_LABS_SCREEN_RESOLUTION);
+		String toReturn = null;
+		if (value != null && (!value.trim().equals(""))) {
+			toReturn = value.trim();
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Get the name of the batch under which to execute the test script
+	 * 
+	 * @return
+	 */
+	public String getApplitoolsBatchName() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.APPLITOOLS_BATCH_NAME);
+		String toReturn = null;
+		if (value != null && (!value.trim().equals(""))) {
+			toReturn = value.trim();
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Get the id of the batch under which to execute the test script
+	 * 
+	 * @return
+	 */
+	public String getApplitoolsBatchID() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.APPLITOOLS_BATCH_ID);
+		String toReturn = null;
+		if (value != null && (!value.trim().equals(""))) {
+			toReturn = value.trim();
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Get the applitools match level
+	 * 
+	 * @return
+	 */
+	public MatchLevel getApplitoolsMatchLevel() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.APPLITOOLS_MATCH_LEVEL,
+				DEFAULT_APPLITOOLS_MATCH_LEVEL);
+		MatchLevel toReturn = null;
+		switch (value.toUpperCase().trim()) {
+		case "CONTENT":
+			toReturn = MatchLevel.CONTENT;
+			break;
+		case "EXACT":
+			toReturn = MatchLevel.EXACT;
+			break;
+		case "LAYOUT":
+			toReturn = MatchLevel.LAYOUT;
+			break;
+		case "LAYOUT2":
+			toReturn = MatchLevel.LAYOUT2;
+			break;
+		case "NONE":
+			toReturn = MatchLevel.NONE;
+			break;
+		case "STRICT":
+			toReturn = MatchLevel.STRICT;
+			break;
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Get applitools stitch mode
+	 * 
+	 * @return
+	 */
+	public StitchMode getApplitoolsStitchMode() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.APPLITOOLS_STITCH_MODE,
+				DEFAULT_APPLITOOLS_STITCH_MODE);
+		StitchMode toReturn = null;
+		switch (value.toUpperCase().trim()) {
+		case "CSS":
+			toReturn = StitchMode.CSS;
+			break;
+		case "SCROLL":
+			toReturn = StitchMode.SCROLL;
+			break;
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Check whether to hide scrollbars in applitools validation screenshots
+	 * 
+	 * @return
+	 */
+	public boolean hideApplitoolsScrollBars() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.APPLITOOLS_HIDE_SCROOLBARS,
+				DEFAULT_APPLITOOLS_HIDE_SCROLLBARS);
+		return Boolean.valueOf(value);
+	}
+
+	/**
+	 * Check whether applitools validation is enabled or not
+	 * 
+	 * @return
+	 */
+	public boolean enableApplitoolsFullPageScreenshots() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.APPLITOOLS_FORCE_FULL_PAGE_SCREENSHOTS,
+				DEFAULT_APPLITOOLS_FORCE_FULL_PAGE_SCREENSHOTS);
+		return Boolean.valueOf(value);
+	}
+
+	/**
+	 * Check whether default new page applitools validation is enabled or not
+	 * 
+	 * @return
+	 */
+	public boolean enableApplitoolsAutoNewPageValidation() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.APPLITOOLS_AUTO_NEW_PAGE_VALIDATION,
+				DEFAULT_AUTO_APPLITOOLS_PAGE_VALIDATION);
+		return Boolean.valueOf(value);
+	}
+
+	/**
+	 * Check whether applitools validation is enabled or not
+	 * 
+	 * @return
+	 */
+	public boolean enableApplitoolsValidation() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.APPLITOOLS_VALIDATION,
+				DEFAULT_APPLITOOLS_VALIDATION);
+		return Boolean.valueOf(value);
+	}
+
+	/**
+	 * Get the name of the baseline to use to applitools execution
+	 * 
+	 * @return
+	 */
+	public String getApplitoolsBaselineName() {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.APPLITOOLS_BASELINE_NAME);
+		return value;
+	}
+
+	/**
+	 * Get the name of the Tandem Cucumber Catalog sheet to use for this script
+	 * execution
+	 * 
+	 * @return
+	 */
+	public String getTandemCucumberCatalogPath(boolean returnDefaultIfNoneProvided) {
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.TANDEM_CUCUMBER_CATALOG_PATH,
+				returnDefaultIfNoneProvided ? DEFAULT_TANDEM_CUCUMBER_CATALOG_PATH : null);
+		return value;
+	}
+
+	/**
+	 * Get the look for delay specified in the run config file
+	 * 
+	 * @return
+	 */
+	public int getTandemLookForDelay() {
+		int value = Integer.parseInt(
+				getConfigurationValue(CONFIGURATION_CONSTANT.TANDEM_LOOK_FOR_DELAY, DEFAULT_TANDEM_LOOK_FOR_DELAY));
+		return value;
+	}
+
+	/**
+	 * Get the execution mode LOCAL/REMOTE/AUTO
+	 * 
+	 * @return
+	 */
+	public EXECUTION_MODE getExecutionMode() {
+		EXECUTION_MODE toReturn = EXECUTION_MODE.LOCAL;
+		String value = getConfigurationValue(CONFIGURATION_CONSTANT.EXECUTION_MODE);
+		if (value != null) {
+			toReturn = EXECUTION_MODE.fromString(getSessionSpecificValue(value));
+		}
+		return toReturn;
+	}
+
+	/**
+	 * The the expected window size for the browser window
+	 * 
+	 * @return String value
+	 */
+	public String getBrowserWindowSize() {
+		String toReturn = null;
+		toReturn = getConfigurationValue(CONFIGURATION_CONSTANT.BROWSER_WINDOW_SIZE);
+		return toReturn;
+	}
+
+	/**
+	 * Get the value of the {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#BROWSER_SYNC_TIME}
+	 * 
+	 * @return
+	 */
+	public int getBrowserSyncTime() {
+		int toReturn;
+		String val = getConfigurationValue(CONFIGURATION_CONSTANT.BROWSER_SYNC_TIME,
+				String.valueOf(BrowserUtility.getInstance().DEFAULT_BROWSER_SYNC_TIME_IN_SECONDS));
+		toReturn = Integer.parseInt(val);
+		return toReturn;
+	}
+
+	/**
+	 * Get the value of the {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#OBJECT_SYNC_TIME} if provided or get
+	 * {@link CONFIGURATION_CONSTANT#BROWSER_SYNC_TIME} if not provided instead
+	 * 
+	 * @return
+	 */
+	public int getObjectSyncTime() {
+		int toReturn;
+		String val = getConfigurationValue(CONFIGURATION_CONSTANT.OBJECT_SYNC_TIME,
+				String.valueOf(getBrowserSyncTime()));
+		toReturn = Integer.parseInt(val);
+		return toReturn;
+	}
+
+	/**
+	 * Get the value of the {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#TANDEM_FAST_MODE}
+	 * 
+	 * @return
+	 */
+	public boolean getTandemFastMode() {
+		boolean toReturn = false;
+		String val = getConfigurationValue(CONFIGURATION_CONSTANT.TANDEM_FAST_MODE,
+				String.valueOf(TandemExecutor.TANDEM_FAST_MODE));
+		if (val != null) {
+			toReturn = Boolean.valueOf(val);
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Get the name of the Web Driver config with which to execute the current
+	 * script
+	 * 
+	 * @return
+	 */
+	public String getWebDriverCapabilitiesConfigName() {
+		String toReturn = getConfigurationValue(CONFIGURATION_CONSTANT.WEB_DRIVER_CAPS_CONFIG);
+		if (toReturn == null) {
+			toReturn = getConfigurationValue(CONFIGURATION_CONSTANT.BROWSER_TYPE);
+		}
+		return getSessionSpecificValue(toReturn);
+	}
+
+	/**
+	 * Get the name of the Web Driver config with which to execute the current
+	 * script. Get the full value, and not session specific value
+	 * 
+	 * @return
+	 */
+	public String getFullWebDriverCapabilitiesConfigName() {
+		String toReturn = getConfigurationValue(CONFIGURATION_CONSTANT.WEB_DRIVER_CAPS_CONFIG);
+		if (toReturn == null) {
+			toReturn = getConfigurationValue(CONFIGURATION_CONSTANT.BROWSER_TYPE);
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Certain config parameters can be provided specific to the session that is
+	 * currently running. For eg: It may be required that the same test go
+	 * through multiple browsers, which is not possible in regular mode where
+	 * each new browser session will use the same caps config name and execution
+	 * mode, but by providing session specific values, each session can point to
+	 * a new target
+	 * 
+	 * @param rawValue
+	 *            Value received from the run config file, should follow the
+	 *            format: {session 1 value, session 2 value, session 3
+	 *            value,...}
+	 * @return
+	 */
+	private String getSessionSpecificValue(String rawValue) {
+		if (rawValue == null) {
+			return rawValue;
+		}
+		rawValue = rawValue.trim();
+		String sessionValue = rawValue;
+		if (rawValue.startsWith("{") && rawValue.endsWith("}")) {
+			int sessionIndex = WebDriverFactory.getInstance().getActiveWebDriverIndex();
+			if (sessionIndex == 0) {
+				// This means that no browser has been created, so we should
+				// refer to the first session values only
+				sessionIndex = 1;
+			}
+			rawValue = rawValue.substring(1, rawValue.length() - 1);
+			String[] rawValArr = rawValue.split(",");
+			if (rawValArr.length >= sessionIndex) {
+				sessionValue = rawValArr[sessionIndex - 1];
+			} else {
+				sessionValue = rawValArr[rawValArr.length - 1];
+			}
+		}
+		return sessionValue;
+	}
+
+	/**
+	 * 
+	 * Get the Sauce Connect user name**@return
+	 */
+	public String getSauceConnectUserName() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.SAUCE_CONNECT_USER_NAME);
+	}
+
+	/**
+	 * Get the Sauce Connect password
+	 * 
+	 * @return
+	 */
+	public String getSauceConnectPassword() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.SAUCE_CONNECT_PASSWORD);
+	}
+
+	/**
+	 * Get the Sauce Connect port
+	 * 
+	 * @return
+	 */
+	public String getSauceConnectPort() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.SAUCE_CONNECT_PORT);
+	}
+
+	/**
+	 * Check whether to setup the sauce connect tunnel
+	 * 
+	 * @return
+	 */
+	public boolean setupSauceConnectTunnel() {
+		boolean toReturn = false;
+		String val = getConfigurationValue(CONFIGURATION_CONSTANT.SAUCE_CONNECT_SETUP_TUNNEL);
+		if (val != null) {
+			toReturn = Boolean.valueOf(val);
+		}
+		return toReturn;
+	}
+
+	/**
+	 * /** Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#SAUCE_CONNECT_EXECUTABLE_PATH}
+	 * 
+	 * @return String value
+	 */
+	public String getSauceConnectExecutablePath() {
+		String toReturn = null;
+		toReturn = getConfigurationValue(CONFIGURATION_CONSTANT.SAUCE_CONNECT_EXECUTABLE_PATH);
+		return toReturn;
+	}
+
+	/**
+	 * Get the Proxy server url
+	 * 
+	 * @return
+	 */
+	public String getProxyServrUrl() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.PROXY_SERVER_URL);
+	}
+
+	/**
+	 * Get the Proxy server user name
+	 * 
+	 * @return
+	 */
+	public String getProxyServrUserName() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.PROXY_SERVER_USER_NAME);
+	}
+
+	/**
+	 * Get the Proxy server password
+	 * 
+	 * @return
+	 */
+	public String getProxyServrPassword() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.PROXY_SERVER_PASSWORD);
+	}
+
+	/**
+	 * Get the Proxy server port
+	 * 
+	 * @return
+	 */
+	public String getProxyServrPort() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.PROXY_SERVER_PORT);
+	}
+
+	/**
+	 * Get the name of environment in which the automation is executing
+	 * 
+	 * @return
+	 */
+	public String getApplicationRunEnvironment() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.APP_RUN_ENVIRONMENT);
+	}
+
+	/**
+	 * Overloaded to support default value
+	 * 
+	 * @param defaultValue
+	 * @return
+	 */
+	public String getApplicationRunEnvironment(String defaultValue) {
+		String toReturn = getApplicationRunEnvironment();
+		if (toReturn == null) {
+			toReturn = defaultValue;
+		}
+		return toReturn;
+	}
+	
+	/** 
+	 * CEW-867 - Get the name of environment in which the automation is executing.
+	 * 
+	 * @return
+	 */
+	public String getReportTabsTobeDisplayed() {
+		String toReturn = getConfigurationValue(CONFIGURATION_CONSTANT.HTML_REPORT_TABS);
+		if (null == toReturn) {
+			toReturn = "";
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#WIN_DIALOG_HANDLER_EXECUTABLE_PATH}
+	 * 
+	 * @return
+	 */
+	public String getWinDialogHandlerExecutablePath() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.WIN_DIALOG_HANDLER_EXECUTABLE_PATH);
+	}
+
+	/**
+	 * Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#APPLICATION_URL}. If an
+	 * {@link CONFIGURATION_CONSTANT#APP_RUN_ENVIRONMENT} environment value is
+	 * defined it is prefixed in front of the application url environment field
+	 * with "_" to fetch environment specific url, if not found base app url is
+	 * returned.
+	 * 
+	 * @return String value
+	 */
+	public String getApplicationURL() {
+		return getApplicationURL(null);
+	}
+
+	/**
+	 * Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#APPLICATION_URL}. If the
+	 * {@link CONFIGURATION_CONSTANT#APP_RUN_ENVIRONMENT} environment value is
+	 * defined its value is prefixed in front of the
+	 * {@link CONFIGURATION_CONSTANT#APPLICATION_URL} environment field with "_"
+	 * to fetch environment specific url, if not found base app url is returned.
+	 * If a valid appName is passed, it is used as a prefix with "_" in front of
+	 * the url to search for the url.
+	 * 
+	 * @return String value
+	 */
+	public String getApplicationURL(String appName) {
+		this.appName = appName;
+		String env = getApplicationRunEnvironment();
+		String url = null;
+		String appPrefix = "";
+		String envPrefix = "";
+		if (env != null && (!env.trim().equals(""))) {
+			envPrefix = env.trim().toLowerCase() + "_";
+		}
+		if (appName != null && (!appName.trim().equals(""))) {
+			appPrefix = appName.trim().toLowerCase() + "_";
+		}
+		url = getConfigurationValue(appPrefix + envPrefix + CONFIGURATION_CONSTANT.APPLICATION_URL.value());
+		if (url == null && (!appPrefix.equals(""))) {
+			url = getConfigurationValue(appPrefix + CONFIGURATION_CONSTANT.APPLICATION_URL.value());
+		}
+		if (url == null && (!envPrefix.equals(""))) {
+			url = getConfigurationValue(envPrefix + CONFIGURATION_CONSTANT.APPLICATION_URL.value());
+		}
+		if (url == null) {
+			url = getConfigurationValue(CONFIGURATION_CONSTANT.APPLICATION_URL.value());
+		}
+		return url;
+	}
+
+	/**
+	 * Get the name of the application whose url was fetched using
+	 * {@link #getApplicationURL(String)}
+	 * 
+	 * @return
+	 */
+	public String getApplicationName() {
+		return appName;
+	}
+
+	/**
+	 * Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#TEST_SUITE_PATH}
+	 * 
+	 * @return
+	 */
+	public String getTestSuitePath() {
+		String testSuitePath = getConfigurationValue(CONFIGURATION_CONSTANT.TEST_SUITE_PATH);
+		if (testSuitePath != null) {
+			// Check if the test suite is available at the given path or in
+			// the class path
+			File tsFile = new File(testSuitePath);
+			if (!tsFile.exists()) {
+				testSuitePath = getAbsoluteFileOrDirectoryPath(testSuitePath);
+				setConfigurationValue(CONFIGURATION_CONSTANT.TEST_SUITE_PATH.value(), testSuitePath);
+			}
+		}
+		return testSuitePath;
+	}
+
+	/**
+	 * Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#INSTRUCTION_SHEET_PATH}
+	 * 
+	 * @return String value
+	 */
+	public String getTestScriptPath() {
+		String insSheetPath = getConfigurationValue(CONFIGURATION_CONSTANT.INSTRUCTION_SHEET_PATH);
+		if (insSheetPath == null) {
+			insSheetPath = getConfigurationValue(CONFIGURATION_CONSTANT.TEST_SCRIPT_PATH);
+		}
+		// Check if the instruction sheet is available at the given path or in
+		// the class path
+		if (insSheetPath != null) {
+			File insFile = new File(insSheetPath);
+			if (!insFile.exists()) {
+				insSheetPath = getAbsoluteFileOrDirectoryPath(insSheetPath);
+				setConfigurationValue(CONFIGURATION_CONSTANT.INSTRUCTION_SHEET_PATH.value(), insSheetPath);
+			}
+		}
+		return insSheetPath;
+	}
+
+	/**
+	 * Get just the name of the test script file. Use this only for reporting
+	 * purpose
+	 * 
+	 * @return
+	 */
+	public String getTestScriptName() {
+		File fl = new File(getTestScriptPath());
+		return fl.getName();
+	}
+
+	/**
+	 * Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#IE_DRIVER_LOCATION}
+	 * 
+	 * @return String value
+	 */
+	public String getIeDriverServerPath() {
+		String path = getAbsoluteFileOrDirectoryPath(getConfigurationValue(CONFIGURATION_CONSTANT.IE_DRIVER_LOCATION));
+		if (path == null) {
+			return null;
+		}
+		return FilenameUtils.separatorsToSystem(path);
+	}
+
+	/**
+	 * Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#PHANTOM_DRIVER_LOCATION}
+	 * 
+	 * @return String value
+	 */
+	public String getPhantomDriverServerPath() {
+		String path = getAbsoluteFileOrDirectoryPath(
+				getConfigurationValue(CONFIGURATION_CONSTANT.PHANTOM_DRIVER_LOCATION));
+		if (path == null) {
+			return null;
+		}
+		return FilenameUtils.separatorsToSystem(path);
+	}
+
+	/**
+	 * Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#CHROME_DRIVER_LOCATION}
+	 * 
+	 * @return String value
+	 */
+	public String getChromeDriverServerPath() {
+		String path = getAbsoluteFileOrDirectoryPath(
+				getConfigurationValue(CONFIGURATION_CONSTANT.CHROME_DRIVER_LOCATION));
+		if (path == null) {
+			return null;
+		}
+		return FilenameUtils.separatorsToSystem(path);
+	}
+
+	/**
+	 * Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#RESULT_FOLDER}
+	 * 
+	 * @return String value
+	 */
+	public String getResultFolder() {
+		if (resultFolder == null) {
+			String path = getAbsoluteFileOrDirectoryPath(getConfigurationValue(CONFIGURATION_CONSTANT.RESULT_FOLDER));
+			if (path == null) {
+				return null;
+			}
+			return FilenameUtils.separatorsToSystem(path);
+		} else {
+			return resultFolder;
+		}
+	}
+
+	/**
+	 * This method is used to store the result folder path returned by the
+	 * framework. This is the actual result folder path used for creating the
+	 * report.
+	 * 
+	 * @param resultFolder
+	 */
+	public void updateResultFolderPath(String resultFolder) {
+		this.resultFolder = resultFolder;
+	}
+
+	/**
+	 * Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#RESULT_LEVEL}
+	 * 
+	 * @return String value
+	 */
+	public ResultLevel getResultLevel() {
+		return ResultLevel.fromString(getConfigurationValue(CONFIGURATION_CONSTANT.RESULT_LEVEL, DEFAULT_RESULT_LEVEL));
+	}
+
+	/**
+	 * Get the value of {@link RunEnvironment} property
+	 * {@link CONFIGURATION_CONSTANT#SCREENSHOT_LEVEL}
+	 * 
+	 * @return
+	 */
+	public ResultLevel getScreenshotLevel() {
+		return ResultLevel
+				.fromString(getConfigurationValue(CONFIGURATION_CONSTANT.SCREENSHOT_LEVEL, DEFAULT_SCREENSHOT_LEVEL));
+	}
+
+	public float getScreenshotQuality() {
+		String qualityStr = getConfigurationValue(CONFIGURATION_CONSTANT.SCREENSHOT_QUALITY,
+				DEFAULT_SCREENSHOT_QUALITY);
+		try {
+			return Float.parseFloat(qualityStr);
+		} catch (Exception e) {
+			return Float.parseFloat(DEFAULT_SCREENSHOT_QUALITY);
+		}
+	}
+
+	/**
+	 * Call this method to get the value of the execution marker file name
+	 * 
+	 * @param defaultValue
+	 * @return
+	 */
+	public String getExecutionMarkerFileName(boolean getDefaultIfNotFound) {
+		if (getDefaultIfNotFound) {
+			return getConfigurationValue(CONFIGURATION_CONSTANT.EXECUTION_MARKER, DEFAULT_EXECUTION_MARKER_FILE_NAME);
+		} else {
+			return getConfigurationValue(CONFIGURATION_CONSTANT.EXECUTION_MARKER);
+		}
+	}
+
+	/**
+	 * Get the name of the machine on which the script is executing
+	 * 
+	 * @return user_nam on machine_name
+	 */
+	public String getMachineName() {
+		String user = System.getProperty("user.name");
+		String machine;
+		try {
+			machine = java.net.InetAddress.getLocalHost().getHostName();
+		} catch (Exception e) {
+			machine = "Undefined";
+		}
+		return user + " on " + machine;
+	}
+
+	/**
+	 * Get the name of the OS running on this machine
+	 * 
+	 * @return
+	 */
+	public String getOSName() {
+		return System.getProperty("os.name");
+	}
+
+	/**
+	 * Get the version of Java currently being used
+	 * 
+	 * @return
+	 */
+	public String getJavaVersion() {
+		return System.getProperty("java.version");
+	}
+
+	/**
+	 * Get the CodedUIDll path specified by the application project
+	 * 
+	 * @return
+	 */
+	public String getCodedUIDllPath() {
+		return getAbsoluteFileOrDirectoryPath(getConfigurationValue(CONFIGURATION_CONSTANT.CODED_UI_DLL_PATH));
+	}
+
+	/**
+	 * Get the boolean value specifying whether to deep search for object not
+	 * found by default properties
+	 * 
+	 * @return
+	 */
+	public boolean enableDeepFrameObjectSearch() {
+		return Boolean.valueOf(getConfigurationValue(CONFIGURATION_CONSTANT.ENABLE_DEEP_FRAME_OBJECT_SEARCH,
+				DEFAULT_DEEP_FRAME_OBJECT_SEARCH));
+	}
+
+	/**
+	 * Get the boolean value specifying whether to show the html report after
+	 * the execution has ended
+	 * 
+	 * @return
+	 */
+	public boolean showHtmlReportAfterExecution() {
+		return Boolean.valueOf(getConfigurationValue(CONFIGURATION_CONSTANT.SHOW_HTML_REPORT_AFTER_EXECUTION,
+				DEFAULT_SHOW_HTML_REPORT_AFTER_EXECUTION));
+	}
+
+	/**
+	 * Get the boolean value specifying whether to highlight an object before
+	 * performing an action on it or not
+	 * 
+	 * @return
+	 */
+	public boolean highlightObjectBeforeAction() {
+		return Boolean.valueOf(getConfigurationValue(CONFIGURATION_CONSTANT.HIGHLIGHT_OBJECT_BEFORE_ACTION,
+				DEFAULT_HIGHLIGHT_OBJECT_BEFORE_ACTION));
+	}
+
+	/**
+	 * Get the boolean value specifying whether to use the external data to run
+	 * the cucumber feature file scenario outlines
+	 * 
+	 * @return
+	 */
+	public boolean useExternalDataForCucumberFeatureFiles() {
+		return Boolean
+				.valueOf(getConfigurationValue(CONFIGURATION_CONSTANT.USE_EXTERNAL_DATA_FOR_CUCUMBER_FEATURE_FILES,
+						DEFAULT_EXTERNAL_DATA_FOR_CUCUMBER_FEATURE_FILES));
+	}
+
+	/**
+	 * Get the value specifying URL of the perfecto mobile cloud host
+	 * 
+	 * @return
+	 */
+	public String getPerfectoMobileCloudHost() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.PERFECTO_MOBILE_CLOUD_HOST,
+				DEFAULT_PERFECT_MOBILE_CLOUD_HOST);
+	}
+
+	public String getPerfectoMobileCloudUsername() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.PERFECTO_MOBILE_CLOUD_USER_NAME);
+	}
+
+	public String getPerfectoMobileCloudPassword() {
+		return getConfigurationValue(CONFIGURATION_CONSTANT.PERFECTO_MOBILE_CLOUD_PASSWORD);
+	}
+
+	/**
+	 * Get the report types that need to be generated by the current execution
+	 * 
+	 * @return
+	 */
+	public List<REPORT_TYPE_CONSTANT> getReportTypes() {
+		String reportTypesString = getConfigurationValue(CONFIGURATION_CONSTANT.REPORT_TYPES);
+		if (reportTypesString == null || reportTypesString.trim().equals("")) {
+			reportTypesString = DEFAULT_REPORT_TYPES;
+		}
+		String[] reportTypesStringList = reportTypesString.split(LIST_SEPERATOR);
+		List<REPORT_TYPE_CONSTANT> toReturn = new ArrayList<REPORT_TYPE_CONSTANT>();
+		for (String rps : reportTypesStringList) {
+			REPORT_TYPE_CONSTANT type;
+			if ((type = REPORT_TYPE_CONSTANT.fromString(rps)) != null) {
+				toReturn.add(type);
+			}
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Call this method to decide which run configuration file to use for
+	 * current execution
+	 * 
+	 * @param args
+	 * @return
+	 */
+	public static String getRunConfigFileName(String[] args) {
+		String runConfigFileName;
+		runConfigFileName = "/runConfig.properties";
+		if (args.length > 0) {
+			for (String arg : args) {
+				String[] cmdArgsArr = arg.split("=", 2);
+				if (cmdArgsArr.length >= 2) {
+					String cmdArgParam, cmdArgVal;
+					cmdArgParam = cmdArgsArr[0].trim();
+					cmdArgVal = cmdArgsArr[1].trim();
+					if (cmdArgParam.equalsIgnoreCase("runConfig")) {
+						if (!cmdArgVal.startsWith("/")) {
+							runConfigFileName = "/" + cmdArgVal;
+							break;
+						}
+					}
+				}
+			}
+		}
+		return runConfigFileName;
+	}
+
+	/**
+	 * Get the currently active keyword driver type
+	 * 
+	 * @return
+	 */
+	public KEYWORD_DRIVER_TYPE_CONSTANT getKeywordDriverType() {
+		KEYWORD_DRIVER_TYPE_CONSTANT toReturn = null;
+		String insSheetPath = getTestScriptPath();
+		String extension = FilenameUtils.getExtension(insSheetPath);
+		switch (extension.trim().toUpperCase()) {
+		case "XLS":
+		case "XLSX":
+			toReturn = KEYWORD_DRIVER_TYPE_CONSTANT.TANDEM_DRIVER;
+			break;
+		case "FEATURE":
+			toReturn = KEYWORD_DRIVER_TYPE_CONSTANT.CUCUMBER_DRIVER;
+			break;
+		}
+		return toReturn;
+	}
+
+	/**
+	 * Build the RunEnvironment object from an {@link InputStream} object
+	 * containing the {@link CONFIGURATION_CONSTANT} property values Make no log
+	 * or report statements for this method or the whole run config build
+	 * process *
+	 * 
+	 * @param is
+	 * @throws IOException
+	 */
+	private void loadConfiguration(InputStream is, String[] cmdArgs) throws IOException {
+		// Do not make any log statements in this method as the logger may be
+		// under preparation
+		Properties runProp = new Properties();
+		runProp.load(is);
+		Set<Object> properties = runProp.keySet();
+		for (Object prop : properties) {
+			CONFIGURATION_CONSTANT temp = null;
+			if ((temp = CONFIGURATION_CONSTANT.fromString(prop.toString())) != null) {
+				addConfig(temp.value(), runProp.getProperty(prop.toString()));
+			} else {
+				addConfig(prop.toString().trim().toLowerCase(), runProp.getProperty(prop.toString()));
+			}
+		}
+		// Following code loads the configuration parameters from the extra
+		// config files provided in the main run config file
+		ArrayList<String> extraConfigFiles = getExtraConfigFilePaths();
+		for (String extraConfigFile : extraConfigFiles) {
+			String filePath = getAbsoluteFileOrDirectoryPath(extraConfigFile);
+			if (new File(filePath).exists()) {
+				InputStream envIS = new FileInputStream(filePath);
+				Properties envProp = new Properties();
+				envProp.load(envIS);
+				Set<Object> envProperties = envProp.keySet();
+				for (Object prop : envProperties) {
+					CONFIGURATION_CONSTANT temp = null;
+					if ((temp = CONFIGURATION_CONSTANT.fromString(prop.toString())) != null) {
+						addConfig(temp.value(), envProp.getProperty(prop.toString()));
+					} else {
+						addConfig(prop.toString().trim().toLowerCase(), envProp.getProperty(prop.toString()));
+					}
+				}
+			}
+		}
+
+		// Following code loads the configuration parameters provided from the
+		// command line while executing
+		if (cmdArgs != null) {
+			System.out.println("Command line arguments received as: " + Arrays.toString(cmdArgs));
+			for (String cmdArg : cmdArgs) {
+				try {
+					String[] cmdArgsArr = cmdArg.split("=", 2);
+					String cmdArgParam, cmdArgVal;
+					cmdArgParam = cmdArgsArr[0];
+					cmdArgVal = cmdArgsArr[1];
+					CONFIGURATION_CONSTANT temp = null;
+					if ((temp = CONFIGURATION_CONSTANT.fromString(cmdArgParam)) != null) {
+						addConfig(temp.value(), cmdArgVal);
+					} else {
+						addConfig(cmdArgParam.trim().toLowerCase(), cmdArgVal);
+					}
+				} catch (Exception e) {
+					System.out.println();
+				}
+			}
+		} else {
+			System.out.println("Command line argumnets received as NULL");
+		}
+	}
+
+	/**
+	 * Call this method to provide the run config values to the components that
+	 * need to be initialized
+	 */
+	private void initializeDependantComponents() {
+		BrowserUtility.getInstance().setBrowserSyncTime(getBrowserSyncTime());
+		UIObjectUtility.getInstance().setObjectSyncTime(getObjectSyncTime());
+		TandemExecutor.setTandemFastMode(getTandemFastMode());
+		setupProxy();
+	}
+
+	private void setupProxy() {
+		final String authUser = getProxyServrUserName();
+		final String authPassword = getProxyServrPassword();
+		final String proxyServer = getProxyServrUrl();
+		final String proxyPort = getProxyServrPort();
+		if (authUser == null || authPassword == null || proxyServer == null || proxyPort == null) {
+			return;
+		}
+		Authenticator.setDefault(new Authenticator() {
+			@Override
+			public PasswordAuthentication getPasswordAuthentication() {
+				return new PasswordAuthentication(authUser, authPassword.toCharArray());
+			}
+		});
+		System.setProperty("http.proxyHost", proxyServer);
+		System.setProperty("http.proxyPort", proxyPort);
+		System.setProperty("http.proxyUser", authUser);
+		System.setProperty("http.proxyPassword", authPassword);
+	}
+
+	/**
+	 * Internal method to add a config to the configuration map
+	 * 
+	 * @param prop
+	 * @param value
+	 * @throws IOException
+	 */
+	private void addConfig(String prop, String value) throws IOException {
+		configurationMap.put(prop, value);
+	}
+
+	/**
+	 * Build the RunEnvironment object from an {@link InputStream} object
+	 * containing the {@link CONFIGURATION_CONSTANT} property values
+	 * 
+	 * @param is
+	 * @throws IOException
+	 */
+	private void build(InputStream is, String[] cmdArgs) throws IOException {
+		configurationMap.clear();
+		loadConfiguration(is, cmdArgs);
+		initializeDependantComponents();
+		String[] javaLibPathsToAdd = getJavaLibraryPathsToAdd();
+		if (javaLibPathsToAdd != null) {
+			for (String path : javaLibPathsToAdd) {
+				addDirsToJavaLibraryPath(path);
+			}
+		}
+	}
+
+	/**
+	 * Method to add the given libraries to the java library path
+	 * 
+	 * @param s
+	 * @throws IOException
+	 */
+	private void addDirsToJavaLibraryPath(String s) throws IOException {
+		try {
+			Field field = ClassLoader.class.getDeclaredField("usr_paths");
+			field.setAccessible(true);
+			String[] paths = (String[]) field.get(null);
+			for (int i = 0; i < paths.length; i++) {
+				if (s.equals(paths[i])) {
+					return;
+				}
+			}
+			String[] tmp = new String[paths.length + 1];
+			System.arraycopy(paths, 0, tmp, 0, paths.length);
+			tmp[paths.length] = s;
+			field.set(null, tmp);
+			System.setProperty("java.library.path", System.getProperty("java.library.path") + File.pathSeparator + s);
+		} catch (IllegalAccessException e) {
+			throw new IOException("Failed to get permissions to set library path");
+		} catch (NoSuchFieldException e) {
+			throw new IOException("Failed to get field handle to set library path");
+		}
+	}
+
+	/**
+	 * Call this method to log the currently available configuration values
+	 */
+	public void logConfiguration() {
+		logger.info("Following configuration valures are set");
+		for (String confKey : configurationMap.keySet()) {
+			logger.info(confKey + "=> " + configurationMap.get(confKey));
+		}
+	}
+
+	/**
+	 * This method returns the absolute path of a file. The file can exist in
+	 * the directory structure or the class path of the project. If no matching
+	 * file is found the same file path is returned. Only use for files which
+	 * are loaded directly in the project and not for files available through a
+	 * jar file. For such files, use getResourcesAsStream rather
+	 * 
+	 * @param filePath
+	 *            Directory/file path of the file system or the class path
+	 * @param copyJarResFileToTempLoc
+	 *            IF the specified file is found in a jar file, then the
+	 *            absolute file path could not be returned. If true, for such
+	 *            file and external copy of the file would be created and the
+	 *            path for that shared
+	 * @return Absolute file path of the matching file path. If no matching file
+	 *         is found the same file path is returned
+	 */
+	public static String getAbsoluteFileOrDirectoryPath(String filePath) {
+		return getAbsoluteFileOrDirectoryPath(filePath, false);
+	}
+
+	public static String getAbsoluteFileOrDirectoryPath(String filePath, boolean copyJarResFileToTempLoc) {
+		if (filePath == null) {
+			return null;
+		}
+		String tempFilePath = filePath;
+		boolean filePathFound = false;
+		tempFilePath = tempFilePath.trim();
+		File fl = new File(tempFilePath);
+		String toReturn = tempFilePath;
+		tempFilePath = tempFilePath.replaceAll("\\\\", "/");
+		// If the file exists already
+		if (fl.exists()) {
+			filePathFound = true;
+			toReturn = fl.getAbsolutePath();
+		} else {
+			// Class loader always expected absolute paths, so leading slashes
+			// are not required
+			while (tempFilePath.startsWith("/")) {
+				tempFilePath = tempFilePath.replaceFirst("/", "");
+			}
+			while (tempFilePath.endsWith("/")) {
+				tempFilePath = tempFilePath.substring(0, tempFilePath.length() - 1);
+			}
+			try {
+				URI resURI = RunEnvironment.class.getClassLoader().getResource(tempFilePath).toURI();
+				if (resURI.toString().startsWith("jar:")) {
+					if (copyJarResFileToTempLoc) {
+						InputStream stream = null;
+						OutputStream resStreamOut = null;
+						try {
+							stream = RunEnvironment.class.getClassLoader().getResourceAsStream(tempFilePath);
+							int readBytes;
+							byte[] buffer = new byte[4096];
+							String tempFileLoc = System.getProperty("java.io.tmpdir")
+									+ new File(tempFilePath).getName();
+							resStreamOut = new FileOutputStream(tempFileLoc);
+							while ((readBytes = stream.read(buffer)) > 0) {
+								resStreamOut.write(buffer, 0, readBytes);
+							}
+							toReturn = tempFileLoc;
+						} catch (Exception ex) {
+							throw ex;
+						} finally {
+							stream.close();
+							resStreamOut.close();
+						}
+					}
+				} else {
+					toReturn = resURI.getPath();
+				}
+				if (toReturn != null) {
+					filePathFound = true;
+				}
+			} catch (Exception e) {
+			}
+		}
+		if (filePathFound && toReturn.startsWith("/")) {
+			toReturn = toReturn.replaceFirst("/", "");
+		}
+		toReturn = toReturn.replaceAll("\\\\", "/");
+		// toReturn = FilenameUtils.separatorsToSystem(toReturn);
+		return toReturn;
+	}
+
+	/**
+	 * Get the Charset to read the files
+	 * 
+	 * @return
+	 */
+	public Charset getCharsetEncoding() {
+
+		return Charset.forName(getConfigurationValue(CONFIGURATION_CONSTANT.CHARSET_ENCODING));
+	}
+
+	public static void main(String[] args) throws URISyntaxException {
+		System.out.println(getAbsoluteFileOrDirectoryPath("default_web_driver_caps.json"));
+	}
+
+}
