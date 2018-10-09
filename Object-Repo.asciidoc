@@ -13,14 +13,14 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 
-import com.bofa.ivv.framework.driver.common.RunEnvironment;
-import com.bofa.ivv.framework.user_interface.OR.ORC;
+framework.driver.common.RunEnvironment;
+framework.user_interface.OR.ORC;
 
 /**
  * A class representing an object on which Selenium operations can be performed
  * using a {@link UIAction} class instance
  * 
- * @author Lavneesh Chandna
+ * @author 
  *
  */
 public class UIObject {
