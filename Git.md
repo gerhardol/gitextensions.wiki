@@ -9,7 +9,7 @@ Minimal Git version:
  * 2.x starting with 2.51.02: 2.9.0
  * development/3.0: 2.11.0
 
-Recommended Git version: 2.18.0
+Recommended Git version: 2.19.1
 
 For versions up to 2.51.01 a Git installer was included and was the Git version tested with that release. In 2.51.02 a check for recommended version was included instead. However, quite often Git had to be updated for other reasons, like GitHub requires Git 2.16 credential manager. Later version should be usable too, this wiki should be updated when confirmed.
 
