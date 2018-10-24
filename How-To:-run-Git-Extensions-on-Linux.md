@@ -14,7 +14,7 @@ check git: `git --version`<br/>
 check Kdiff3: `kdiff3 --version`<br/>
 ![Kdiff3: 0.9.98 (64 bit)](http://joxi.ru/Vm6N9qhxGyaJmZ.jpg)
 
-3. Install [Mono](http://www.mono-project.com/) to run GitExtensions. _**Version should be greater than 4.6!!!**_<br/>
+3. Install [Mono](http://www.mono-project.com/) to run GitExtensions. _**Version should be greater than ~~4.6~~ 5 !!!**_ (and if possible, [greater than 5.14](https://twitter.com/IgorRussKie/status/1054344941042712576))<br/>
 [Add repository](http://www.mono-project.com/docs/getting-started/install/linux/ ) to install the latest version of Mono<br/>
 `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF`<br/>
 `echo "deb http://download.mono-project.com/repo/debian wheezy main" | sudo tee /etc/apt/sources.list.d/mono-xamarin.list`<br/>
