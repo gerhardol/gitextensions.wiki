@@ -139,6 +139,7 @@ These are the steps:
 
 ## Pros
 
+- The graph doesn't require any order for the revisions. It reorders the revisions in topo-order.
 - We have the parents and childs for all revisions, before the graph is loaded
 - The graph is loaded fast, only the necessary data is preprocessed
 - Memory usage is low, because we only store the necessary data
@@ -155,4 +156,4 @@ Rendering is done per cell, because we use a grid as control. It would be a lot 
 | | |
 ````
 
-- Loading commits is a little slower, because we order (calculate scores) all revisions
+- Loading commits is a little slower, because we order (calculate scores) all revisions. This is required, because we are not sure the revisions are in topo-order.
