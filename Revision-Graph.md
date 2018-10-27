@@ -146,4 +146,4 @@ These are the steps:
 ## Cons
 
 - Rendering is a bit slower, because not everything is prepared
-- Loading commits is a little slower, because we order (calculate scores) for all revisions
+- Loading commits is a little slower, because we order (calculate scores) all revisions
