@@ -145,7 +145,7 @@ These are the steps:
 
 ## Cons
 
-- Rendering is a bit slower, because not everything is prepared
+- Rendering is a bit slower, because not everything is prepared.
 Rendering is done per cell, because we use a grid as control. It would be a lot easier if we could render the entire grid at once. Since not all data is preprocessed, we need the previous row and next row for each cell. This is some overhead. It also limits in some area's. For example, to detect this we would need the previous/next 2 rows (no regression against 2.51, it was to expensive in that version):
 ````
 * | |
