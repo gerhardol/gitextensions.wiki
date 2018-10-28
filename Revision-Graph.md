@@ -1,3 +1,6 @@
+This page describes the revision graph logic from pull request:
+https://github.com/gitextensions/gitextensions/pull/5610
+
 # Terminology
 
 ## Revision
