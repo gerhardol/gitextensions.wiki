@@ -81,7 +81,7 @@ All revisions get some basic preparation. Mainly raw data that is stored unorder
 
 ## RevisionGraphRevision
 
-This class holds the revision itself and references to connected revisions. The most important method is the AddParent method. This method:
+This class holds the revision itself and references to connected revisions. The most important method is the AddParent method. It is important that this method is light, since it is called when loading the revisions from git. This method:
 - Adds a reference of the parent to an ordered list of parents
 - Ensures each parent has a reference to it in its childs collection
 - Ensures each parent's score is larger then its own score
@@ -124,7 +124,7 @@ Example of overlapping lane:
  |
  *
 ````
-Calculating these overlaps and the order of the segments is expensive. The positive, this can be calculated per row. There is no need to do this for all rows.
+Calculating these overlaps and the order of the segments is expensive. On the positive side, this can be calculated per row. Information about previous or next rows is not required. There is no need to do this for all rows.
 
 # Summary
 
@@ -132,22 +132,22 @@ Calculating these overlaps and the order of the segments is expensive. The posit
 
 We now know the terminology used and the basic structure. Lets discuss how the graph is actually created.
 These are the steps:
-- Collect basic data (revisions and segments), unordered
-- Order revisions
-- Create rows until last visible row
-- Render
+- Collect basic data (revisions and segments), unordered.
+- Order revisions.
+- Create rows until last visible row.
+- Render.
 
 ## Pros
 
 - The graph doesn't require any order for the revisions. It reorders the revisions in topo-order.
-- We have the parents and childs for all revisions, before the graph is loaded
+- We have the parents and children for all revisions, before the graph is loaded
 - The graph is loaded fast, only the necessary data is preprocessed
 - Memory usage is low, because we only store the necessary data
 
 ## Cons
 
 - Rendering is a bit slower, because not everything is prepared.
-Rendering is done per cell, because we use a grid as control. It would be a lot easier if we could render the entire grid at once. Since not all data is preprocessed, we need the previous row and next row for each cell. This is some overhead. It also limits in some area's. For example, to detect this we would need the previous/next 2 rows (no regression against 2.51, it was to expensive in that version):
+Rendering is done per cell, because we use a grid as control. It would be a lot easier if we could render the entire grid at once. Since not all data is preprocessed, we need the previous row and next row for each cell. This is some overhead. It also limits in some area's. For example, to detect this we would need the previous/next 2 rows (no regression against 2.51, it was too expensive in that version):
 ````
 * | |
 |/ /
