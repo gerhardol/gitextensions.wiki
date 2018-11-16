@@ -31,7 +31,7 @@ Recommended Git version: **2.19.1**
 
 You can install git from the official site: https://git-scm.com/downloads, or using [Chocolatey package manager]:
 ```
-choco install -y git
+choco upgrade -y git
 ```
 
 For more information please refer to https://chocolatey.org/packages/git.
@@ -50,7 +50,7 @@ GitExtensions supports many diff tools. Below is a list of tools we suggest, but
 ### KDiff3
 For many release before [v2.51.02] we have bundled KDiff3. If you wish to continue to use this tool we suggest you use [Chocolatey package manager] to install it:
 ```
-choco install -y kdiff3
+choco upgrade -y kdiff3
 ```
 
 For more information please refer to https://chocolatey.org/packages/kdiff3.
@@ -58,7 +58,7 @@ For more information please refer to https://chocolatey.org/packages/kdiff3.
 ### P4Merge
 P4Merge is quite popular amongst users. We suggest you use [Chocolatey package manager] to install it:
 ```
-choco install -y p4merge
+choco upgrade -y p4merge
 ```
 
 For more information please refer to https://chocolatey.org/packages/p4merge.
