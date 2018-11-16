@@ -29,9 +29,12 @@ For versions before [v2.51.02] a Git installer was included and was the Git vers
 ### Recommended Git version
 Recommended Git version: **2.19.1**
 
+You can install git from the official site: https://git-scm.com/downloads, or using [Chocolatey package manager]:
+```
+choco install -y git
+```
 
-Git-for-Windows is available at: https://git-scm.com/downloads
-The page also have a link for older releases.
+For more information please refer to https://chocolatey.org/packages/git.
 
 ## Diff tool
 
