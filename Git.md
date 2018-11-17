@@ -1,0 +1,1 @@
+Please see [https://github.com/gitextensions/gitextensions/wiki/Application-Dependencies#git](https://github.com/gitextensions/gitextensions/wiki/Application-Dependencies#git)
