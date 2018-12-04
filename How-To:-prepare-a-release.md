@@ -25,7 +25,7 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
 2. Run `GitUI/Translation/DownloadTransifexTranslations.cmd` and commit pulled translations.
 3. Update translations in `Setup\Product.wxs` and `Setup\MakeMonoArchive.cmd` (remove those not meeting the translation threshold and add new ones) 
 4. Update the current version to something like `<current major>.<current minor>.90`.<br />
-From Setup folder run `.\Prepare-Release.ps1 -oldVersion 2.51.01 -newVersion 2.51.02 -milestones '36,37'`; or update manually (the result is something like [this commit](https://github.com/gitextensions/gitextensions/commit/5f45718ed0fba5f0efffbafbf840371bc3e9909c)).
+From Setup folder run `.\Prepare-Release.ps1 -oldVersion 2.51.01 -newVersion 2.51.02 -milestones '36,37' -CommitChanges`; or update manually (the result is something like [this commit](https://github.com/gitextensions/gitextensions/commit/5f45718ed0fba5f0efffbafbf840371bc3e9909c)).  Make sure you push the Bump version commits.
 5. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site
 6. Change docs link in `UserManualToolStripMenuItemClick` (FormBrowse.cs) to new version
 7. Commit and tag it as annotated tag `v2.xxRC1`
