@@ -2,8 +2,6 @@ The work has been split into two streams:
  * version 3.0x
  * version 2.5x
 
-At present the official release is built from 2.5x branch. The new v3 doesn't have any definite timelines, first release candidate available in November 2018.
-
 #### Version 3.0x
 
 This stream contains the code for the next major release with a number of significant changes - both to the app and the codebase.
