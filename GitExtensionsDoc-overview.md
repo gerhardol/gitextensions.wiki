@@ -3,15 +3,18 @@ The documentation for Git Extensions is held in a [separate repository](https://
 The documentation can be generated locally, using scripts supplied as part of the repository. Note that certain pre-requisites are required for this, including Python 2.x and Sphinx. Sphinx supports various output formats including PDF, HTML (separate and one single HTML file) and Microsoft Help format. The documentation can also be generated automatically at the Read the Docs website, ensuring that the online documentation is always up to date.
 
 ## Branches
-The documentation repository consists of two permanent branches: master and latest.
+The documentation repository consists of two permanent branches: master and latest as well as release/ branches.
+When any changes is updated to these branches, the online documentation at Read the Docs is automatically generated.
+The branches built on Read the Docs are configured (an administrator for the GitExtensions project can configure the active branches).
 
 ### Branch: master
-This branch reflects the state of the documentation that incorporates **all** changes. Any modifications to documentation for the *current* release of Git Extensions and modifications for *future* releases of Git Extensions should be contained in this branch.
+This branch reflects the state of the documentation that incorporates **all** changes in the master branch. Changes to the application source should be updated in this branch too.
 
 ### Branch: latest
 This branch reflects the state of the documentation for the **latest** release of Git Extensions only. The latest release of Git Extensions is that which is available at the official [SourceForge](http://sourceforge.net/projects/gitextensions/) link.
 
-When any changes are merged into this branch, the online documentation at Read the Docs is automatically generated.
+### Branch: release/<release>
+These branches are created when releases are done for the application, as the release/ branches for the application.
 
 ## Read the Docs
 The [Read the Docs](https://readthedocs.org/) website allows for the generation of Sphinx documentation written in ReStructuredText format. A Service Hook has been enabled for the GitExtensionsDoc repository such that when commits are made to the repository, the Read the Docs website is notified and, if the commit is to the 'latest' branch, the documentation is automatically regenerated.
@@ -31,10 +34,7 @@ This directory contains the ``.rst`` files. These are the ReStructuredText files
 
 ### GitExtensionsDoc/source/images
 This directory contains images that are used in the Git Extensions manual e.g. screen prints.
-
-### GitExtensionsDoc/source/images/code_repo
-This directory contains images copied directly from the GitExtensions code repository that are used in the manual. If any of these images are updated in the code repository, then they should also be updated in this directory. The files here have the same name as in the code repository and may be found in the following directory:
-* ``gitextensions/GitUI/Resources/Icons`` 
+Icons are copied from the main repo.
 
 ### GitExtensionsDoc/source/images/*
 All other sub-directories under images contain images used in various chapters of the manual.
@@ -53,4 +53,3 @@ This directory contains the 'theme' that is used when the manual is generated as
 ## Future
 In the future, it is anticipated that
 - the documentation supplied with a release of Git Extensions will consist of a single HTML file (instead of the current PDF documentation)
-- the GitExtensionsDoc repository will support multiple Git Extensions releases via the use of specific release branches (as per the code repository).
