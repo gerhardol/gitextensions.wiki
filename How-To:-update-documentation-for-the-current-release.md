@@ -24,4 +24,4 @@ To update the the documentation, you will need to have a GitHub account. You can
 This Pull Request will then be reviewed by the documentation maintainers and actioned if there are no queries. It will be merged into the 'latest' branch to update the latest documentation available at Read the Docs and also the 'master' branch to ensure any future releases also contain this update.   
 
 ## For Developers
-If you are a developer who is coding a 'bugfix' to the current release, then please refer to the [Future Release](Future-Release) page as, until patches to individual releases are implemented, your bugfix is considered a future release. 
+If you are a developer who is coding a 'bugfix' to the current release, then please refer to the [Future Release](How-To%3A-update-documentation-for-the-next-release) page as, until patches to individual releases are implemented, your bugfix is considered a future release. 
