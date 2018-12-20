@@ -1,11 +1,14 @@
 The work has been split into two streams:
- * version 3.0x
+
+ * version 3.x
  * version 2.5x
 
-#### Version 3.0x
+## Version 3.x
 
-This stream contains the code for the next major release with a number of significant changes - both to the app and the codebase.
-The notable changes:
+Version 3 introduces significant changes. The majority of project development is happening on this version.
+
+### Notable changes
+
 * Refreshed look and feel with many usability tweaks
 * Significant work related to Hi-DPI support
 * New dashboard
@@ -14,9 +17,14 @@ The notable changes:
 * Formalized and unified use of async patterns
 * Deprecated and removed support for Mono
 * Unbundled git and kdiff3 installations
-* Require git 2.11.0 (min), 2.19 (recommended)
+* Minimum git version 2.11.0, recommended 2.19
 
-#### Version 2.5x
+### Known issues
 
-This stream contains the last cross-platform version running both on Windows (MS .NET Framework) and on Linux/Mac (Mono).
-The code is in maintenance mode with no significant active development planned. Only certain bug fixes are currently ported across, however there may be consideration given for certain features to be ported across from the v3.0x stream.
+- Version 3 will perform a one-time, one-way upgrade on your settings file. Running version 2.x after this upgrade will see some loss of settings.
+
+## Version 2.5x
+
+Version 2.5x was the last cross-platform version, running both on Windows (MS .NET Framework) and on Linux/Mac (Mono).
+
+This branch is in maintenance mode with no significant active development planned. Only certain bug fixes are currently ported across, however there may be consideration given for certain features to be ported across from the v3.0x stream.
