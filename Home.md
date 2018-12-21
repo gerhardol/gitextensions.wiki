@@ -40,6 +40,7 @@ If you wish to help maintain the documentation, then please see the following li
 * [Git Encoding](Git-Encoding)
 * [Translation Status](https://www.transifex.com/projects/p/git-extensions/)
 * [Git Extensions on Linux](How-To%3A-run-Git-Extensions-on-Linux)
+* [Issue Diagnostics](https://github.com/gitextensions/gitextensions/wiki/Diagnosing-problems)
 
 ***
 
