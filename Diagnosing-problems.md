@@ -25,7 +25,7 @@ You can export the log to a single file and attach it to an issue.
 $ cat log file(s) here | grep -n -P "\d{4,}ms" -A 10
 ```
 ```
-110:16:40:15.214	43ms	11896	UI	0	git	rev-parse HEAD	C:\mypath
+110:16:40:15.214	4354ms	11896	UI	0	git	rev-parse HEAD	C:\mypath
 111-   at GitCommands.Logging.CommandLog.LogProcessStart(String fileName, String arguments, String workDir)
 112-   at GitCommands.Executable.ProcessWrapper..ctor(String fileName, String arguments, String workDir, Boolean createWindow, Boolean redirectInput, Boolean redirectOutput, Encoding outputEncoding)
 113-   at GitCommands.Executable.Start(ArgumentString arguments, Boolean createWindow, Boolean redirectInput, Boolean redirectOutput, Encoding outputEncoding)
