@@ -90,13 +90,15 @@ $ git remote | wc -l
 #### Size on disk
 
 ```bash
-$ du -d 1 .git
-40      .git/hooks
-9       .git/info
-522     .git/logs
-57195   .git/objects
-17      .git/refs
-59012   .git
+$ du -h -d 1 .git
+35K     .git/hooks
+17K     .git/info
+198K    .git/logs
+241M    .git/modules
+69M     .git/objects
+17K     .git/refs
+311M    .git
+
 ```
 
 #### Size by extension ( Suggestion for possible git LFS usage)
