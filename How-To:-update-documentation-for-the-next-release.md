@@ -15,3 +15,17 @@ To modify the documentation yourself, you will need to
 - push to your documentation fork and raise a Pull Request in the GitEXtensionsDoc repository. In this Pull Request, also reference the code repository branch/Pull Request
 
 The GitExtensionsDoc Pull Request will then be reviewed by the documentation maintainers and merged into the 'master' branch if there are no issues. This merge will probably not be done until the code branch is merged into 'master' in the code repository - this ensures the documentation reflects an accepted feature.
+
+## Troubleshooting
+ReadTheDocs does not build the documentation in exactly the same way as Sphinx locally. This can lead to differences if there are problems in the readthedocs integration.
+
+The normal html build:
+```
+sphinx-build -b html -d build/doctrees source build/html
+```
+
+To build in the same way locally, install the extension:
+```
+pip install https://github.com/rtfd/readthedocs-sphinx-ext/archive/master.zip
+sphinx-build -T -E -b readthedocs -d build/doctrees source build/html
+```
