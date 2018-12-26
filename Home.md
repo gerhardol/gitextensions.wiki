@@ -10,6 +10,16 @@ If you wish to contribute to the project, please familiarize yourself with the f
 * Reuse [UserControls](Guidelines%3A-reuse-UserControls) before implementing things twice
 * Make sure your change doesn't introduce compiler warnings
 * When creating new Forms/Controls, take care of scalability and resizability (use layout managers).
+* When creating a git command in code, don't use strings.  Use [GitArgumentBuilder](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitArgumentBuilder.cs).
+```c#
+    var args = new GitArgumentBuilder("log")
+    {
+        "--pretty=\"format:%G?\"",
+        "-1",
+        revision.Guid
+    };
+    string gpg = module.RunGitCmd(args);
+```
 
 ## Committing
 You pull-request should consist of a single commit which contains a single self-contained atomic change. That can be easily reasoned about or that can be reverted, if necessary.
