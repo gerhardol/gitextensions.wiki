@@ -6,23 +6,11 @@ If you wish to contribute to the project, please familiarize yourself with the f
 
 ## Coding guide
 * Follow the [Coding Style](Guidelines%3A-Coding-Style)
+* Follow the [Coding Patterns](Guidelines%3A-Coding-Patterns)
 * Minimal supported Git version is 2.9, you should have this in mind when adding new features
 * Reuse [UserControls](Guidelines%3A-reuse-UserControls) before implementing things twice
 * Make sure your change doesn't introduce compiler warnings
 * When creating new Forms/Controls, take care of scalability and resizability (use layout managers).
-* When creating a git command in code, don't use strings.  Use [GitArgumentBuilder](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitArgumentBuilder.cs).  It has special features to help create the right arguments for a git command.  
-    * It will add -c arguments when needed based on which command is used.  You can add config items also.
-    * It allows you to create optional arguments by writing an argument like this ``` {condition, "Argument string"}```.  If condition is true, argument string is added.
-    * It provides for [Git Options](https://git-scm.com/docs/git#_options) when needed.
-```c#
-    var args = new GitArgumentBuilder("log")
-    {
-        "--pretty=\"format:%G?\"",
-        "-1",
-        revision.Guid
-    };
-    string gpg = module.RunGitCmd(args);
-```
 
 ## Committing
 You pull-request should consist of a single commit which contains a single self-contained atomic change. That can be easily reasoned about or that can be reverted, if necessary.
