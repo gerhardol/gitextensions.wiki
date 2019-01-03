@@ -1,3 +1,2 @@
-* Use spaces instead of tabs
-* Block indents four spaces
-* Use correct settings for line endings like GitHub [recommends](https://help.github.com/articles/dealing-with-line-endings#platform-all)
+This repository uses [SyleCop Analyzers](https://github.com/DotNetAnalyzers/StyleCopAnalyzers) which will enforce the code style at compile time.
+
