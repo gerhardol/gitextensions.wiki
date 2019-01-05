@@ -133,3 +133,7 @@ $ find . -type f -name '?*.*' -not -path "./.git*" -printf '%b.%f\0' |
           21MiB   13 dic
 
 ```
+
+# Identifying application performance issues
+
+[Recording performance traces with PerfView](https://github.com/dotnet/roslyn/wiki/Recording-performance-traces-with-PerfView)
