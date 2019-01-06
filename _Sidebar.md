@@ -1,21 +1,21 @@
-# Code of Conduct:
+# Code of Conduct
 * [Global](https://github.com/gitextensions/gitextensions/blob/master/CODE_OF_CONDUCT.md)
 * [Maintainer conduct](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-contributor)
 * [Contributor conduct](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-contributor)
 
-# Coding Guidelines:
+# Coding Guidelines
 * [Async guidelines](https://github.com/gitextensions/gitextensions/wiki/Async-guidelines)
 * [Coding Style](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-Coding-Style)
 * [Coding Patterns](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-Coding-Patterns)
 * [UserControl reuse](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-reuse-UserControls)
 
-# General:
+# General Info
 * [Compare versions](https://github.com/gitextensions/gitextensions/wiki/Compare-versions)
 * [Canary/CI build](https://github.com/gitextensions/gitextensions/wiki/Canary-Builds)
 * [Application Dependencies](https://github.com/gitextensions/gitextensions/wiki/Application-Dependencies)
 * [Documentation](https://github.com/gitextensions/gitextensions/wiki/GitExtensionsDoc-overview)
 
-# How-Tos:
+# How-Tos
 * [Solution build instructions](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-build-instructions)
 * [Troubleshooting problems](https://github.com/gitextensions/gitextensions/wiki/Diagnosing-problems)
 * [Update documentation](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-update-documentation-for-the-current-release)
@@ -33,7 +33,7 @@
 
 ***
 
-# Advanced:
+# Advanced Topics
 * [Git Encoding](https://github.com/gitextensions/gitextensions/wiki/Git-Encoding)
 * [RevisionGraph in details](https://github.com/gitextensions/gitextensions/wiki/Revision-Graph)
 
