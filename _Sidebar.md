@@ -12,11 +12,16 @@
 # General:
 * [Compare versions](https://github.com/gitextensions/gitextensions/wiki/Compare-versions)
 * [Canary/CI build](https://github.com/gitextensions/gitextensions/wiki/Canary-Builds)
+* [Application Dependencies](https://github.com/gitextensions/gitextensions/wiki/Application-Dependencies)
+* [Documentation](https://github.com/gitextensions/gitextensions/wiki/GitExtensionsDoc-overview)
 
 # How-Tos:
 * [Solution build instructions](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-build-instructions)
-* [Run on Linux](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-run-Git-Extensions-on-Linux)
+* [Troubleshooting problems](https://github.com/gitextensions/gitextensions/wiki/Diagnosing-problems)
 * [Update documentation](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-update-documentation-for-the-current-release)
+* [Run on Linux](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-run-Git-Extensions-on-Linux)
+* [Fix GitCredentialWinStore missing](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-fix-GitCredentialWinStore-missing)
+* [Create NetSpell dictionary](https://github.com/gitextensions/gitextensions/wiki/Spelling)
 
 ***
 
@@ -24,4 +29,11 @@
 * [Prepare a release](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-prepare-a-release)
 * [Update documentation](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-update-documentation-for-the-next-release)
 * [Translations](https://github.com/gitextensions/gitextensions/wiki/Translations)
+
+
+***
+
+# Advanced:
+* [Git Encoding](https://github.com/gitextensions/gitextensions/wiki/Git-Encoding)
+* [RevisionGraph in details](https://github.com/gitextensions/gitextensions/wiki/Revision-Graph)
 
