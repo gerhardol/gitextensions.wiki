@@ -1,5 +1,9 @@
 ## Issues
 
+* Ensure the issue template is correctly filled and necessary information (such as app info, clear problem statement, steps to reproduce etc) is provided. If not, politely ask the author to supply necessary information.
+* Triage issue and label it accordingly - whether the requested is a bug or a feature. Consider whether the issue is a regression.
+
+
 ## Pull Requests
 
 Tagging:
