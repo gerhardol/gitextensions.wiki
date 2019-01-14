@@ -27,7 +27,7 @@ For versions before [v2.51.02] a Git installer was included and was the Git vers
 | 3.00+ | 2.11.0 |
 
 ### Recommended Git version
-Recommended Git version: **2.19.1**
+Recommended Git version: **2.20.1**
 
 You can install git from the official site: https://git-scm.com/downloads, or using [Chocolatey package manager]:
 ```
