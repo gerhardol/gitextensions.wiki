@@ -17,7 +17,7 @@ Version 3 introduces significant changes. The majority of project development is
 * Formalized and unified use of async patterns
 * Deprecated and removed support for Mono
 * Unbundled git and kdiff3 installations
-* Minimum git version 2.11.0, recommended 2.19
+* Minimum git version 2.11.0
 
 ### Known issues
 
