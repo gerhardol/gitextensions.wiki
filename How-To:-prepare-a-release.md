@@ -9,7 +9,7 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
 2. Merge all PR that ready for new version
 3. Create milestone for new version
 4. Assign bugs (especially all regressions), features to that milestone
-5. Update 3rd party tools (Git, KDiff and so on)
+5. Update 3rd party tools (PuTTY remains - to be removed)
 6. Update copyright year if needed
 7. Fix all issues in milestone or move them to milestone 'Next version' if necessary
 
@@ -21,22 +21,22 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
 5. Announce on [Transifex](https://www.transifex.com/git-extensions/git-extensions/announcements/) that new version is ready to ship in two(?) weeks. Remind that only the language in which the "User Interface (master)" translated 95% or more will be added in the installer.
 
 ## 3. Release RC (after couple of weeks from step 2) 
-1. Create branch `release/2.xx` in GitExtensionsDoc
+1. Create branch `release/3.x` in GitExtensionsDoc
 2. Run `GitUI/Translation/DownloadTransifexTranslations.cmd` and commit pulled translations.
-3. Update translations in `Setup\Product.wxs` and `Setup\MakeMonoArchive.cmd` (remove those not meeting the translation threshold and add new ones) 
-4. Update the current version to something like `<current major>.<current minor>.90`.<br />
-From Setup folder run `.\Prepare-Release.ps1 -oldVersion 2.51.01 -newVersion 2.51.02 -milestones '36,37' -CommitChanges`; or update manually (the result is something like [this commit](https://github.com/gitextensions/gitextensions/commit/5f45718ed0fba5f0efffbafbf840371bc3e9909c)).  Make sure you push the Bump version commits.
-5. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site
+3. Update translations in `Setup\Product.wxs` and `Setup\MakePortableArchive.cmd` (remove those not meeting the translation threshold and add new ones) 
+4. Update the current version to something like `<major>.<minor>.0`. Build version will be added by the AppVeyor build.<br />
+From Setup folder run `.\Prepare-Release.ps1 -oldVersion 3.0.0 -newVersion 3.0.1 -milestones '36,37' -CommitChanges`; or update manually (the result is something like [this commit](https://github.com/gitextensions/gitextensions/commit/5f45718ed0fba5f0efffbafbf840371bc3e9909c)).  Make sure you push the Bump version commits.
+5. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site. See [wiki](How-To%3A-update-documentation-for-the-next-release#manage-readthedocs)
 6. Change docs link in `UserManualToolStripMenuItemClick` (FormBrowse.cs) to new version
-7. Commit and tag it as annotated tag `v2.xxRC1`
+7. Commit and tag it as annotated tag `v3.0.0.<appveyor-version>`
 8. Create a pre-release and publish binaries
 9. Give users RC1 version to test it
 
 ## 4. Release final version
-1. If after week no critical error reported update version to `set_version_to.py -t 2.xx -v 2.xx.00`
+1. If after week no critical error reported update version to `set_version_to.py -t 3.x -v 3.x.0`
 2. Update version date in `GitUI/Resources/ChangeLog.md`
-3. Commit and tag it as annotated tag `v2.xx`
+3. Commit and tag it as annotated tag `v3.x.0.<Appveyor-version>`
 4. Build final installer using `BuildInstallers.cmd`
 5. Upload it with changelog to GitHub releases
-6. Create branch `release/2.xx` for bugfixes
+6. Create branch `release/3.x` for bugfixes
 7. If after week no critical error reported update version and link in `configdata` branch for autoupdater
