@@ -35,8 +35,9 @@ From Setup folder run `.\Prepare-Release.ps1 -oldVersion 3.0.0 -newVersion 3.0.1
 ## 4. Release final version
 1. If after week no critical error reported update version to `set_version_to.py -t 3.x -v 3.x.0`
 2. Update version date in `GitUI/Resources/ChangeLog.md`
-3. Commit and tag it as annotated tag `v3.x.0.<Appveyor-version>`
+3. Commit and tag it as annotated tag `v3.x.0.<appveyor-version>`
 4. Build final installer using `BuildInstallers.cmd`
 5. Upload it with changelog to GitHub releases
 6. Create branch `release/3.x` for bugfixes
-7. If after week no critical error reported update version and link in `configdata` branch for autoupdater
+7. Update the 'latest' branch for GitExtensionsDoc to point to the release documentation. See [wiki](How-To%3A-update-documentation-for-the-next-release#manage-readthedocs)
+8. If after week no critical error reported update version and link in `configdata` branch for autoupdater
