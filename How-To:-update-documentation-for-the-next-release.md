@@ -32,5 +32,6 @@ sphinx-build -T -E -b readthedocs -d build/doctrees source build/html
 
 ## Manage readthedocs
 Manage the built versions on [ReadTheDocs](https://readthedocs.org/dashboard/git-extensions-documentation/versions/). You will need admin privileges.
+Keep about 4 active versions for specific versions on ReadTheDocs as well as latest (pointing to same version as the latest version) and master (should correspond to latest development).
 
 When pushing to active branches, ReadTheDocs should build automatically. To speed up builds or to troubleshoot problems, see the [Build](https://readthedocs.org/projects/git-extensions-documentation/builds/) page.
