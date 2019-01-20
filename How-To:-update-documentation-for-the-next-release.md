@@ -29,3 +29,8 @@ To build in the same way locally, install the extension:
 pip install https://github.com/rtfd/readthedocs-sphinx-ext/archive/master.zip
 sphinx-build -T -E -b readthedocs -d build/doctrees source build/html
 ```
+
+## Manage readthedocs
+Manage the built versions on [ReadTheDocs](https://readthedocs.org/dashboard/git-extensions-documentation/versions/). You will need admin privileges.
+
+When pushing to active branches, ReadTheDocs should build automatically. To speed up builds or to troubleshoot problems, see the [Build](https://readthedocs.org/projects/git-extensions-documentation/builds/) page.
