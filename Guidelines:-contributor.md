@@ -2,6 +2,10 @@
 
 Contributions to the project are handled separately for new features and bug fixes.
 
+### Contributor Agreement
+
+Please agree to [CONTRIBUTING.md](https://github.com/gitextensions/gitextensions/blob/master/CONTRIBUTING.md) first, submit separate PR to sign [contributors.txt](https://github.com/gitextensions/gitextensions/blob/master/contributors.txt).
+
 ### New Features
 
 1. If an issue does not already exist for the feature, add one to the [issue tracker](https://github.com/gitextensions/gitextensions/issues). This allows the feature to be discussed, and eventually assigned to a particular release milestone.
