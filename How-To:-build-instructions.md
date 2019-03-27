@@ -5,6 +5,10 @@
 | Visual Studio 2017 (v15.7+), C# 7.3 featureset. | Visual Studio 2015/2017 |
 
 In both cases Community Edition is sufficient.
+2019 cannot be used to build the installer, WiX is not yet compatible.
+You need C++ to build the solution including Explorer integration.
+
+### Build solution
 
 1. Synchronize and update all submodules using GitExtensions.
 2. Restore Nuget packages
