@@ -14,7 +14,8 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
 7. Fix all issues in milestone or move them to milestone 'Next version' if necessary
 
 ## 2. Preparing to release
-1. Freeze `master` branch for all PR's that add/change localized strings
+1. Freeze `master` branch for all PR's that add/change localized strings - that means do not accept any PRs that modify strings.
+2. Build the solution in the "Release" mode by running `Setup/Build.cmd`
 2. Run `GitUI/Translation/UpdateLocalEnglishTranslations.ps1` to update English.xlf and English.Plugins.xlf in GitUI/Translation (it runs `TranslationApp.exe update` under the hood).
 3. Review the changes to English*.xlf files to ensure the change is expected
 4. Commit the updated English*.xlf files.
