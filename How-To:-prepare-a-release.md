@@ -18,7 +18,7 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
 2. Build the solution in the "Release" mode by running `Setup/Build.cmd`
 2. To update English.xlf and English.Plugins.xlf in GitUI/Translation (it runs `TranslationApp.exe update` under the hood) run the following:
     ```
-    <project root>\ powershell ./GitUI/Translation/UpdateLocalEnglishTranslations.ps1
+    <project root>\ powershell ./GitUI/Translation/UpdateLocalEnglishTranslations.ps1 [-Configuration Debug|Release]
     ``` 
 3. Review the changes to English*.xlf files to ensure the change is expected
 4. Commit the updated English*.xlf files.
