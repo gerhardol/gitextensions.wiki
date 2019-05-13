@@ -15,14 +15,16 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
 
 ## 2. Preparing to release
 1. Freeze `master` branch for all PR's that add/change localized strings - that means do not accept any PRs that modify strings.
-2. Build the solution in the "Release" mode by running `Setup/Build.cmd`
-2. To update English.xlf and English.Plugins.xlf in GitUI/Translation (it runs `TranslationApp.exe update` under the hood) run the following:
+2. Bump up the version in the master branch
+3. Create branch `release/3.x` in GitExtensions
+4. Build the solution in the "Release" mode by running `Setup/Build.cmd`
+5. To update English.xlf and English.Plugins.xlf in GitUI/Translation (it runs `TranslationApp.exe update` under the hood) run the following:
     ```
     <project root>\ powershell ./GitUI/Translation/UpdateLocalEnglishTranslations.ps1 [-Configuration Debug|Release]
     ``` 
-3. Review the changes to English*.xlf files to ensure the change is expected
-4. Commit the updated English*.xlf files.
-5. Announce on [Transifex](https://www.transifex.com/git-extensions/git-extensions/announcements/) that new version is ready to ship in two(?) weeks. Remind that only the language in which the "User Interface (master)" translated 95% or more will be added in the installer.
+6. Review the changes to English*.xlf files to ensure the change is expected
+7. Commit the updated English*.xlf files.
+8. Announce on [Transifex](https://www.transifex.com/git-extensions/git-extensions/announcements/) that new version is ready to ship in two(?) weeks. Remind that only the language in which the "User Interface (master)" translated 95% or more will be added in the installer.
 
 ## 3. Release RC (after couple of weeks from step 2) 
 1. Create branch `release/3.x` in GitExtensionsDoc
@@ -31,21 +33,15 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
     <project root>\ powershell  ./GitUI/Translation/DownloadTransifexTranslations.ps1
     ``` 
 3. Do a high level review of the updated translations
-3. Update translations in `Setup\Product.wxs` and `Setup\MakePortableArchive.cmd` (remove those not meeting the translation threshold and add new ones) 
-4. Update the current version to something like `<major>.<minor>.0`. Build version will be added by the AppVeyor build.<br />
-From Setup folder run `.\Prepare-Release.ps1 -oldVersion 3.0.0 -newVersion 3.0.1 -milestones '36,37' -CommitChanges`; or update manually (the result is something like [this commit](https://github.com/gitextensions/gitextensions/commit/5f45718ed0fba5f0efffbafbf840371bc3e9909c)).  Make sure you push the Bump version commits.
+4. Update translations in `Setup\Product.wxs` and `Setup\MakePortableArchive.cmd` (remove those not meeting the translation threshold and add new ones) 
 5. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site. See [wiki](How-To%3A-update-documentation-for-the-next-release#manage-readthedocs)
-6. Change docs link in `UserManualToolStripMenuItemClick` (FormBrowse.cs) to new version
 7. Commit and tag it as annotated tag `v3.0.0.<appveyor-version>`
 8. Create a pre-release and publish binaries
 9. Give users RC1 version to test it
 
 ## 4. Release final version
-1. If after week no critical error reported update version to `set_version_to.py -t 3.x -v 3.x.0`
-2. Update version date in `GitUI/Resources/ChangeLog.md`
-3. Commit and tag it as annotated tag `v3.x.0.<appveyor-version>`
-4. Build final installer using `BuildInstallers.cmd`
-5. Upload it with changelog to GitHub releases
-6. Create branch `release/3.x` for bugfixes
-7. Update the 'latest' branch for GitExtensionsDoc to point to the release documentation. See [wiki](How-To%3A-update-documentation-for-the-next-release#manage-readthedocs)
-8. If after week no critical error reported update version and link in `configdata` branch for autoupdater
+1. Update version date in `GitUI/Resources/ChangeLog.md`
+2. Commit and tag it as annotated tag `v3.x.0.<appveyor-version>`
+3. Upload it with changelog to GitHub releases
+4. Update the 'latest' branch for GitExtensionsDoc to point to the release documentation. See [wiki](How-To%3A-update-documentation-for-the-next-release#manage-readthedocs)
+5. If after week no critical error reported update version and link in `configdata` branch for autoupdater
