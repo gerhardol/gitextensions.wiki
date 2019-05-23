@@ -1,13 +1,26 @@
 User documentation is available in the [online manual](https://git-extensions-documentation.readthedocs.io/en/latest/).
 This wiki is primarily about maintaining the application.
 
+Git Extensions is completely open source software built entirely by volunteer contributors who use it every day. The project exists for you and because of you.
+
+The primary way to contribute to Git Extensions is by writing code, but if you're not a developer there are still ways you can help. We always need help with:
+
+* Helping our users on the forum
+* Creating tutorials and integration guides
+* Help with UI and UX design
+* Improving our documentation (https://git-extensions-documentation.readthedocs.io/en/latest/)
+* Improving and adding new translations 
+* Testing and quality assurance
+* Promoting Git Extensions to others
+* Donations - as a non-profit organisation we're always grateful to receive any and all donations to help our work and pay for services (such as cloud hosting)
+
 If you wish to contribute to the project, please familiarise yourself with the following guidelines.
 * [Contributor guidelines](Guidelines%3A-contributor)
 
 ## Coding guide
 * Follow the [Coding Style](Guidelines%3A-Coding-Style)
 * Follow the [Coding Patterns](Guidelines%3A-Coding-Patterns)
-* Minimal supported Git version is 2.9, you should have this in mind when adding new features
+* Minimal supported Git version is 2.11, you should have this in mind when adding new features
 * Reuse [UserControls](Guidelines%3A-reuse-UserControls) before implementing things twice
 * Make sure your change doesn't introduce compiler warnings
 * When creating new Forms/Controls, take care of scalability and resisability (use layout managers).
