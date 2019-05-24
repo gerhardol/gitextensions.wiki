@@ -5,14 +5,14 @@ Git Extensions is completely open source software built entirely by volunteer co
 
 The primary way to contribute to Git Extensions is by writing code, but if you're not a developer there are still ways you can help. We always need help with:
 
-* Helping our users on the forum
+* Helping our users - have a look at [open issues](https://github.com/gitextensions/gitextensions/issues) and provide more relevant details, known workarounds, exact reproduction steps, ...
 * Creating tutorials and integration guides
 * Help with UI and UX design
 * Improving our documentation (https://git-extensions-documentation.readthedocs.io/en/latest/)
-* Improving and adding new translations 
-* Testing and quality assurance
+* [Improving and adding new translations](Translations)
+* Testing and quality assurance - have a look at [open pull requests](https://github.com/gitextensions/gitextensions/pulls) and write a code review. Or build it locally and verify that the proposed changes work as intended.
 * Promoting Git Extensions to others
-* Donations - as a non-profit organisation we're always grateful to receive any and all donations to help our work and pay for services (such as cloud hosting)
+* [Donations](https://opencollective.com/gitextensions) - as a non-profit organisation we're always grateful to receive any and all donations to help our work and pay for services (such as cloud hosting)
 
 If you wish to contribute to the project, please familiarise yourself with the following guidelines.
 * [Contributor guidelines](Guidelines%3A-contributor)
