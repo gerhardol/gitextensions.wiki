@@ -40,8 +40,12 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
 9. Give users RC1 version to test it
 
 ## 4. Release final version
-1. Update version date in `GitUI/Resources/ChangeLog.md`
+1. Update version date in `GitUI/Resources/ChangeLog.md` and port it to master branch
 2. Commit and tag it as annotated tag `v3.x.0.<appveyor-version>`
 3. Upload it with changelog to GitHub releases
 4. Update the 'latest' branch for GitExtensionsDoc to point to the release documentation. See [wiki](How-To%3A-update-documentation-for-the-next-release#manage-readthedocs)
 5. If after week no critical error reported update version and link in `configdata` branch for autoupdater
+6. Upload release to SourceForge
+7. Update `README.md` on master branch
+   * version number in section `Downloads`
+   * badge `SourceForge downloads (latest)` contains a version number
