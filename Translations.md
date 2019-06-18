@@ -1,4 +1,25 @@
-For translations: <a target="_blank" style="text-decoration:none; color:black; font-size:66%" href="https://www.transifex.com/git-extensions/git-extensions/"
-title="See more information on Transifex.com"><img src="https://ds0k0en9abmn1.cloudfront.net/static/charts/images/tx-logo-micro.646b0065fce6.png" ></a>
+Git Extensions translations are done via Transifex service <a target="_blank" style="text-decoration:none; color:black; font-size:66%" href="https://www.transifex.com/git-extensions/git-extensions/"
+title="See more information on Transifex.com"><img src="https://ds0k0en9abmn1.cloudfront.net/static/charts/images/tx-logo-micro.646b0065fce6.png" ></a>.
 
-Strings to translate are uploaded about two weeks before a release. Languages with less than 95% will not be included in a release.
+### Dev translations
+
+Every once in a while we pull translations from Transifex for languages that are 75% complete to include them into the current development stream.
+
+### Release translations
+
+Historically we uploaded English strings to translate roughly two weeks before a release, and translators were notified about it.
+We have a policy of including languages that are at least 95% complete, anything less than that will not be included in a release.
+
+💭  Going forward we may choose to upload updated English string more often to give translators more time to get ready. However this may mean some strings may change before a release is cut, and thus may generate more work for translators.
+
+
+## How to update English translations
+
+* Open a PowerShell prompts and run the following commands:
+    ```powershell
+    PS> pushd .\Build\transifex
+    PS> .\UpdateLocalEnglishTranslations.ps1 -Configuration Debug
+    ```
+    NB: if you build in a `Release` mode, make sure to change the configuration argument.
+* As a result you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
+* Create a PR
