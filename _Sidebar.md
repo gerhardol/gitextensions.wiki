@@ -1,6 +1,6 @@
 # Code of Conduct
 * [Global](https://github.com/gitextensions/gitextensions/blob/master/CODE_OF_CONDUCT.md)
-* [Maintainer conduct](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-contributor)
+* [Maintainer conduct](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-maintainer-conduct)
 * [Contributor conduct](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-contributor)
 
 # Coding Guidelines
