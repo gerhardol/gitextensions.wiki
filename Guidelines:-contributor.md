@@ -26,12 +26,10 @@ Extracted and expanded from [Release Process](https://github.com/gitextensions/g
 
 The text in the UI is fetched from the .xlf files. This means that if you add a new string it will be seen in the UI, but changed strings will require some more changes.
 
-Note that .xlf files are normally not updated manually. For English, see below. For all languages than English, the source is on Transifex, see [Translations](https://github.com/gitextensions/gitextensions/wiki/Translations), no direct changes in Git Extensions.
+* **English language:** English.xlf files should be updated. This is not a strict requirement, but simplifies for testers and make sure that no untended strings are added to the translation strings. Please refer to [Translations: how to update English translations](https://github.com/gitextensions/gitextensions/wiki/Translations#how-to-update-english-translations) for more details.
+* **All other languages:** For all languages than English, the source is on Transifex, see [Translations](https://github.com/gitextensions/gitextensions/wiki/Translations), no direct changes in Git Extensions.
 
-For English, the .xlf files should be updated. This is not a strict requirement, but simplifies for testers and make sure that no untended strings are added to the translation strings.
- 1. Run GitUI/Translation/UpdateLocalEnglishTranslations.ps1 to update English.xlf and English.Plugins.xlf in GitUI/Translation (it runs TranslationApp.exe update under the hood).
- 2. Review the changes to English*.xlf files to ensure the change is expected. If your branch are not based on master, make sure that changes to other strings are correct (you may exclude them).
- 3. Commit the updated English*.xlf files, preferably to a separate commit
+
 
 ### Documentation
 
