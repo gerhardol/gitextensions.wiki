@@ -7,6 +7,7 @@
 * [Async guidelines](https://github.com/gitextensions/gitextensions/wiki/Async-guidelines)
 * [Coding Style](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-Coding-Style)
 * [Coding Patterns](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-Coding-Patterns)
+* [UI design](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-UI-design)
 * [UserControl reuse](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-reuse-UserControls)
 
 # General Info
