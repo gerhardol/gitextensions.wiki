@@ -3,18 +3,18 @@
 * [Maintainer conduct](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-maintainer-conduct)
 * [Contributor conduct](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-contributor)
 
+# General Info
+* [Compare versions](https://github.com/gitextensions/gitextensions/wiki/Compare-versions)
+* [Canary/CI build](https://github.com/gitextensions/gitextensions/wiki/Canary-Builds)
+* [Application Dependencies](https://github.com/gitextensions/gitextensions/wiki/Application-Dependencies)
+* [Documentation](https://github.com/gitextensions/gitextensions/wiki/GitExtensionsDoc-overview)
+
 # Coding Guidelines
 * [Async guidelines](https://github.com/gitextensions/gitextensions/wiki/Async-guidelines)
 * [Coding Style](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-Coding-Style)
 * [Coding Patterns](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-Coding-Patterns)
 * [UI design](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-UI-design)
 * [UserControl reuse](https://github.com/gitextensions/gitextensions/wiki/Guidelines%3A-reuse-UserControls)
-
-# General Info
-* [Compare versions](https://github.com/gitextensions/gitextensions/wiki/Compare-versions)
-* [Canary/CI build](https://github.com/gitextensions/gitextensions/wiki/Canary-Builds)
-* [Application Dependencies](https://github.com/gitextensions/gitextensions/wiki/Application-Dependencies)
-* [Documentation](https://github.com/gitextensions/gitextensions/wiki/GitExtensionsDoc-overview)
 
 # How-Tos
 * [Solution build instructions](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-build-instructions)
