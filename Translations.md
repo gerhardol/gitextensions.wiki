@@ -34,4 +34,5 @@ We have a policy of including languages that are at least 95% complete, anything
     </body>
   </file>
   ```
+  (On AppVeyor, we run the translations before we import the Plugin Manager, thus no entry for it would be added.)
 * Create a PR
