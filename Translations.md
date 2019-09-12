@@ -22,4 +22,16 @@ We have a policy of including languages that are at least 95% complete, anything
     ```
     NB: if you build in a `Release` mode, make sure to change the configuration argument.
 * As a result you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
+
+  Do not commit the following addition to `English.Plugins.xlf` because the AppVeyor build would fail:
+  ```
+  <file datatype="plaintext" original="Plugin" source-language="en">
+    <body>
+      <trans-unit id="Description.Text">
+        <source>Plugin Manager</source>
+        <target />
+      </trans-unit>
+    </body>
+  </file>
+  ```
 * Create a PR
