@@ -12,6 +12,7 @@ All screenshots are not updated yet
 
 ### Title bar
 ![image](https://user-images.githubusercontent.com/6248932/67149900-5cb4d980-f2b1-11e9-8ae8-8a7c9fb10abd.png)
+
 The title bar follows the Windows settings
 
 ### Browse
@@ -64,4 +65,39 @@ If not possible, replace `LinkClicked` with our custom event.
 ![image](https://user-images.githubusercontent.com/12046452/66968255-e6379200-f08c-11e9-8c72-6490e405d1cc.png)
 
 #### Icons
+GH icon with dark theme
+![image](https://user-images.githubusercontent.com/6248932/67149977-2461cb00-f2b2-11e9-9f48-33c5cb5c456c.png)
+
+Hard to see with dark background
+![image](https://user-images.githubusercontent.com/6248932/67150469-1a42cb00-f2b8-11e9-9a8d-d544f10f7dd9.png)
+
+Extra white dots at some icons
+Sidepanel
+![image](https://user-images.githubusercontent.com/6248932/67150005-5b37e100-f2b2-11e9-902f-601983763004.png)
+
+File History
+![image](https://user-images.githubusercontent.com/6248932/67150093-92f35880-f2b3-11e9-88ad-329c5a249a2b.png)
+
+Diff form
+![image](https://user-images.githubusercontent.com/6248932/67150128-efef0e80-f2b3-11e9-992c-60a9f7f8fb75.png)
+
+#### Popups
+![image](https://user-images.githubusercontent.com/6248932/67150210-e9ad6200-f2b4-11e9-9678-766b827dda9b.png)
+
+##### Other
+Some panels flash brightly at first opening (did not note which)
+
+##### Column headers
+General
+![image](https://user-images.githubusercontent.com/6248932/67150253-9982cf80-f2b5-11e9-9511-0483bb7f06cb.png)
+
+#### Builtin help
+Separate images needed
+![image](https://user-images.githubusercontent.com/6248932/67150298-157d1780-f2b6-11e9-8268-9bec0cabbd6a.png)
+
+![image](https://user-images.githubusercontent.com/6248932/67150319-44938900-f2b6-11e9-9dc5-20bf53cb392f.png)
+
+
+
+
 
