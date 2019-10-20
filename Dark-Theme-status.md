@@ -68,9 +68,7 @@ If not possible, replace `LinkClicked` with our custom event.
 
 ~~GH icon with dark theme~~
 
-Hard to see with dark background
-
-![image](https://user-images.githubusercontent.com/6248932/67150469-1a42cb00-f2b8-11e9-9a8d-d544f10f7dd9.png)
+~~Hard to see with dark background~~
 
 ~~Extra white dots at some icons~~
 
@@ -78,9 +76,7 @@ Hard to see with dark background
 
  * ~~File History~~
 
-Diff form
-
-![image](https://user-images.githubusercontent.com/6248932/67150128-efef0e80-f2b3-11e9-992c-60a9f7f8fb75.png)
+~~Diff form~~
 
 #### Hard to see texts
 
