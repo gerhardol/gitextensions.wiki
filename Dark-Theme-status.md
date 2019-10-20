@@ -66,23 +66,17 @@ If not possible, replace `LinkClicked` with our custom event.
 
 #### Icons
 
-GH icon with dark theme
-
-![image](https://user-images.githubusercontent.com/6248932/67149977-2461cb00-f2b2-11e9-9f48-33c5cb5c456c.png)
+~~GH icon with dark theme~~
 
 Hard to see with dark background
 
 ![image](https://user-images.githubusercontent.com/6248932/67150469-1a42cb00-f2b8-11e9-9a8d-d544f10f7dd9.png)
 
-Extra white dots at some icons
+~~Extra white dots at some icons~~
 
-Sidepanel
+ * ~~Sidepanel~~
 
-![image](https://user-images.githubusercontent.com/6248932/67150005-5b37e100-f2b2-11e9-902f-601983763004.png)
-
-File History
-
-![image](https://user-images.githubusercontent.com/6248932/67150093-92f35880-f2b3-11e9-88ad-329c5a249a2b.png)
+ * ~~File History~~
 
 Diff form
 
@@ -96,12 +90,11 @@ Popups
 
 Push
 
-
 ![image](https://user-images.githubusercontent.com/6248932/67150319-44938900-f2b6-11e9-9dc5-20bf53cb392f.png)
 
 ##### Other
 
-Some panels flash brightly at first opening (did not note which)
+Some panels flash brightly at first opening, for instance ConEmu 
 
 ##### Column headers
 
@@ -111,10 +104,7 @@ General
 
 #### Builtin help
 
-Separate images needed
-
-![image](https://user-images.githubusercontent.com/6248932/67150298-157d1780-f2b6-11e9-8268-9bec0cabbd6a.png)
-
+~~Separate images needed~~
 
 
 
