@@ -78,13 +78,15 @@ If not possible, replace `LinkClicked` with our custom event.
 
 ~~Diff form~~
 
+No theme for popups
+![image](https://user-images.githubusercontent.com/6248932/67440953-38cbfd80-f5fb-11e9-9031-0d049cb07caf.png)
+
 #### Hard to see texts
 
-Popups
-
-![image](https://user-images.githubusercontent.com/6248932/67150210-e9ad6200-f2b4-11e9-9678-766b827dda9b.png)
+~~Popups~~
 
 Push
+Background incorrect? hard to see borders
 
 ![image](https://user-images.githubusercontent.com/6248932/67150319-44938900-f2b6-11e9-9dc5-20bf53cb392f.png)
 
