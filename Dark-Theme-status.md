@@ -23,7 +23,7 @@ The title bar follows the Windows settings.
 
 Menu checks (OK?)
 
-![image](https://user-images.githubusercontent.com/12046452/66968089-1fbbcd80-f08c-11e9-87ef-b0158a08d63b.png)
+![image](https://user-images.githubusercontent.com/6248932/67641417-58686c00-f902-11e9-8515-0970e4102cac.png))
 
 Check box are bright
 
@@ -33,7 +33,7 @@ Bright disabled TextBoxes
 
 Invisible text on disabled button
 
-![image](https://user-images.githubusercontent.com/12046452/66968255-e6379200-f08c-11e9-8c72-6490e405d1cc.png)
+![image](https://user-images.githubusercontent.com/6248932/67641357-fa3b8900-f901-11e9-891a-28a47036b35b.png)
 
 No theme for popups
 
