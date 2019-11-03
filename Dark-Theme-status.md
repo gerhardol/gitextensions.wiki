@@ -17,7 +17,7 @@ The title bar follows the Windows settings.
 
 ### Scrollbar
 
-![image](https://user-images.githubusercontent.com/6248932/67623811-ee7c9380-f829-11e9-951d-1ac0766f1076.png)
+![image](https://user-images.githubusercontent.com/6248932/68083591-9d246380-fe2a-11e9-9816-2a987c756ef9.png)
 
 ### Other
 
@@ -31,7 +31,7 @@ Check box are bright
 
 Bright disabled TextBoxes
 
-Invisible text on disabled button
+Hard to see text on disabled buttons
 
 ![image](https://user-images.githubusercontent.com/6248932/67641357-fa3b8900-f901-11e9-891a-28a47036b35b.png)
 
