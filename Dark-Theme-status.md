@@ -11,11 +11,14 @@ This Wiki page lists the current status (and possibly what can be done to addres
 All screenshots may not be completely matched to latest version
 
 ### Title bar
-![image](https://user-images.githubusercontent.com/6248932/67149900-5cb4d980-f2b1-11e9-8ae8-8a7c9fb10abd.png)
 
 The title bar follows the Windows settings.
 
+![image](https://user-images.githubusercontent.com/6248932/67149900-5cb4d980-f2b1-11e9-8ae8-8a7c9fb10abd.png)
+
 ### Scrollbar
+
+Bright white spot in the lower right corner.
 
 ![image](https://user-images.githubusercontent.com/6248932/68083591-9d246380-fe2a-11e9-9816-2a987c756ef9.png)
 
