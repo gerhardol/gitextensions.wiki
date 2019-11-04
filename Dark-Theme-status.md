@@ -16,12 +16,6 @@ The title bar follows the Windows settings.
 
 ![image](https://user-images.githubusercontent.com/6248932/67149900-5cb4d980-f2b1-11e9-8ae8-8a7c9fb10abd.png)
 
-### Scrollbar
-
-Bright white spot in the lower right corner.
-
-![image](https://user-images.githubusercontent.com/6248932/68083591-9d246380-fe2a-11e9-9816-2a987c756ef9.png)
-
 ### Other
 
 Menu checks (OK?)
@@ -55,9 +49,3 @@ Background incorrect? hard to see borders
 ##### Other
 
 Some panels flash brightly at first opening, for instance ConEmu 
-
-##### Column headers
-
-General
-
-![image](https://user-images.githubusercontent.com/6248932/67150253-9982cf80-f2b5-11e9-9511-0483bb7f06cb.png)
