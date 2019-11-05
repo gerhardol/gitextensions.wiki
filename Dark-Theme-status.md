@@ -26,12 +26,6 @@ Check box are bright
 
 ![image](https://user-images.githubusercontent.com/12046452/67136545-4fa3d600-f230-11e9-81c4-22fbbfe138ce.png)
 
-Bright disabled TextBoxes
-
-Hard to see text on disabled buttons
-
-![image](https://user-images.githubusercontent.com/6248932/67641357-fa3b8900-f901-11e9-891a-28a47036b35b.png)
-
 No theme for popups
 
 For instance Visual Studio does not theme popups, so this may be OK.
@@ -43,6 +37,8 @@ For instance Visual Studio does not theme popups, so this may be OK.
 Push
 
 Background incorrect? hard to see borders
+
+Bright disabled ComboBox
 
 ![image](https://user-images.githubusercontent.com/6248932/67150319-44938900-f2b6-11e9-9dc5-20bf53cb392f.png)
 
