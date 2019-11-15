@@ -22,10 +22,6 @@ Menu checks (OK?)
 
 ![image](https://user-images.githubusercontent.com/6248932/67641417-58686c00-f902-11e9-8515-0970e4102cac.png))
 
-Check box are bright
-
-![image](https://user-images.githubusercontent.com/12046452/67136545-4fa3d600-f230-11e9-81c4-22fbbfe138ce.png)
-
 No theme for popups
 
 For instance Visual Studio does not theme popups, so this may be OK.
