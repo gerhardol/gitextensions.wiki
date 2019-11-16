@@ -24,13 +24,9 @@ For instance Visual Studio does not theme popups, so this may be OK.
 
 ![image](https://user-images.githubusercontent.com/6248932/67440953-38cbfd80-f5fb-11e9-9031-0d049cb07caf.png)
 
-#### Hard to see texts
-
-Push
-
 Bright disabled ComboBox
 
-![image](https://user-images.githubusercontent.com/6248932/67150319-44938900-f2b6-11e9-9dc5-20bf53cb392f.png)
+![image](https://user-images.githubusercontent.com/6248932/69000255-009f9e00-08cd-11ea-865f-844ee376c601.png)
 
 ##### Other
 
