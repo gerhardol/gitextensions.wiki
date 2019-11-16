@@ -18,10 +18,6 @@ The title bar follows the Windows settings.
 
 ### Other
 
-Menu checks (OK?)
-
-![image](https://user-images.githubusercontent.com/6248932/67641417-58686c00-f902-11e9-8515-0970e4102cac.png))
-
 No theme for popups
 
 For instance Visual Studio does not theme popups, so this may be OK.
@@ -32,12 +28,10 @@ For instance Visual Studio does not theme popups, so this may be OK.
 
 Push
 
-Background incorrect? hard to see borders
-
 Bright disabled ComboBox
 
 ![image](https://user-images.githubusercontent.com/6248932/67150319-44938900-f2b6-11e9-9dc5-20bf53cb392f.png)
 
 ##### Other
 
-Some panels flash brightly at first opening, for instance ConEmu 
+Some panels flash brightly at first opening, for instance ConEmu
