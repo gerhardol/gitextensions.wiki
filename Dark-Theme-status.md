@@ -1,11 +1,11 @@
 # Background
 Theming is difficult to achieve in Git Extensions as there is no general way to override the Windows system colors. Some GUI controls in WinForms are very hard to theme.
 
-Git Extensions 3.2 uses a dark theme for the UI if a dark theme is used in Windows (this can be setup with WindowsBlinds). This basically adjusts colors that GE can adjust to be reasonable.
+Git Extensions from 3.2 uses a dark theme for the UI if a dark theme is used in Windows (this can be setup with WindowsBlinds). This basically adjusts colors that GE can adjust to be reasonable.
 
-The PR https://github.com/gitextensions/gitextensions/pull/7213 adds theming also if the Windows theme is not dark by overriding WinForms controls by different tricks (and adjusts GE own colors). This can be used to have more than a dark and a light theme, but currently the focus is to make the dark theme supplied with GE reasonable good looking.
+Git Extensions 4 (primarily in https://github.com/gitextensions/gitextensions/pull/7213 as well as #7540) adds theming also if the Windows theme is not dark by overriding WinForms controls by different tricks (and adjusts GE own colors). This can be used to have more than a dark and a light theme, but currently the focus is to make the dark theme supplied with GE good looking.
 
-This Wiki page lists the current status (and possibly what can be done to address them). It is not intended as a place for questions and answers (see PRs/issues for that). Please edit this page to match the status in the latest development branch related to this (https://github.com/gitextensions/gitextensions/pull/7213 will likely be followed by other PRs). If there are obvious shortcomings when the feature is released, this should be documented in the official documentation.
+This Wiki page lists the current status (and possibly what can be done to address them). It is not intended as a place for questions and answers (see PRs/issues for that). Please edit this page to match the status in the latest development branch related to this. If there are obvious shortcomings when the feature is released, this should be documented in the official documentation.
 
 # Status
 All screenshots may not be completely matched to latest version
@@ -18,9 +18,7 @@ The title bar follows the Windows settings.
 
 ### Other
 
-No theme for popups
-
-For instance Visual Studio does not theme popups, so this may be OK.
+No theme for popups (by design, similar to for instance Visual Studio).
 
 ![image](https://user-images.githubusercontent.com/6248932/67440953-38cbfd80-f5fb-11e9-9031-0d049cb07caf.png)
 
