@@ -7,7 +7,7 @@ Git Extensions 4 (primarily in https://github.com/gitextensions/gitextensions/pu
 
 This Wiki page lists the current status (and possibly what can be done to address them). It is not intended as a place for questions and answers (see PRs/issues for that). Please edit this page to match the status in the latest development branch related to this. If there are obvious shortcomings when the feature is released, this should be documented in the official documentation.
 
-# Status
+# Known Issues
 All screenshots may not be completely matched to latest version
 
 ### Title bar
