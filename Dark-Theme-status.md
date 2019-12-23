@@ -38,7 +38,7 @@ Bitmaps with significant grayscale share may need to be adjusted for dark theme,
 
 ### Adapting individual colors
 
-Whenever new code uses .NET `SystemColors`, `SystemBrushes` or `SystemPens` classes it is dark-theme-compatible out of the box. Other colors can be dynamically adjusted to dark theme by using [AdaptTextColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L68), [AdaptBackColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L71), [SetForeColorForBackColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L36) helper methods.
+Whenever new code uses .NET classes `SystemColors`, `SystemBrushes` or `SystemPens`, it is dark-theme-compatible. Other colors can be dynamically adjusted to dark theme by using [AdaptTextColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L68), [AdaptBackColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L71), [SetForeColorForBackColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L36) helper methods.
 
 # Implementation details
 
