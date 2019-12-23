@@ -52,7 +52,7 @@ For instance, whenever [GetSysColor](https://docs.microsoft.com/en-us/windows/wi
 
 ### Restart required to change theme
 
-Application colors and styles can only be properly adjusted once at startup, which user is [notified](https://user-images.githubusercontent.com/12046452/71298738-96ca5680-239a-11ea-9d9d-499b684558f2.png) about when theme settings are changed.
+Application colors and styles can only be properly adjusted once at startup. Color settings page [notifies](https://user-images.githubusercontent.com/12046452/71298738-96ca5680-239a-11ea-9d9d-499b684558f2.png) user about it when color scheme changes.
 
 #### Live preview of changed colors
 
