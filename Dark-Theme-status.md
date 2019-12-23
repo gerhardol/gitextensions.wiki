@@ -34,11 +34,11 @@ Some panels flash brightly at first opening, for instance ConEmu
 
 ### Adapting bitmaps
 
-Bitmaps with significant grayscale share may need to be adjusted for dark theme, use [AdaptLightness()](https://github.com/gitextensions/gitextensions/blob/2d9d428e7582b54738efdfb4f0b29f42db48f5b8/GitExtUtils/GitUI/Theming/ColorHelper.cs#L162) helper method.
+Bitmaps with significant grayscale share may need to be adjusted for dark theme, use [AdaptLightness()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L162) helper method.
 
 ### Adapting individual colors
 
-Whenever new code uses .NET `SystemColors`, `SystemBrushes` or `SystemPens` classes it is dark-theme-compatible out of the box. Other colors can be dynamically adjusted to dark theme by using [AdaptTextColor()](https://github.com/gitextensions/gitextensions/blob/2d9d428e7582b54738efdfb4f0b29f42db48f5b8/GitExtUtils/GitUI/Theming/ColorHelper.cs#L68), [AdaptBackColor()](https://github.com/gitextensions/gitextensions/blob/2d9d428e7582b54738efdfb4f0b29f42db48f5b8/GitExtUtils/GitUI/Theming/ColorHelper.cs#L71), [SetForeColorForBackColor()](https://github.com/gitextensions/gitextensions/blob/2d9d428e7582b54738efdfb4f0b29f42db48f5b8/GitExtUtils/GitUI/Theming/ColorHelper.cs#L36) helper methods.
+Whenever new code uses .NET `SystemColors`, `SystemBrushes` or `SystemPens` classes it is dark-theme-compatible out of the box. Other colors can be dynamically adjusted to dark theme by using [AdaptTextColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L68), [AdaptBackColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L71), [SetForeColorForBackColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L36) helper methods.
 
 # Implementation details
 
@@ -48,7 +48,7 @@ To achieve near complete color customization within .NET application, one has to
 also [GetSysColor](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor) and
 [GetSysColorBrush](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolorbrush) from winuser.h.
 The overrides are located in [Win32ThemeHooks](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/Win32ThemeHooks.cs) class.
-For instance, whenever [GetSysColor](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor) is called, from managed or unmanaged code, `Win32ThemeHooks` intercepts the call and returns customized color value from [ThemeManager](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/ThemeManager.cs)
+For instance, whenever [GetSysColor](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor) is called, from managed or unmanaged code, [Win32ThemeHooks](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/Win32ThemeHooks.cs) intercepts the call and returns customized color value from [ThemeManager](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/ThemeManager.cs)
 
 ### Restart required to change theme
 
