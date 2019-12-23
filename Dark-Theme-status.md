@@ -45,9 +45,9 @@ Whenever new code uses .NET `SystemColors`, `SystemBrushes` or `SystemPens` clas
 ### Overriding winapi calls
 
 To achieve near complete color customization within .NET application, one has to override certain winapi calls in scope of application process, namely some functions from [uxtheme.h](https://docs.microsoft.com/en-us/windows/win32/api/uxtheme/), 
-[GetSysColor](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor) and
-[GetSysColorBrush](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolorbrush).
-These overrides are located in [Win32ThemeHooks](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/Win32ThemeHooks.cs) class.
+also [GetSysColor](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor) and
+[GetSysColorBrush](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolorbrush) from winuser.h.
+The overrides are located in [Win32ThemeHooks](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/Win32ThemeHooks.cs) class.
 For instance, whenever [GetSysColor](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor) is called, from managed or unmanaged code, `Win32ThemeHooks` intercepts the call and returns customized color value from [ThemeManager](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/ThemeManager.cs)
 
 ### Restart required to change theme
