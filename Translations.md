@@ -1,12 +1,10 @@
-Git Extensions translations are done via Transifex service <a target="_blank" style="text-decoration:none; color:black; font-size:66%" href="https://www.transifex.com/git-extensions/git-extensions/"
-title="See more information on Transifex.com"><img src="https://ds0k0en9abmn1.cloudfront.net/static/charts/images/tx-logo-micro.646b0065fce6.png" ></a>.
 
 * [Dev translations](#dev-translations)
 * [Release translations](#release-translations)
 	* [How to update English translations](#how-to-update-english-translations)
 		* [v4.0 and newer](#v40-and-newer)
 		* [v3.x and older](#v3x-and-older)
-
+	* [How to update non-English translations](#how-to-update-non-english-translations)
 
 # Dev translations
 
@@ -49,8 +47,6 @@ We have a policy of including languages that are at least 95% complete, anything
 💭  Going forward we may choose to upload updated English string more often to give translators more time to get ready. However this may mean some strings may change before a release is cut, and thus may generate more work for translators.
 
 
-### How to update English translations
-
 * Open a PowerShell prompts and run the following commands:
     ```powershell
     PS> pushd .\Build\transifex
@@ -72,3 +68,10 @@ We have a policy of including languages that are at least 95% complete, anything
   ```
   (On AppVeyor, we run the translations before we import the Plugin Manager, thus no entry for it would be added.)
 * Create a PR
+
+
+## How to update non-English translations
+
+
+Git Extensions translations are done via Transifex service <a target="_blank" style="text-decoration:none; color:black; font-size:66%" href="https://www.transifex.com/git-extensions/git-extensions/"
+title="See more information on Transifex.com"><img src="https://ds0k0en9abmn1.cloudfront.net/static/charts/images/tx-logo-micro.646b0065fce6.png" ></a>.
