@@ -2,11 +2,58 @@
 
 | Version 3.0x (master branch)  | Version 2.5x (release/2.5x branch)  |
 |-------------------------------|-------------------------------------|
-| Visual Studio 2017 (v15.7+), C# 7.3 featureset. | Visual Studio 2015/2017 |
+| Visual Studio 2019, C# 8 featureset. | Visual Studio 2015/2017 |
 
 In both cases Community Edition is sufficient.
-2019 cannot be used to build the installer, WiX is not yet compatible.
 You need C++ to build the solution including Explorer integration.
+
+* [v4.0 and newer](#v40-and-newer)
+	* [Build solution](#build-solution)
+	* [Run tests](#run-tests)
+	* [Update English translations](#update-english-translations)
+	* [Package app](#package-app)
+* [v3.x and older](#v3x-and-older)
+	* [Build solution](#build-solution-1)
+	* [Run tests](#run-tests-1)
+	* [Package app](#package-app-1)
+* [How to build and test on Linux under Mono](#how-to-build-and-test-on-linux-under-mono)
+
+## v4.0 and newer
+
+### Build solution
+The solution can be built from Visual Studio or from a command line. You will still need Visual Studio for the UI work, but for everything else you can use your favourite IDE (such as Visual Studio Code).
+* From Visual Studio simply set "GitExtensions" as a start project and hit <kbd>F5</kbd> after the solution has finished loading.
+* From command line run one of the following commands.
+  *  `build.cmd` to build the solution
+
+
+For more switches refer to the [build script](https://github.com/gitextensions/gitextensions/blob/master/scripts/build.ps1).
+
+### Run tests
+* From Visual Studio 
+Install VS Extension "NUnit3 Test Adapter" to run the NUnit tests. Ctrl+R, A to run all tests in solution.
+* From command line run one of the following commands.
+  *  `build.cmd -test` to run unit tests
+  *  `build.cmd -integrationTest` to run UI integration tests
+  *  `build.cmd -test -integrationTest` to run both kinds of tests
+
+	You can also run individual tests by navigating to a test project folder and running `dotnet test` command, e.g.
+	```powershell
+	pushd .\gitextensions\UnitTests\GitExtUtils.Tests
+	dotnet test --filter ArgumentBuilderTests
+	```
+
+### Update English translations
+* [Learn how we deal with translations](https://github.com/gitextensions/gitextensions/wiki/Translations).
+From command line run one of the following commands.
+  *  `build.cmd -loc` to update English translations if you have changed those. 
+
+
+### Package app
+* From command line run one of the following commands.
+  *  `build.cmd -pack` to generate a portable build
+
+## v3.x and older
 
 ### Build solution
 
@@ -16,12 +63,13 @@ If you have never set up NuGet, open Visual Studio, and go to Tools > Options. S
 3. Open GitExtensions.sln.
 4. Push F5 to build and run GitExtensions project.
 
-### Building the installer
+### Run tests
+Install VS Extension "NUnit3 Test Adapter" to run the NUnit tests. Ctrl+R, A to run all tests in solution.
+
+
+### Package app
  * install Visual Studio C++ featureset including "Visual C++ ATL for x86 and x64"
  * Run <GitExtensions>\Setup\BuildInstallers.cmd
-
-### Running tests
-Install VS Extension "NUnit3 Test Adapter" to run the NUnit tests. Ctrl+R, A to run all tests in solution.
 
 
 
