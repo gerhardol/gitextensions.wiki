@@ -1,4 +1,16 @@
-## How to build and test on MS Windows in MS Visual Studio
+* [How to build and test on MS Windows in MS Visual Studio](#how-to-build-and-test-on-ms-windows-in-ms-visual-studio)
+	* [v4.0 and newer](#v40-and-newer)
+		* [Build solution](#build-solution)
+		* [Run tests](#run-tests)
+		* [Update English translations](#update-english-translations)
+		* [Package app](#package-app)
+	* [v3.x and older](#v3x-and-older)
+		* [Build solution](#build-solution-1)
+		* [Run tests](#run-tests-1)
+		* [Package app](#package-app-1)
+* [How to build and test on Linux under Mono](#how-to-build-and-test-on-linux-under-mono)
+
+# How to build and test on MS Windows in MS Visual Studio
 
 
 | Git Extensions version  | Build tools  |
@@ -10,16 +22,7 @@
 In both cases Community Edition is sufficient.
 You need C++ to build the solution including Explorer integration.
 
-* [v4.0 and newer](#v40-and-newer)
-	* [Build solution](#build-solution)
-	* [Run tests](#run-tests)
-	* [Update English translations](#update-english-translations)
-	* [Package app](#package-app)
-* [v3.x and older](#v3x-and-older)
-	* [Build solution](#build-solution-1)
-	* [Run tests](#run-tests-1)
-	* [Package app](#package-app-1)
-* [How to build and test on Linux under Mono](#how-to-build-and-test-on-linux-under-mono)
+
 
 ## v4.0 and newer
 
@@ -76,7 +79,7 @@ Install VS Extension "NUnit3 Test Adapter" to run the NUnit tests. Ctrl+R, A to 
 
 
 
-## How to build and test on Linux under Mono
+# How to build and test on Linux under Mono
 
 | Version 3.0x (master branch) | Version 2.5x (release/2.5x branch) |
 |-------------------------------|-------------------------------------|
