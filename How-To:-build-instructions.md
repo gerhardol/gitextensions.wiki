@@ -1,4 +1,4 @@
-* [How to build and test on MS Windows in MS Visual Studio](#how-to-build-and-test-on-ms-windows-in-ms-visual-studio)
+* [How to build and test on MS Windows](#how-to-build-and-test-on-ms-windows-in-ms-visual-studio)
 	* [v4.0 and newer](#v40-and-newer)
 		* [Build solution](#build-solution)
 		* [Run tests](#run-tests)
