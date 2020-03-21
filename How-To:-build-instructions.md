@@ -28,12 +28,15 @@ You need C++ to build the solution including Explorer integration.
 
 ### Build solution
 The solution can be built from Visual Studio or from a command line. You will still need Visual Studio for the UI work, but for everything else you can use your favourite IDE (such as Visual Studio Code).
+
+:warning: Make sure to synchronize and update all submodules using GitExtensions.
+
 * From Visual Studio simply set "GitExtensions" as a start project and hit <kbd>F5</kbd> after the solution has finished loading.
 * From command line run one of the following commands.
   *  `build.cmd` to build the solution
 
 
-For more switches refer to the [build script](https://github.com/gitextensions/gitextensions/blob/master/scripts/build.ps1).
+:memo: For more switches refer to the [build script](https://github.com/gitextensions/gitextensions/blob/master/scripts/build.ps1).
 
 ### Run tests
 * From Visual Studio 
@@ -62,6 +65,8 @@ From command line run one of the following commands.
 ## v3.x and older
 
 ### Build solution
+
+The solution can be built from Visual Studio.  It is technically possible to build from a command line using `MSBuild` but it is not as refined as v4.
 
 1. Synchronize and update all submodules using GitExtensions.
 2. Restore Nuget packages
