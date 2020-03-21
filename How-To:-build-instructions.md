@@ -1,8 +1,11 @@
 ## How to build and test on MS Windows in MS Visual Studio
 
-| Version 3.0x (master branch)  | Version 2.5x (release/2.5x branch)  |
+
+| Git Extensions version  | Build tools  |
 |-------------------------------|-------------------------------------|
-| Visual Studio 2019, C# 8 featureset. | Visual Studio 2015/2017 |
+| Version 4.0x (master branch)  		| Visual Studio 2019, C# 8 featureset | 
+| Version 3.x (release/3.x)     		| Visual Studio 2017 (v15.7+), C# 7.3 featureset | 
+| Version 2.5x (release/2.5x branch) 	| Visual Studio 2015/2017 |
 
 In both cases Community Edition is sufficient.
 You need C++ to build the solution including Explorer integration.
