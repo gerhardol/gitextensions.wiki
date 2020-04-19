@@ -53,11 +53,3 @@ For instance, whenever [GetSysColor](https://docs.microsoft.com/en-us/windows/wi
 ### Restart required to change theme
 
 Application colors and styles can only be properly adjusted once at startup. Color settings page [notifies](https://user-images.githubusercontent.com/12046452/71298738-96ca5680-239a-11ea-9d9d-499b684558f2.png) user about it when color scheme changes.
-
-#### Live preview of changed colors
-
-Creating or modifying theme would be very tedious if restart was needed to observe any change, so the effects of changes are partially visible "live" as long as `Color scheme editor` window is open.
-
-1. Open settings page `Appearance / Colors`
-2. Click `Edit` button in Color Scheme groupbox. Color scheme editor window is opened, non-modally.
-3. To interact with application close settings dialog by clicking `OK` button.
