@@ -36,6 +36,16 @@ Some panels flash brightly at first opening, for instance ConEmu
 
 Bitmaps with significant grayscale share may need to be adjusted for dark theme, use [AdaptLightness()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L162) helper method.
 
+### Fix semi-transparent icon borders
+Image lists must have `ColorDepth = ColorDepth.Depth32Bit` otherwise the icons will be rendered with visual artifacts on semi-transparent borders.
+
+```csharp
+new ImageList
+{
+  ColorDepth = ColorDepth.Depth32Bit
+};
+```
+
 ### Adapting individual colors
 
 Whenever new code uses .NET classes `SystemColors`, `SystemBrushes` or `SystemPens`, it is dark-theme-compatible. Other colors can be dynamically adjusted to dark theme by using [AdaptTextColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L68), [AdaptBackColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L71), [SetForeColorForBackColor()](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/ColorHelper.cs#L36) helper methods.
