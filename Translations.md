@@ -14,7 +14,7 @@ Every once in a while we pull translations from Transifex for languages that are
 
 ## How to update English translations
 
-### v4.0 and newer
+### v3.4 and newer
 
 
 * Open you favourite command line and run the following command:
@@ -39,7 +39,7 @@ PS> .\build.cmd -loc
   (On AppVeyor, we run the translations before we import the Plugin Manager, thus no entry for it would be added.)
 
 
-### v3.x and older
+### v3.3.x and older
 
 Historically we uploaded English strings to translate roughly two weeks before a release, and translators were notified about it.
 We have a policy of including languages that are at least 95% complete, anything less than that will not be included in a release.
