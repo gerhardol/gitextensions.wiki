@@ -20,6 +20,7 @@
 * [Solution build instructions](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-build-instructions)
 * [Troubleshooting problems](https://github.com/gitextensions/gitextensions/wiki/Diagnosing-problems)
 * [Update documentation](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-update-documentation-for-the-current-release)
+* [Useful scripts](https://github.com/gitextensions/gitextensions/wiki/Useful-scripts)
 * [Run on Linux](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-run-Git-Extensions-on-Linux)
 * [Fix GitCredentialWinStore missing](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-fix-GitCredentialWinStore-missing)
 * [Create NetSpell dictionary](https://github.com/gitextensions/gitextensions/wiki/Spelling)
