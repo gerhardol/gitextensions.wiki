@@ -1,10 +1,11 @@
+## Tested on:
+* Ubuntu 16.04
+* Mono 4.6.1
+* Git 2.7.4
+* KDiff3 0.9.98
+* GitExtensions 2.49RC2
+
 ## Installation
-**Tested on:**<br/>
-Ubuntu 16.04<br/>
-Mono 4.6.1<br/>
-Git 2.7.4<br/>
-KDiff3 0.9.98<br/>
-GitExtensions 2.49RC2
 
 1. Install [git](https://git-scm.com/): `sudo apt install git`<br/>
 check git: `git --version`<br/>
@@ -14,7 +15,7 @@ check git: `git --version`<br/>
 check Kdiff3: `kdiff3 --version`<br/>
 ![Kdiff3: 0.9.98 (64 bit)](http://joxi.ru/Vm6N9qhxGyaJmZ.jpg)
 
-3. Install [Mono](http://www.mono-project.com/) to run GitExtensions. _**Version should be greater than ~~4.6~~ 5 !!!**_ (and if possible, [greater than 5.14](https://twitter.com/IgorRussKie/status/1054344941042712576))<br/>
+3. Install [Mono](http://www.mono-project.com/) to run GitExtensions. Version should be [5.14 or above](https://twitter.com/IgorRussKie/status/1054344941042712576))<br/>
 [Add repository](http://www.mono-project.com/docs/getting-started/install/linux/ ) to install the latest version of Mono<br/>
 `sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys 3FA7E0328081BFF6A14DA29AA6A19B38D3D831EF`<br/>
 `echo "deb http://download.mono-project.com/repo/debian wheezy main" | sudo tee /etc/apt/sources.list.d/mono-xamarin.list`<br/>
@@ -24,9 +25,10 @@ check: `mono --version`<br/>
 ![Mono JIT compiler version 4.6.1](http://joxi.ru/eAOwRpf4MJVyAo.jpg)
 
 4. Install GitExtensions<br/>
-Download latest stable [GitExtensions](https://github.com/gitextensions/gitextensions/releases/latest) for Linux.<br/>
-Example: GitExtensions-2.48.05-Mono.zip<br/>
+Download  [GitExtensions-2.51.05-Mono.zip](https://github.com/gitextensions/gitextensions/releases/download/v2.51.05/GitExtensions-2.51.05-Mono.zip) from [GitExtensions v2.51.05 release](https://github.com/gitextensions/gitextensions/releases/tag/v2.51.05) for Linux.<br/>
 Unzip to any folder
+
+5. ❗ Delete `.\Plugins\BitBucket.dll`
 
 5. Start GitExtensions<br/>
 Open GitExtensions folder and double click GitExtensions.exe<br/>
