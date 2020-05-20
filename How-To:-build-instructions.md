@@ -1,5 +1,5 @@
 * [How to build and test on MS Windows](#how-to-build-and-test-on-ms-windows-in-ms-visual-studio)
-	* [v4.0 and newer](#v40-and-newer)
+	* [v3.4 and newer](#v34-and-newer)
 		* [Build solution](#build-solution)
 		* [Run tests](#run-tests)
 		* [Update English translations](#update-english-translations)
@@ -24,7 +24,7 @@ You need C++ to build the solution including Explorer integration.
 
 
 
-## v4.0 and newer
+## v3.4 and newer
 
 ### Build solution
 The solution can be built from Visual Studio or from a command line. You will still need Visual Studio for the UI work, but for everything else you can use your favourite IDE (such as Visual Studio Code).
