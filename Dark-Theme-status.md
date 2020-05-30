@@ -58,7 +58,9 @@ To achieve near complete color customization within .NET application, one has to
 also [GetSysColor](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor) and
 [GetSysColorBrush](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolorbrush) from winuser.h.
 The overrides are located in [Win32ThemeHooks](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/Win32ThemeHooks.cs) class.
-For instance, whenever [GetSysColor](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor) is called, from managed or unmanaged code, [Win32ThemeHooks](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/Win32ThemeHooks.cs) intercepts the call and returns customized color value from [ThemeManager](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/ThemeManager.cs)
+For instance, whenever [GetSysColor](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-getsyscolor) is called, from managed or unmanaged code, [Win32ThemeHooks](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/Win32ThemeHooks.cs) intercepts the call and returns customized color value from [Theme](https://github.com/gitextensions/gitextensions/blob/master/GitExtUtils/GitUI/Theming/Theme.cs)
+
+Overrides related to specific controls or control parts are implemented in [ThemeRenderer](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/Renderers/ThemeRenderer.cs) inheritors, such as [ScrollBar renderer](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/Renderers/ScrollBarRenderer.cs)
 
 ### Restart required to change theme
 
