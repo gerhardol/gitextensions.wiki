@@ -3,10 +3,13 @@ Theming is difficult to achieve in Git Extensions as there is no general way to 
 
 Git Extensions from 3.2 uses a dark theme for the UI if a dark theme is used in Windows (this can be setup with WindowsBlinds). This basically adjusts colors that GE can adjust to be reasonable.
 
-Git Extensions 4 (primarily in https://github.com/gitextensions/gitextensions/pull/7213 as well as #7540) adds theming also if the Windows theme is not dark by overriding WinForms controls by different tricks (and adjusts GE own colors). This can be used to have more than a dark and a light theme, but currently the focus is to make the dark theme supplied with GE good looking.
+Git Extensions 3.4 (primarily in https://github.com/gitextensions/gitextensions/pull/7213 as well as #7540) adds theming also if the Windows theme is not dark by overriding WinForms controls by different tricks (and adjusts GE own colors). This can be used to have more than a dark and a light theme, but currently the focus is to make the dark theme supplied with GE good looking.
 
 This Wiki page lists the current status (and possibly what can be done to address them). It is not intended as a place for questions and answers (see PRs/issues for that). Please edit this page to match the status in the latest development branch related to this. If there are obvious shortcomings when the feature is released, this should be documented in the official documentation.
 
+### Console emulation
+
+The console style is set in _Detailed/Browse repository window_.
 # Known Issues
 All screenshots may not be completely matched to latest version
 
