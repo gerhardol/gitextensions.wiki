@@ -60,7 +60,7 @@ From command line run one of the following commands.
 
 ### Package app
 * From command line run one of the following commands.
-  *  `build.cmd -pack` to generate a portable build
+  *  `build.cmd -publish` to generate a portable build
 
 ## v3.x and older
 
