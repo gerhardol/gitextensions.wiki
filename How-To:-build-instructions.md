@@ -60,7 +60,7 @@ From command line run one of the following commands.
 
 ### Package app
 * From command line run one of the following commands.
-  *  `build.cmd -publish` to generate a portable build and a local `setup.exe`.
+  *  `.\cibuild.cmd -restore -build -buildNative -publish` to generate a portable build and a local `setup.exe`.
 
 ## v3.x and older
 
