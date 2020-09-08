@@ -21,11 +21,12 @@ The title bar follows the Windows settings.
 
 ### Other
 
-No theme for popups (by design, similar to for instance Visual Studio).
+#### No theme for popups
+by design, similar to for instance Visual Studio.
 
 ![image](https://user-images.githubusercontent.com/6248932/67440953-38cbfd80-f5fb-11e9-9031-0d049cb07caf.png)
 
-Bright disabled ComboBox
+#### Bright disabled ComboBox
 
 ![image](https://user-images.githubusercontent.com/6248932/69000255-009f9e00-08cd-11ea-865f-844ee376c601.png)
 
