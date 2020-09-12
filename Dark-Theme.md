@@ -10,12 +10,14 @@ This Wiki page lists the current status (and possibly what can be done to addres
 ### Console emulation
 
 The console style is set in _Detailed/Browse repository window_.
+
 # Known Issues
+
 All screenshots may not be completely matched to latest version
 
 ### Title bar
 
-The title bar follows the Windows settings.
+The title bar follows the Windows settings. This is changed in master, will be included in the release after 3.4.
 
 ![image](https://user-images.githubusercontent.com/6248932/67149900-5cb4d980-f2b1-11e9-8ae8-8a7c9fb10abd.png)
 
@@ -30,9 +32,13 @@ by design, similar to for instance Visual Studio.
 
 ![image](https://user-images.githubusercontent.com/6248932/69000255-009f9e00-08cd-11ea-865f-844ee376c601.png)
 
-### Flashing bright background
+#### Flashing bright background
 
 Some panels flash brightly at first opening, for instance ConEmu
+
+#### Scrollbars in Console Emulator is bright
+
+ConEmu cannot be themed currently.
 
 # Dark theme compatibility guidelines
 
