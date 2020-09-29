@@ -40,6 +40,12 @@ Some panels flash brightly at first opening, for instance ConEmu
 
 ConEmu cannot be themed currently.
 
+#### Bright (or system-defined) buttons color after changing DPI
+
+![2020-09-29_13-42-03](https://user-images.githubusercontent.com/12046452/94548881-0b032600-025a-11eb-9f21-e0f5042bd834.jpg)
+
+Restarting GitExtensions should help. Similar effect should be possible after changing Windows theme.
+
 # Dark theme compatibility guidelines
 
 ### Adapting bitmaps
