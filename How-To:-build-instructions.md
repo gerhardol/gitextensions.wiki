@@ -19,9 +19,10 @@
 | Version 3.x (release/3.x)     		| Visual Studio 2017 (v15.7+), C# 7.3 featureset | 
 | Version 2.5x (release/2.5x branch) 	| Visual Studio 2015/2017 |
 
-In both cases Community Edition is sufficient.
+Community Edition is sufficient.
 You need C++ to build the solution including Explorer integration.
 
+WiX ToolSet is needed only if you want to run the installer, the setup project does not have to loaded.
 
 
 ## v3.4 and newer
