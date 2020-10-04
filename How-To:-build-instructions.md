@@ -1,3 +1,4 @@
+* [Clone](#clone)
 * [How to build and test on MS Windows](#how-to-build-and-test-on-ms-windows-in-ms-visual-studio)
 	* [v3.4 and newer](#v34-and-newer)
 		* [Build solution](#build-solution)
@@ -10,7 +11,20 @@
 		* [Package app](#package-app-1)
 * [How to build and test on Linux under Mono](#how-to-build-and-test-on-linux-under-mono)
 
-# How to build and test on MS Windows in MS Visual Studio
+# Clone
+
+1. Fork the project.
+2. Clone the project from your fork with all submodules:
+    ```
+    git clone -v --recurse-submodules https://github.com/<your fork>/gitextensions
+    ```
+2. Add the main trunk as your secondary remote so you can easily track the project changes:
+   ```
+   git remote add --mirror=fetch remote https://github.com/gitextensions/gitextensions
+   ```
+
+
+# How to build and test on MS Windows
 
 
 | Git Extensions version  | Build tools  |
@@ -19,10 +33,9 @@
 | Version 3.x (release/3.x)     		| Visual Studio 2017 (v15.7+), C# 7.3 featureset | 
 | Version 2.5x (release/2.5x branch) 	| Visual Studio 2015/2017 |
 
-Community Edition is sufficient.
-You need C++ to build the solution including Explorer integration.
-
-WiX ToolSet is needed only if you want to run the installer, the setup project does not have to loaded.
+* Community Edition is sufficient.
+* You need C++ to build the solution including Explorer integration.
+* WiX ToolSet is needed only if you want to run the installer, the setup project does not have to loaded.
 
 
 ## v3.4 and newer
