@@ -39,10 +39,38 @@ Here's an animation of the above:
 [![enter image description here][4]][4]
 
 
+# Rebase
+It is quite common to have your changes end up in a conflict state with the main branch, and you needing to rebase to resolve the conflicts.
+
+As with "squash" rebase can be done in several ways.
+
+## Perform `git rebase`
+
+Here's how you can easily rebase the current and *all its immediate parent commits* (back to the BASE commit from the HEAD to) to a desired commit in [Git Extensions][1]:
+
+1. Right click on a commit you wish to rebase to and select "Rebase current branch on > Selected commit" 
+2. Resolve all merge conflicts using your diff/merge tool of choice
+3. Push with lease to your remote branch once the rebase is complete
+
+## Interactive rebase 
+
+Similar to the squash operation describe above, we can perform an "interactive rebase" to (surprise!) rebase
+- via a command line (`git rebase -i`, [read docs][3]), or
+- via UI (e.g. Git Extensions).
+
+To do an interactive rebase in Git Extensions:
+
+1. Right click on a commit you wish to squash to and select "Rebase current branch on > Selected commit interactively..." 
+2. In the presented dialog alter the history as required
+3. Save and close
+2. Resolve all merge conflicts using your diff/merge tool of choice
+3. Push with lease to your remote branch once the rebase is complete
+ 
+
+
+
+
   [1]: https://github.com/gitextensions/gitextensions
   [2]: https://i.stack.imgur.com/maYuG.gif
   [3]: https://git-scm.com/docs/git-rebase#Documentation/git-rebase.txt--i
   [4]: https://i.stack.imgur.com/lrFVk.gif
-
-# Rebase
-It is quite common to have your changes end up in a conflict state with the main branch, and you needing to rebase to resolve the conflicts.
