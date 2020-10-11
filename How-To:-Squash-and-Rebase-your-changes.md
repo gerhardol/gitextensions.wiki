@@ -64,8 +64,8 @@ To do an interactive rebase in Git Extensions:
 2. In the presented dialog alter the history as required
 3. Save and close
 2. Resolve all merge conflicts using your diff/merge tool of choice
-3. Push with lease to your remote branch once the rebase is complete
- 
+3. Force push (with lease) back into your remote branch once you have resolved all the conflicts
+
 
 
 
