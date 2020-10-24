@@ -74,7 +74,12 @@ From command line run one of the following commands.
 
 ### Package app
 * From command line run one of the following commands.
-  *  `.\cibuild.cmd -restore -build -buildNative -publish` to generate a portable build and a local `setup.exe`.
+  *  `.\cibuild.cmd -restore`
+  *  `.\cibuild.cmd -build` 
+  *  `.\cibuild.cmd -buildNative` 
+  *  `.\cibuild.cmd -publish` 
+
+to generate a portable build and a local `setup.exe`.
 
 ## v3.x and older
 
