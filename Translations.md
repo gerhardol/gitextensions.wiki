@@ -2,7 +2,7 @@
 * [Dev translations](#dev-translations)
 * [Release translations](#release-translations)
 	* [How to update English translations](#how-to-update-english-translations)
-		* [v4.0 and newer](#v40-and-newer)
+		* [v3.4 and newer](#v34-and-newer)
 		* [v3.x and older](#v3x-and-older)
 	* [How to update non-English translations](#how-to-update-non-english-translations)
 
