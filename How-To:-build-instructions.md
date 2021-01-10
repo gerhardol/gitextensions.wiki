@@ -29,7 +29,7 @@
 
 | Git Extensions version  | Build tools  |
 |-------------------------------|-------------------------------------|
-| Version 4.0x (master branch)  		| Visual Studio 2019, C# 8 featureset | 
+| Version 4.0x (master branch)  		| Visual Studio 2019 (v16.8+), C# 9 featureset | 
 | Version 3.x (release/3.x)     		| Visual Studio 2017 (v15.7+), C# 7.3 featureset | 
 | Version 2.5x (release/2.5x branch) 	| Visual Studio 2015/2017 |
 
