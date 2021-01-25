@@ -55,8 +55,10 @@ choco upgrade -y kdiff3
 
 For more information please refer to https://chocolatey.org/packages/kdiff3.
 
+KDiff3 has not ssen many changes for some years, but new builds are also available at https://download.kde.org/stable/kdiff3/.
+
 ### P4Merge
-P4Merge is quite popular amongst users. We suggest you use [Chocolatey package manager] to install it:
+P4Merge is quite popular among users. We suggest you use [Chocolatey package manager] to install it:
 ```
 choco upgrade -y p4merge
 ```
