@@ -82,7 +82,7 @@ Overrides related to specific controls or control parts are implemented in [Them
 
 The difficult part in overriding theme-related winapi calls is to figure out the constants CLASS, PART and STATE from [MSDN docs on theming](https://docs.microsoft.com/ru-ru/windows/win32/controls/parts-and-states) which are relevant to your goal.
 
-On great tool to help with this is [Theme explorer](https://github.com/mity/theme-explorer).
+One great tool to help with this is [Theme explorer](https://github.com/mity/theme-explorer).
 
 Suppose you want to override how ListView column right border is rendered.
 
@@ -110,7 +110,7 @@ Run GitExtesions, see what's changed:
 
 ![image](https://user-images.githubusercontent.com/12046452/108638920-bed3af00-74a2-11eb-9067-bfeb9797470c.png)
 
-Luck did not fail us this time! What's left is mechanical work to actually paint the thing the desired way .
+Luck did not fail us this time! What's left is mechanical work to actually paint the thing the desired way.
 
 ### Restart required to change theme
 
