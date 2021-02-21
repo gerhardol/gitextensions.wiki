@@ -78,6 +78,40 @@ For instance, whenever [GetSysColor](https://docs.microsoft.com/en-us/windows/wi
 
 Overrides related to specific controls or control parts are implemented in [ThemeRenderer](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/Renderers/ThemeRenderer.cs) inheritors, such as [ScrollBar renderer](https://github.com/gitextensions/gitextensions/blob/master/GitUI/Theming/Renderers/ScrollBarRenderer.cs)
 
+#### Further tweaking theme overrides
+
+The difficult part in overriding theme-related winapi calls is to figure out the constants CLASS, PART and STATE from [MSDN docs on theming](https://docs.microsoft.com/ru-ru/windows/win32/controls/parts-and-states) which are relevant to your goal.
+
+On great tool to help with this is [Theme explorer](https://github.com/mity/theme-explorer).
+
+Suppose you want to override how ListView column right border is rendered.
+
+![image](https://user-images.githubusercontent.com/12046452/108638675-664fe200-74a1-11eb-9ef9-85dbea2ccef8.png)
+
+because in dark theme it does not look as desired:
+
+![image](https://user-images.githubusercontent.com/12046452/108638782-fd1c9e80-74a1-11eb-97a5-5f9d2e3e8714.png)
+
+Run Theme Explorer
+
+![image](https://user-images.githubusercontent.com/12046452/108638622-27ba2780-74a1-11eb-8af2-c85266705c93.png)
+
+ListView [Explorer] -> ColumnDetails looks like what we need.
+
+To test our guess, we add to [`ListViewRenderer.cs`](https://github.com/gitextensions/gitextensions/blob/892ce08564b613c5cdc3a99bfa1ef23a4c547f5e/GitUI/Theming/Renderers/ListViewRenderer.cs), method `RenderBackground`
+
+```
+case Parts.LVP_COLUMNDETAIL:
+  ctx.Graphics.FillRectangle(Brushes.Magenta, prect);
+  return Handled;
+```
+
+Run GitExtesions, see what's changed:
+
+![image](https://user-images.githubusercontent.com/12046452/108638920-bed3af00-74a2-11eb-9067-bfeb9797470c.png)
+
+Luck did not fail us this time! What's left is mechanical work to actually paint the thing the desired way .
+
 ### Restart required to change theme
 
 Application colors and styles can only be properly adjusted once at startup. Color settings page [notifies](https://user-images.githubusercontent.com/12046452/71298738-96ca5680-239a-11ea-9d9d-499b684558f2.png) user about it when color scheme changes.
