@@ -26,7 +26,7 @@ Every once in a while we pull translations from Transifex for languages that are
 * As a result you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
 
   ⚠️ If you have the Plugin Manager installed, do not commit the following addition to `English.Plugins.xlf` because the AppVeyor build would fail:
-  ```
+  ```xml
   <file datatype="plaintext" original="Plugin" source-language="en">
     <body>
       <trans-unit id="Description.Text">
@@ -56,22 +56,23 @@ We have a policy of including languages that are at least 95% complete, anything
 * As a result you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
 
   ⚠️ If you have the Plugin Manager installed, do not commit the following addition to `English.Plugins.xlf` because the AppVeyor build would fail:
-  ```
-  <file datatype="plaintext" original="Plugin" source-language="en">
-    <body>
-      <trans-unit id="Description.Text">
-        <source>Plugin Manager</source>
-        <target />
-      </trans-unit>
-    </body>
-  </file>
-  ```
+
+   ```xml
+   <file datatype="plaintext" original="Plugin" source-language="en">
+     <body>
+       <trans-unit id="Description.Text">
+         <source>Plugin Manager</source>
+         <target />
+       </trans-unit>
+     </body>
+   </file>
+   ```
   (On AppVeyor, we run the translations before we import the Plugin Manager, thus no entry for it would be added.)
+
 * Create a PR
 
 
 ## How to update non-English translations
-
 
 Git Extensions translations are done via Transifex service <a target="_blank" style="text-decoration:none; color:black; font-size:66%" href="https://www.transifex.com/git-extensions/git-extensions/"
 title="See more information on Transifex.com"><img src="https://ds0k0en9abmn1.cloudfront.net/static/charts/images/tx-logo-micro.646b0065fce6.png" ></a>.
