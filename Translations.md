@@ -19,9 +19,9 @@ Every once in a while we pull translations from Transifex for languages that are
 
 * Open you favourite command line and run the following command:
 
-```powershell
-PS> .\build.cmd -loc
-```
+   ```powershell
+   PS> .\build.cmd -loc
+   ```
 
 * As a result you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
 
