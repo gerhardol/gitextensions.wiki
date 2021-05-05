@@ -15,12 +15,6 @@ The console style is set in _Detailed/Browse repository window_.
 
 All screenshots may not be completely matched to latest version
 
-### Title bar
-
-The title bar follows the Windows settings. This is changed in master, will be included in the release after 3.4.
-
-![image](https://user-images.githubusercontent.com/6248932/67149900-5cb4d980-f2b1-11e9-8ae8-8a7c9fb10abd.png)
-
 ### Other
 
 #### No theme for popups
