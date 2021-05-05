@@ -38,5 +38,6 @@
 
 # Advanced Topics
 * [Git Encoding](https://github.com/gitextensions/gitextensions/wiki/Git-Encoding)
+* [Theming](https://github.com/gitextensions/gitextensions/wiki/Dark-Theme)
 * [RevisionGraph in details](https://github.com/gitextensions/gitextensions/wiki/Revision-Graph)
 
