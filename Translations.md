@@ -14,7 +14,15 @@ Every once in a while we pull translations from Transifex for languages that are
 
 ## How to update English translations
 
-### v3.4 and newer
+### .NET 5.0 (v3.6+)
+
+
+   ```powershell
+   PS> dotnet build /p:RunTranslationApp=true
+   ```
+          
+
+### v3.4 and v3.5
 
 
 * Open you favourite command line and run the following command:
