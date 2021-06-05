@@ -2,8 +2,8 @@
 * [Dev translations](#dev-translations)
 * [Release translations](#release-translations)
 	* [How to update English translations](#how-to-update-english-translations)
-		* [v3.4 and newer](#v34-and-newer)
-		* [v3.x and older](#v3x-and-older)
+		* [.NET 5.0 (v3.6) and newer](#net50-v36)
+		* [v3.4 and v3.5](#v34-and-v35)
 	* [How to update non-English translations](#how-to-update-non-english-translations)
 
 # Dev translations
@@ -16,11 +16,28 @@ Every once in a while we pull translations from Transifex for languages that are
 
 ### .NET 5.0 (v3.6+)
 
+* Open you favourite command line and run the following command:
 
    ```powershell
    PS> dotnet build /p:RunTranslationApp=true
    ```
           
+* As a result you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
+
+  ⚠️ If you have the Plugin Manager installed, do not commit the following addition to `English.Plugins.xlf` because the AppVeyor build would fail:
+  ```xml
+  <file datatype="plaintext" original="Plugin" source-language="en">
+    <body>
+      <trans-unit id="Description.Text">
+        <source>Plugin Manager</source>
+        <target />
+      </trans-unit>
+    </body>
+  </file>
+  ```
+  (On AppVeyor, we run the translations before we import the Plugin Manager, thus no entry for it would be added.)
+
+* Create a PR
 
 ### v3.4 and v3.5
 
@@ -46,36 +63,6 @@ Every once in a while we pull translations from Transifex for languages that are
   ```
   (On AppVeyor, we run the translations before we import the Plugin Manager, thus no entry for it would be added.)
 
-
-### v3.3.x and older
-
-Historically we uploaded English strings to translate roughly two weeks before a release, and translators were notified about it.
-We have a policy of including languages that are at least 95% complete, anything less than that will not be included in a release.
-
-💭  Going forward we may choose to upload updated English string more often to give translators more time to get ready. However this may mean some strings may change before a release is cut, and thus may generate more work for translators.
-
-
-* Open a PowerShell prompts and run the following commands:
-    ```powershell
-    PS> pushd .\Build\transifex
-    PS> .\UpdateLocalEnglishTranslations.ps1 -Configuration Debug
-    ```
-    NB: if you build in a `Release` mode, make sure to change the configuration argument.
-* As a result you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
-
-  ⚠️ If you have the Plugin Manager installed, do not commit the following addition to `English.Plugins.xlf` because the AppVeyor build would fail:
-
-   ```xml
-   <file datatype="plaintext" original="Plugin" source-language="en">
-     <body>
-       <trans-unit id="Description.Text">
-         <source>Plugin Manager</source>
-         <target />
-       </trans-unit>
-     </body>
-   </file>
-   ```
-  (On AppVeyor, we run the translations before we import the Plugin Manager, thus no entry for it would be added.)
 
 * Create a PR
 
