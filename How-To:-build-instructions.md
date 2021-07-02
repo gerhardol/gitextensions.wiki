@@ -1,11 +1,11 @@
 * [Clone](#clone)
 * [How to build and test on MS Windows](#how-to-build-and-test-on-ms-windows-in-ms-visual-studio)
-	* [v3.4 and newer](#v34-and-newer)
+	* [v3.4 and v3.5](#v34-and-v35)
 		* [Build solution](#build-solution)
 		* [Run tests](#run-tests)
 		* [Update English translations](#update-english-translations)
 		* [Package app](#package-app)
-	* [v3.x and older](#v3x-and-older)
+	* [v3.3 and older](#v33-and-older)
 		* [Build solution](#build-solution-1)
 		* [Run tests](#run-tests-1)
 		* [Package app](#package-app-1)
@@ -29,8 +29,8 @@
 
 | Git Extensions version  | Build tools  |
 |-------------------------------|-------------------------------------|
-| Version 3.5+ (master branch)  		| Visual Studio 2019 (v16.8+), C# 9 featureset | 
-| Version 3.x (release/3.x)     		| Visual Studio 2017 (v15.7+), C# 7.3 featureset | 
+| Version 3.6+ (master branch)  		| Visual Studio 2019 (v16.11+), C# 9 featureset | 
+| Version 3.5- (release/3.x)  		| Visual Studio 2019 (v16.8+), C# 9 featureset | 
 | Version 2.5x (release/2.5x branch) 	| Visual Studio 2015/2017 |
 
 * Community Edition is sufficient.
@@ -38,7 +38,7 @@
 * WiX ToolSet is needed only if you want to run the installer, the setup project does not have to loaded.
 
 
-## v3.4 and newer
+## v3.4 and v3.5
 
 ### Build solution
 The solution can be built from Visual Studio or from a command line. You will still need Visual Studio for the UI work, but for everything else you can use your favourite IDE (such as Visual Studio Code).
@@ -81,7 +81,7 @@ From command line run one of the following commands.
 
 to generate a portable build and a local `setup.exe`.
 
-## v3.x and older
+## v3.3 and older
 
 ### Build solution
 
