@@ -1,5 +1,10 @@
 * [Clone](#clone)
 * [How to build and test on MS Windows](#how-to-build-and-test-on-ms-windows-in-ms-visual-studio)
+	* [current dev branch](#current-dev-branch)
+		* [Build solution](#build-solution)
+		* [Run tests](#run-tests)
+		* [Update English translations](#update-english-translations)
+		* [Package app](#package-app)
 	* [v3.4 and v3.5](#v34-and-v35)
 		* [Build solution](#build-solution)
 		* [Run tests](#run-tests)
@@ -29,13 +34,51 @@
 
 | Git Extensions version  | Build tools  |
 |-------------------------------|-------------------------------------|
-| Version 3.6+ (master branch)  		| Visual Studio 2019 (v16.11+), C# 9 featureset | 
+| Current dev branch  		| Visual Studio 2019 (v16.11+), C# 9 featureset | 
 | Version 3.5- (release/3.x)  		| Visual Studio 2019 (v16.8+), C# 9 featureset | 
 | Version 2.5x (release/2.5x branch) 	| Visual Studio 2015/2017 |
 
 * Community Edition is sufficient.
 * You need C++ to build the solution including Explorer integration.
 * WiX ToolSet is needed only if you want to run the installer, the setup project does not have to loaded.
+
+## Current dev branch
+
+### Build solution
+The solution can be built from Visual Studio or from a command line. You will still need Visual Studio for the UI work, but for everything else you can use your favourite IDE (such as Visual Studio Code).
+
+:warning: Make sure to synchronize and update all submodules using GitExtensions.
+
+* From Visual Studio simply set "GitExtensions" as a start project and hit <kbd>F5</kbd> after the solution has finished loading.
+* From command line run one of the following commands.
+  *  `dotnet build` to build the solution
+  *  `dotnet run --project GitExtensions` to run the app
+
+
+### Run tests
+* From Visual Studio 
+Install VS Extension "NUnit3 Test Adapter" to run the NUnit tests. <kbd>Ctrl+R, A</kbd> to run all tests in solution.
+* From command line run one of the following commands.
+  *  `dotnet test` to run tests
+
+	You can also run individual tests by navigating to a test project folder and running `dotnet test` command, e.g.
+	```powershell
+	pushd .\gitextensions\UnitTests\GitExtUtils.Tests
+	dotnet test --filter ArgumentBuilderTests
+	```
+
+### Update English translations
+* [Learn how we deal with translations](https://github.com/gitextensions/gitextensions/wiki/Translations).
+From command line run one of the following commands.
+  *  `dotnet build /p:RunTranslationApp=true` to update English translations if you have changed those. 
+
+
+### Package app
+* From command line run one of the following commands.
+  *  `dotnet build .\scripts\native.proj`
+  *  `dotnet publish` 
+
+to generate a portable build and a local `setup.exe`.
 
 
 ## v3.4 and v3.5
@@ -54,7 +97,7 @@ The solution can be built from Visual Studio or from a command line. You will st
 
 ### Run tests
 * From Visual Studio 
-Install VS Extension "NUnit3 Test Adapter" to run the NUnit tests. Ctrl+R, A to run all tests in solution.
+Install VS Extension "NUnit3 Test Adapter" to run the NUnit tests. <kbd>Ctrl+R, A</kbd> to run all tests in solution.
 * From command line run one of the following commands.
   *  `build.cmd -test` to run unit tests
   *  `build.cmd -integrationTest` to run UI integration tests
