@@ -24,7 +24,7 @@ Every once in a while we pull translations from Transifex for languages that are
           
 * As a result you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
 
-  ⚠️ If you have the Plugin Manager installed, do not commit the following addition to `English.Plugins.xlf` because the AppVeyor build would fail:
+  ⚠️ If you have the Plugin Manager installed, do not commit the following addition because the AppVeyor build would fail:
   ```xml
   <file datatype="plaintext" original="Plugin" source-language="en">
     <body>
@@ -50,7 +50,7 @@ Every once in a while we pull translations from Transifex for languages that are
 
 * As a result you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
 
-  ⚠️ If you have the Plugin Manager installed, do not commit the following addition to `English.Plugins.xlf` because the AppVeyor build would fail:
+  ⚠️ If you have the Plugin Manager installed, do not commit the following addition because the AppVeyor build would fail:
   ```xml
   <file datatype="plaintext" original="Plugin" source-language="en">
     <body>
