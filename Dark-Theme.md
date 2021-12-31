@@ -7,6 +7,7 @@ Git Extensions from 3.2 uses a dark theme for the UI if a dark theme is used in 
 Git Extensions 3.4 and 3.5 (but not later) (primarily in https://github.com/gitextensions/gitextensions/pull/7213 as well as #7540) adds theming also if the Windows theme is not dark by overriding WinForms controls by different tricks (and adjusts GE own colors). This can be used to have more than a dark and a light theme, but currently the focus is to make the dark theme supplied with GE good looking.
 
 Git Extensions 4.0 uses .NET 5 and the way theming is applied to 3.5 is no longer possible. It is therefore not possible to change system colors (like form background etc) only application colors (like branch labels in the revision grid) similar to Git Extensions before 3.4.
+This is tracked in [#9191](https://github.com/gitextensions/gitextensions/issues/9191), alternative possibilities are investigated.
 
 This Wiki page lists the current status (and possibly what can be done to address them). It is not intended as a place for questions and answers (see PRs/issues for that). Please edit this page to match the status in the latest development branch related to this. If there are obvious shortcomings when the feature is released, this should be documented in the official documentation.
 
