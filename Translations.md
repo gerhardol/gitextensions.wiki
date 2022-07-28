@@ -8,7 +8,7 @@
 
 # Dev translations
 
-Every once in a while we pull translations from Transifex for languages that are 75% complete to include them into the current development stream.
+Every once in a while we pull translations from <a target="_blank" href="https://www.transifex.com/" title="More information in the wiki"><img src="https://img.shields.io/badge/-Transifex%20service-blue" ></a> for languages that are **75% complete** to include them into the current development stream.
 
 # Release translations
 
@@ -69,5 +69,4 @@ Every once in a while we pull translations from Transifex for languages that are
 
 ## How to update non-English translations
 
-Git Extensions translations are done via Transifex service <a target="_blank" style="text-decoration:none; color:black; font-size:66%" href="https://www.transifex.com/git-extensions/git-extensions/"
-title="See more information on Transifex.com"><img src="https://github.com/gitextensions/gitextensions/raw/master/GitUI/Resources/Icons/originals/transifex.png" ></a>.
+Git Extensions translations are done via <a target="_blank" href="https://www.transifex.com/" title="More information in the wiki"><img src="https://img.shields.io/badge/-Transifex%20service-blue" ></a>.
