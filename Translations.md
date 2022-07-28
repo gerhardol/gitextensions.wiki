@@ -8,21 +8,21 @@
 
 # Dev translations
 
-Every once in a while we pull translations from <a target="_blank" href="https://www.transifex.com/" title="More information in the wiki"><img src="https://img.shields.io/badge/-Transifex%20service-blue" ></a> for languages that are **75% complete** to include them into the current development stream.
+Every once in a while, we pull translations from <a target="_blank" href="https://www.transifex.com/" title="More information in the wiki"><img src="https://img.shields.io/badge/-Transifex%20service-blue" ></a> for languages that are **75% complete** to include them into the current development stream.
 
 # Release translations
 
 ## How to update English translations
 
-### .NET 5.0 (v3.6+)
+### .NET 6.0 (v4+)
 
-* Open you favourite command line and run the following command:
+* Open your favourite command line and run the following command:
 
    ```powershell
    PS> dotnet build /p:RunTranslationApp=true
    ```
           
-* As a result you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
+* As a result, you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
 
   ⚠️ If you have the Plugin Manager installed, do not commit the following addition because the AppVeyor build would fail:
   ```xml
@@ -42,13 +42,13 @@ Every once in a while we pull translations from <a target="_blank" href="https:/
 ### v3.4 and v3.5
 
 
-* Open you favourite command line and run the following command:
+* Open your favourite command line and run the following command:
 
    ```powershell
    PS> .\build.cmd -loc
    ```
 
-* As a result you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
+* As a result, you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
 
   ⚠️ If you have the Plugin Manager installed, do not commit the following addition because the AppVeyor build would fail:
   ```xml
