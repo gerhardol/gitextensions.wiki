@@ -70,4 +70,4 @@ Every once in a while we pull translations from Transifex for languages that are
 ## How to update non-English translations
 
 Git Extensions translations are done via Transifex service <a target="_blank" style="text-decoration:none; color:black; font-size:66%" href="https://www.transifex.com/git-extensions/git-extensions/"
-title="See more information on Transifex.com"><img src="https://ds0k0en9abmn1.cloudfront.net/static/charts/images/tx-logo-micro.646b0065fce6.png" ></a>.
+title="See more information on Transifex.com"><img src="https://github.com/gitextensions/gitextensions/raw/master/GitUI/Resources/Icons/originals/transifex.png" ></a>.
