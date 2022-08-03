@@ -2,7 +2,7 @@
 * [Dev translations](#dev-translations)
 * [Release translations](#release-translations)
 	* [How to update English translations](#how-to-update-english-translations)
-		* [.NET 6.0 (v4 and newer)](net-60-v4)
+		* [.NET 6.0 (v4 and newer)](#net-60-v4)
 		* [v3.4 and v3.5](#v34-and-v35)
 	* [How to update non-English translations](#how-to-update-non-english-translations)
 
