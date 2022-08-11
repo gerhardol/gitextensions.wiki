@@ -31,13 +31,14 @@
 
 # How to build and test on MS Windows
 
-| Git Extensions version  | Build tools  |
+| Git Extensions version  | Build tools  | .NET |
 |-------------------------------|-------------------------------------|
-| Current dev branch, Version 4.0       | Visual Studio 2022 (v17.2+), C# 10 featureset | 
-| Version 3.5- (release/3.x)  		| Visual Studio 2019 (v16.8+), C# 9 featureset | 
-| Version 2.5x (release/2.5x branch) 	| Visual Studio 2015/2017 |
+| Current dev branch, Version 4.0       | Visual Studio 2022 (v17.2+), C# 10 featureset | .NET 6.0 Runtime | 
+| Version 3.5- (release/3.x)  		| Visual Studio 2019 (v16.8+), C# 9 featureset | .NET 4.7.2 Targeting Pack |
+| Version 2.5x (release/2.5x branch) 	| Visual Studio 2015/2017 | .NET 4.7.2 Targeting Pack |
 
 * Community Edition is sufficient.
+* You need *.NET* and .NET for desktop development*
 * You need C++ to build the solution including Explorer integration.
 * WiX ToolSet is needed only if you want to run the installer, the setup project does not have to loaded.
 * As building can be done from the command line, Visual Studio GUI is not strictly required, but for instance build tools need to be installed separately. 
