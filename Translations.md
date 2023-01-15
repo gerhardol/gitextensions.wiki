@@ -1,4 +1,3 @@
-
 * [Dev translations](#dev-translations)
 * [Release translations](#release-translations)
 	* [How to update English translations](#how-to-update-english-translations)
@@ -8,7 +7,7 @@
 
 # Dev translations
 
-Every once in a while, we pull translations from <a target="_blank" href="https://www.transifex.com/" title="More information in the wiki"><img src="https://img.shields.io/badge/-Transifex%20service-blue" ></a> for languages that are **75% complete** to include them into the current development stream.
+The team does not control or manage the translations, we just periodically pull those from <a target="_blank" href="https://www.transifex.com/git-extensions/git-extensions/dashboard/"><img src="https://img.shields.io/badge/-Transifex%20service-blue"></a> for languages that are **75% complete** to include them into the current development stream.
 
 # Release translations
 
@@ -69,4 +68,4 @@ Every once in a while, we pull translations from <a target="_blank" href="https:
 
 ## How to update non-English translations
 
-Git Extensions translations are done via <a target="_blank" href="https://www.transifex.com/" title="More information in the wiki"><img src="https://img.shields.io/badge/-Transifex%20service-blue" ></a>.
+The translations are managed by a community at <a target="_blank" href="https://www.transifex.com/git-extensions/git-extensions/dashboard/"><img src="https://img.shields.io/badge/-Transifex%20service-blue"></a>.
