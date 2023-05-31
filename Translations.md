@@ -69,3 +69,6 @@ The team does not control or manage the translations, we just periodically pull 
 ## How to update non-English translations
 
 The translations are managed by a community at <a target="_blank" href="https://www.transifex.com/git-extensions/git-extensions/dashboard/"><img src="https://img.shields.io/badge/-Transifex%20service-blue"></a>.
+
+
+Note: To help you, you could have a look at the [git .po translation file of your languages](https://github.com/git/git/tree/master/po) as a reference on how some git notions are translated. Some languages has even a lexicon at the top of the file for git main notions.
