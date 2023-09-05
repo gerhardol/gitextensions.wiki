@@ -24,7 +24,7 @@ For versions before [v2.51.02] a Git installer was included and was the Git vers
 | ----- | ----- |
 | <= 2.51.01 | 1.7.0 |
 | [2.51.02, 3.00) |  2.9.0 |
-| 3.00+ | 2.22.0 |
+| 3.00+ | 2.41.0 (or later) |
 
 ### Recommended Git version
 Recommended Git version: **2.23.0**
