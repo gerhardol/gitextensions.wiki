@@ -5,16 +5,10 @@
 		* [Run tests](#run-tests)
 		* [Update English translations](#update-english-translations)
 		* [Package app](#package-app)
+	* [v4 - v4.2](#v4-v4.2)
 	* [v3.4 and v3.5](#v34-and-v35)
-		* [Build solution](#build-solution-1)
-		* [Run tests](#run-tests-1)
-		* [Update English translations](#update-english-translations-1)
-		* [Package app](#package-app-1)
 	* [v3.3 and older](#v33-and-older)
-		* [Build solution](#build-solution-2)
-		* [Run tests](#run-tests-2)
-		* [Package app](#package-app-2)
-* [How to build and test on Linux under Mono](#how-to-build-and-test-on-linux-under-mono)
+* [How to build and test on Linux under Mono v2.5x](#how-to-build-and-test-on-linux-under-mono-v25x)
 
 # Clone
 
@@ -33,9 +27,10 @@
 
 | Git Extensions version  | Build tools  | .NET |
 |-------------------------------|-------------------------------------|--|
-| Current dev branch, Version 4.0       | Visual Studio 2022 (v17.2+), C# 10 featureset | .NET 6.0 Runtime | 
-| Version 3.5- (release/3.x)  		| Visual Studio 2019 (v16.8+), C# 9 featureset | .NET 4.7.2 Targeting Pack |
-| Version 2.5x (release/2.5x branch) 	| Visual Studio 2015/2017 | .NET 4.7.2 Targeting Pack |
+| Current dev branch       | Visual Studio 2022 (v17.8+), C# 12 featureset | .NET 8.0 Runtime | 
+| Version 4.0- ([release/4.0](https://github.com/gitextensions/gitextensions/tree/release/4.0))       | Visual Studio 2022 (v17.2+), C# 10 featureset | .NET 6.0 Runtime | 
+| Version 3.5- ([release/3.x](https://github.com/gitextensions/gitextensions/tree/release/3.5))  		| Visual Studio 2019 (v16.8+), C# 9 featureset | .NET 4.7.2 Targeting Pack |
+| Version 2.5x ([release/2.5x](https://github.com/gitextensions/gitextensions/tree/release/2.51)) 	| Visual Studio 2015/2017 | .NET 4.7.2 Targeting Pack |
 
 * Community Edition is sufficient.
 * You need *.NET* and .NET for desktop development*
@@ -153,11 +148,58 @@ Install VS Extension "NUnit3 Test Adapter" to run the NUnit tests. Ctrl+R, A to 
  * install Visual Studio C++ featureset including "Visual C++ ATL for x86 and x64"
  * Run <GitExtensions>\Setup\BuildInstallers.cmd
 
-# How to build and test on Linux under Mono
+# How to build and test on Linux under Mono (v2.5x)
 
-| Version 3.0x (master branch) | Version 2.5x (release/2.5x branch) |
-|-------------------------------|-------------------------------------|
-| Not supported | JetBrains Rider/MonoDevelop (Linux) / MS Visual Studio for Mac (Mac) |
+This stream contains the last cross-platform version running both on Windows (MS .NET Framework) and on Linux/Mac (Mono).<br />
+The code is in maintenance mode with no significant active development planned. Only certain bug fixes are currently ported across, however there may be consideration given for certain features to be ported across from the v3.x stream.
+
+For more details please refer to [versions comparison](https://github.com/gitextensions/gitextensions/wiki/Compare-versions).
+
+<table>
+  <tr>
+    <td>
+      Code:
+    </td>
+    <td colspan=2><a href="https://github.com/gitextensions/gitextensions/tree/release/2.51" target=_blank>release/2.5</a></td>
+  </tr>
+  <tr>
+    <th>&nbsp;</th>
+    <th>Windows</th>
+    <th>Linux/Mac</th>
+  </tr>
+  <tr>
+    <td>
+      Runtime environment
+    </td>
+    <td>
+      MS Windows 7SP1+ <br />
+      MS .NET Framework 4.6.1+
+    </td>
+    <td>
+      <a href="https://github.com/gitextensions/gitextensions/wiki/How-To:-run-Git-Extensions-on-Linux">Linux / Mac (possible)</a><br />
+      <a href="http://www.mono-project.com/download/">Mono 5.0+ (Recommended 5.14.0 or later)</a>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Development
+    </td>
+    <td>
+      MS VS 2015/2017, C#6
+    </td>
+    <td>
+      MonoDevelop / JetBrains Rider / MS VS for Mac
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Current dev status
+    </td>
+    <td colspan=2>
+      <a href="https://ci.appveyor.com/project/gitextensions/gitextensions/branch/release/2.51"><img alt="Build status" src="https://ci.appveyor.com/api/projects/status/yo5kw7sl6da8danr/branch/release/2.51?svg=true" style="max-width:100%;"></a>
+    </td>
+  </tr>
+</table>
 
 1. Synchronize and update all submodules using GitExtensions.
 2. Restore Nuget packages.
