@@ -1,11 +1,10 @@
 * [Clone](#clone)
 * [How to build and test on MS Windows](#how-to-build-and-test-on-ms-windows-in-ms-visual-studio)
-	* [current dev branch](#current-dev-branch)
+	* [current dev branch or v4.x releases](#current-dev-branch)
 		* [Build solution](#build-solution)
 		* [Run tests](#run-tests)
 		* [Update English translations](#update-english-translations)
 		* [Package app](#package-app)
-	* [v4 - v4.2](#v4-v4.2)
 	* [v3.4 and v3.5](#v34-and-v35)
 	* [v3.3 and older](#v33-and-older)
 * [How to build and test on Linux under Mono v2.5x](#how-to-build-and-test-on-linux-under-mono-v25x)
@@ -27,13 +26,13 @@
 
 | Git Extensions version  | Build tools  | .NET |
 |-------------------------------|-------------------------------------|--|
-| Current dev branch       | Visual Studio 2022 (v17.8+), C# 12 featureset | .NET 8.0 Runtime | 
-| Version 4.0- ([release/4.0](https://github.com/gitextensions/gitextensions/tree/release/4.0))       | Visual Studio 2022 (v17.2+), C# 10 featureset | .NET 6.0 Runtime | 
+| Current dev branch       | Visual Studio 2022 (v17.8+), C# 12 featureset | .NET 8.0 SDK | 
+| Version 4.0- ([release/4.0](https://github.com/gitextensions/gitextensions/tree/release/4.0))       | Visual Studio 2022 (v17.2+), C# 10 featureset | .NET 6.0 SDK | 
 | Version 3.5- ([release/3.x](https://github.com/gitextensions/gitextensions/tree/release/3.5))  		| Visual Studio 2019 (v16.8+), C# 9 featureset | .NET 4.7.2 Targeting Pack |
 | Version 2.5x ([release/2.5x](https://github.com/gitextensions/gitextensions/tree/release/2.51)) 	| Visual Studio 2015/2017 | .NET 4.7.2 Targeting Pack |
 
 * Community Edition is sufficient.
-* You need *.NET* and .NET for desktop development*
+* You need *.NET* and *.NET for desktop development*
 * You need C++ to build the solution including Explorer integration.
 * WiX ToolSet is needed only if you want to run the installer, the setup project does not have to loaded.
 * As building can be done from the command line, Visual Studio GUI is not strictly required, but for instance build tools need to be installed separately. 
