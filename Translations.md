@@ -15,11 +15,7 @@ The team does not control or manage the translations, we just periodically pull 
 
 ### .NET 6.0 (v4+)
 
-* Open your favourite command line and run the following command:
-
-   ```powershell
-   PS> dotnet build /p:RunTranslationApp=true
-   ```
+* Run the script `update-loc.cmd` that you will find at the repository root folder.
           
 * As a result, you should see two changed files: `English.xlf` and `English.Plugins.xlf` (optional)
 
