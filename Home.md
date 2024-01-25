@@ -1,4 +1,4 @@
-User documentation is available in the [online manual](https://git-extensions-documentation.readthedocs.io/en/latest/).
+User documentation is available in the [online manual](https://git-extensions-documentation.readthedocs.io).
 This wiki is primarily about maintaining the application.
 
 Git Extensions is completely open source software built entirely by volunteer contributors who use it every day. The project exists for you and because of you.
