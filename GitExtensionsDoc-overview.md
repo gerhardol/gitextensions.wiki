@@ -19,7 +19,7 @@ These branches are created when releases are done for the application, as the re
 ## Read the Docs
 The [Read the Docs](https://readthedocs.org/) website allows for the generation of Sphinx documentation written in ReStructuredText format. A Service Hook has been enabled for the GitExtensionsDoc repository such that when commits are made to the repository, the Read the Docs website is notified and, if the commit is to the 'latest' branch, the documentation is automatically regenerated.
 
-This means the online documentation for the currently released version of Git Extensions is always up to date. The latest documentation in HTML format can be found [here](https://git-extensions-documentation.readthedocs.org/en/latest/).
+This means the online documentation for the currently released version of Git Extensions is always up to date. The latest documentation in HTML format can be found [here](https://git-extensions-documentation.readthedocs.org).
 
 Read the Docs also generates the documentation in various other formats automatically. These can be downloaded from [here](https://readthedocs.org/projects/git-extensions-documentation/downloads/). Note that some of these document formats may or may not generate correctly - the content will be there but the formatting of the document may not be correct.
 
