@@ -25,6 +25,7 @@
 * [Fix GitCredentialWinStore missing](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-fix-GitCredentialWinStore-missing)
 * [Create NetSpell dictionary](https://github.com/gitextensions/gitextensions/wiki/Spelling)
 * [Useful git operations](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-Squash-and-Rebase-your-changes)
+* [How to visualize Git repository's history](https://github.com/gitextensions/gitextensions/wiki/How-to-visualize-Git-repository's-history)
 
 ***
 
