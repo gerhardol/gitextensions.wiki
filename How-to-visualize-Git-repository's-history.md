@@ -44,10 +44,10 @@ choco upgrade ffmpeg -y
     - :warning: both gource and ffmpeg generate large files. Run on release 3.5 and 4.0 branches, files of these sizes were generated:
 
     ```text
-    09/26/2022  01:44 AM     2,448,248,037 (2.5GB) gource3.5.x264.mp4
-    09/26/2022  02:15 AM     2,001,686,002 (2.0GB) gource4.0.x264.mp4
-    09/26/2022  01:03 AM    49,830,278,768 (50GB) gource3.5.ppm
-    09/26/2022  01:10 AM    52,830,104,128 (53GB) gource4.0.ppm
+   gource3.5.x264.mp4     2,448,248,037 (2.5GB)
+   gource4.0.x264.mp4     2,001,686,002 (2.0GB)
+   gource3.5.ppm         49,830,278,768 ( 50GB)
+   gource4.0.ppm         52,830,104,128 ( 53GB)
 
                    4 File(s) 107,110,316,935 bytes (107 GB)
     ```
