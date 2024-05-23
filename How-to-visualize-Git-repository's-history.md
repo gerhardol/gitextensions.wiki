@@ -41,7 +41,7 @@ choco upgrade ffmpeg -y
     ```
 
     - Play with preset argument and other args to adjust as needed.
-    - :warning: both gource and ffmpeg generate large files. Run on release 3.5 and 4.0 branches, these file sizes were generated:
+    - :warning: both gource and ffmpeg generate large files. Run on release 3.5 and 4.0 branches, files of these sizes were generated:
 
     ```text
     09/26/2022  01:44 AM     2,448,248,037 (2.5GB) gource3.5.x264.mp4
