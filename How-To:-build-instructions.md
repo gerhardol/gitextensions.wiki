@@ -4,7 +4,7 @@
 		* [Build solution](#build-solution)
 		* [Run tests](#run-tests)
 		* [Update English translations](#update-english-translations)
-		* [Package app](#package-app)
+		* [Package app (including native helper apps)](#package-app-including-native-helper-apps)
 	* [v3.4 and v3.5](#v34-and-v35)
 	* [v3.3 and older](#v33-and-older)
 * [How to build and test on Linux under Mono v2.5x](#how-to-build-and-test-on-linux-under-mono-v25x)
