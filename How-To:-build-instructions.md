@@ -71,10 +71,10 @@ From command line run one of the following commands.
   *  `dotnet build /p:RunTranslationApp=true` to update English translations if you have changed those. 
 
 
-### Package app
+### Package app (including native helper apps)
 
 * From command line run one of the following commands.
-  *  `dotnet build .\scripts\native.proj`
+  *  `dotnet build .\src\native\build.proj -c Release`
   *  `dotnet publish` 
 
 to generate a portable build and a local `setup.exe`.
