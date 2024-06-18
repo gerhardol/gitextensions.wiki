@@ -49,7 +49,7 @@ The solution can be built from Visual Studio or from a command line. You will st
 * From Visual Studio simply set "GitExtensions" as a start project and hit <kbd>F5</kbd> after the solution has finished loading.
 * From command line run one of the following commands.
   *  `dotnet build` to build the solution
-  *  `dotnet run --project GitExtensions` to run the app
+  *  `dotnet run --project src/app/GitExtensions` to run the app
 
 ### Run tests
 
