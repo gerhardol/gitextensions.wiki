@@ -33,8 +33,12 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
     ```
     cd <project root>\setup\installer && .\Prepare-Release.ps1 -milestone <number>
     ```
-9. Create a pre-release and publish binaries
-10. Give users the relapse candidate to test it
+9. Check the installer
+10. Set `ARTIFACT_SIGNING_ENABLED` to `true` at https://ci.appveyor.com/project/gitextensions/gitextensions/settings/environment
+11. Set `ARTIFACT_SIGNING_ENABLED` back to `false`
+12. Tag the commit
+13. Create a pre-release and upload the signed binaries
+14. Give users the relapse candidate to test it
 
 ## 4. Release final version
 1. Update version date in `src/app/GitUI/Resources/ChangeLog.md` and port it to master branch
