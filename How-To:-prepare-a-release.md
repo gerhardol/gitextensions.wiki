@@ -23,17 +23,21 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
 1. Create branch `release/3.x` in GitExtensionsDoc
 2. To pull latest translations from Transifex website run the following:
     ```
-    <project root>\ powershell  .\.tools\transifex\DownloadTransifexTranslations.ps1
+    cd <project root> && .\setup\transifex\DownloadTransifexTranslations.ps1
     ``` 
 3. Do a high level review of the updated translations
 3. Review changes in `Setup\Product.wxs`
 5. Create documentation version on [Read the Docs](https://readthedocs.org/projects/git-extensions-documentation/) site. See [wiki](How-To%3A-update-documentation-for-the-next-release#manage-readthedocs)
 7. Commit and tag it as annotated tag `v3.x.0-RC[number]`
-8. Create a pre-release and publish binaries
-9. Give users the relapse candidate to test it
+8. Update `src/app/GitUI/Resources/ChangeLog.md` with the local file generated using
+    ```
+    cd <project root>\setup\installer && .\Prepare-Release.ps1 -milestone <number>
+    ```
+9. Create a pre-release and publish binaries
+10. Give users the relapse candidate to test it
 
 ## 4. Release final version
-1. Update version date in `GitUI/Resources/ChangeLog.md` and port it to master branch
+1. Update version date in `src/app/GitUI/Resources/ChangeLog.md` and port it to master branch
 2. Commit and tag it as annotated tag `v3.x.0`
 3. Upload it with changelog to GitHub releases
 4. Update the 'latest' branch for GitExtensionsDoc to point to the release documentation. See [wiki](How-To%3A-update-documentation-for-the-next-release#manage-readthedocs)
