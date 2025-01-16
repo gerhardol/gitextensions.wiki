@@ -39,9 +39,8 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
 12. Set `ARTIFACT_SIGNING_ENABLED` back to `false`
 13. Approve the signing request on https://app.signpath.io/Web/7c19b2cf-90f7-4d15-9b12-1b615f7c18c4/Home/Dashboard
 14. Download the signed archive (The name of the Zip does not change.)
-15. Tag the commit
-16. Create a pre-release and upload the signed binaries
-17. Give users the relapse candidate to test it
+15. Create a pre-release and upload the signed binaries (GH tags the commit)
+16. Give users the release candidate to test it
 
 ## 4. Release final version
 1. Update version date in `src/app/GitUI/Resources/ChangeLog.md` and port it to master branch
