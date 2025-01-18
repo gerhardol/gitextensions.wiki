@@ -1,3 +1,5 @@
+# Mono
+
 ## Tested on:
 * Ubuntu 16.04
 * Mono 4.6.1
@@ -80,7 +82,57 @@ Tests use NUnit under Mono.
 * openSUSE: http://software.opensuse.org/package/GitExtensions
   * which is currently fed by https://build.opensuse.org/package/show/home:codeminister/GitExtensions.
 
-## macOS/Mono
+# WINE
+
+Currently more broken than version 2.5 under mono.
+
+## Tested on:
+* Debian bookworm
+* winehq-stable 9.0.0.0-bookworm-1
+* wine_git v0.3.0
+* GitExtensions-Portable-x64-5.1.1.17970-939c0edba
+
+## Installation
+
+install git kdiff3
+
+install wine
+
+You need later version than in what is in debian stable (It is not possible to install .net runtime version required by Git Extensions in old wine version)<br>
+Either add winehq repository using instructions from www.winehq.org (worked for me)<br>
+and then install it<br>
+`sudo apt-get install winehq-stable`<br>
+Or update your distribution to Debian testing (not tested, should work as there is the same wine version I tried)
+
+download https://github.com/monoblaine/wine_git
+
+in `settings.ini` update `path_to_wine_git_folder` to your path
+
+in `worker.sh` update `path_to_wine_git_folder`
+
+make `worker.sh` executable
+
+download gitExtensions
+
+run gitExtensions
+
+`wine GitExtensions.exe`
+
+it will complain about missing runtime and opens link to download it in your browser
+
+Download it and then run it in wine:
+
+`wine windowsdesktop-runtime-8.0.12-win-x64.exe`
+
+note: installing .NET 8 runtime using winetricks doesn't work for me
+
+run gitExtensions
+
+`wine GitExtensions.exe`
+
+Set location of git executable to `wine_git.exe` (You can navigate to it through `Z:` drive)
+
+# macOS/Mono
 macOS Mono support for Git Extensions is unknown.
 
 Note specifically though that you at least in 5.4 must run tMono in 32bit version as the 64bit WinForm support is incomplete. Start with --arch=32.
