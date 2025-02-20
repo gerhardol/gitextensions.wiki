@@ -39,7 +39,7 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
 12. Set `ARTIFACT_SIGNING_ENABLED` back to `false`
 13. Approve the signing request on https://app.signpath.io/Web/7c19b2cf-90f7-4d15-9b12-1b615f7c18c4/Home/Dashboard
 14. Download the signed archive (The name of the Zip does not change.)
-15. Create a pre-release and upload the signed binaries (GH tags the commit)
+15. Create a pre-release and upload the signed binaries (using the annotated tag created above)
 16. Give users the release candidate to test it
 
 ## 4. Release final version
@@ -48,7 +48,5 @@ GitExtensions uses [semantic versioning](http://semver.org) for its releases. Th
 3. Upload it with changelog to GitHub releases
 4. Update the 'latest' branch for GitExtensionsDoc to point to the release documentation. See [wiki](How-To%3A-update-documentation-for-the-next-release#manage-readthedocs)
 5. If after week no critical error reported update version and link in `configdata` branch for autoupdater
-6. Upload release to SourceForge
-7. Update `README.md` on master branch
+6. Update `README.md` on master branch
    * version number in section `Downloads`
-   * badge `SourceForge downloads (latest)` contains a version number
