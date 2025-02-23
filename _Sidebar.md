@@ -19,6 +19,7 @@
 # How-Tos
 * [Solution build instructions](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-build-instructions)
 * [Troubleshooting problems](https://github.com/gitextensions/gitextensions/wiki/Diagnosing-problems)
+* [.NET Desktop Runtime](https://github.com/gitextensions/gitextensions/wiki/.NET-Desktop-Runtime)
 * [Update documentation](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-update-documentation-for-the-current-release)
 * [Useful scripts](https://github.com/gitextensions/gitextensions/wiki/Useful-scripts)
 * [Run on Linux](https://github.com/gitextensions/gitextensions/wiki/How-To%3A-run-Git-Extensions-on-Linux)
