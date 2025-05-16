@@ -1,9 +1,9 @@
 
 ## Code of Conduct
 
-* [Global](https://github.com/gitextensions/gitextensions/blob/master/src/app/CODE_OF_CONDUCT.md)
-* [Maintainer conduct](https://github.com/gerhardol/gitextensions/wiki/maintainer-conduct)
-* [Contributor conduct](https://github.com/gerhardol/gitextensions/wiki/contributor)
+* [Global](https://github.com/gitextensions/gitextensions/blob/master/CODE_OF_CONDUCT.md)
+* [Maintainer conduct](https://github.com/gerhardol/gitextensions/wiki/Maintainer-conduct)
+* [Contributor conduct](https://github.com/gerhardol/gitextensions/wiki/Contributor)
 
 ## General Info
 
@@ -18,17 +18,17 @@
 * [Coding Style](https://github.com/gerhardol/gitextensions/wiki/Coding-Style)
 * [Coding Patterns](https://github.com/gerhardol/gitextensions/wiki/Coding-Patterns)
 * [UI design](https://github.com/gerhardol/gitextensions/wiki/UI-design)
-* [UserControl reuse](https://github.com/gerhardol/gitextensions/wiki/reuse-UserControls)
+* [UserControl reuse](https://github.com/gerhardol/gitextensions/wiki/Reuse-UserControls)
 
 ## How-Tos
 
-* [Solution build instructions](https://github.com/gerhardol/gitextensions/wiki/build-instructions)
+* [Solution build instructions](https://github.com/gerhardol/gitextensions/wiki/Build-instructions)
 * [Troubleshooting problems](https://github.com/gerhardol/gitextensions/wiki/Diagnosing-problems)
 * [.NET Desktop Runtime](https://github.com/gerhardol/gitextensions/wiki/.NET-Desktop-Runtime)
-* [Update documentation](https://github.com/gerhardol/gitextensions/wiki/update-documentation-for-the-current-release)
+* [Update documentation](https://github.com/gerhardol/gitextensions/wiki/Update-documentation-for-the-current-release)
 * [Useful scripts](https://github.com/gerhardol/gitextensions/wiki/Useful-scripts)
-* [Run on Linux](https://github.com/gerhardol/gitextensions/wiki/run-Git-Extensions-on-Linux)
-* [Fix GitCredentialWinStore missing](https://github.com/gerhardol/gitextensions/wiki/fix-GitCredentialWinStore-missing)
+* [Run on Linux](https://github.com/gerhardol/gitextensions/wiki/Run-Git-Extensions-on-Linux)
+* [Fix GitCredentialWinStore missing](https://github.com/gerhardol/gitextensions/wiki/Fix-GitCredentialWinStore-missing)
 * [Create NetSpell dictionary](https://github.com/gerhardol/gitextensions/wiki/Spelling)
 * [Useful git operations](https://github.com/gerhardol/gitextensions/wiki/Squash-and-Rebase-your-changes)
 * [How to visualize Git repository's history](https://github.com/gerhardol/gitextensions/wiki/How-to-visualize-Git-repository's-history)
@@ -37,8 +37,8 @@
 
 ## Release Preparation
 
-* [Prepare a release](https://github.com/gerhardol/gitextensions/wiki/prepare-a-release)
-* [Update documentation](https://github.com/gerhardol/gitextensions/wiki/update-documentation-for-the-next-release)
+* [Prepare a release](https://github.com/gerhardol/gitextensions/wiki/Prepare-a-release)
+* [Update documentation](https://github.com/gerhardol/gitextensions/wiki/Update-documentation-for-the-next-release)
 * [Translations](https://github.com/gerhardol/gitextensions/wiki/Translations)
 
 ***
